@@ -1,0 +1,32 @@
+// The commands of the page "Windows": folders to windows_files.rs, and Sway reads its file again.
+
+use crate::commands::bar::{can_apply, config_home};
+use crate::windows_files::{self, Dirs, WindowSettings, WindowState};
+use std::path::PathBuf;
+use std::process::{Command, Stdio};
+
+fn dirs() -> Dirs {
+    Dirs { sway: config_home().join("sway"), skel: PathBuf::from("/etc/skel/.config/sway") }
+}
+
+fn reload_sway() {
+    if std::env::var_os("SWAYSOCK").is_none() { return; }
+    let _ = Command::new("swaymsg").arg("reload").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+}
+
+#[tauri::command]
+pub fn read_windows() -> WindowState { windows_files::read_state(&dirs(), can_apply()) }
+
+#[tauri::command]
+pub fn apply_windows(settings: WindowSettings) -> Result<WindowState, String> {
+    let s = windows_files::write(&dirs(), &settings, can_apply())?;
+    reload_sway();
+    Ok(s)
+}
+
+#[tauri::command]
+pub fn reset_windows() -> Result<WindowState, String> {
+    let s = windows_files::reset(&dirs(), can_apply())?;
+    reload_sway();
+    Ok(s)
+}

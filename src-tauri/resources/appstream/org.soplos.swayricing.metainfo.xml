@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.soplos.swayricing</id>
+  <pkgname>soplos-sway-ricing</pkgname>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <project_group>org.soplos</project_group>
+
+  <name>Soplos Sway Ricing</name>
+
+  <summary>Wallpaper, windows, panel, launcher, lock screen and shortcuts of Sway</summary>
+  <summary xml:lang="es">Fondo, ventanas, panel, lanzador, pantalla de bloqueo y atajos de Sway</summary>
+  <summary xml:lang="fr">Fond d'écran, fenêtres, panneau, lanceur, écran de verrouillage et raccourcis de Sway</summary>
+  <summary xml:lang="pt">Fundo, janelas, painel, lançador, ecrã de bloqueio e atalhos do Sway</summary>
+  <summary xml:lang="de">Hintergrund, Fenster, Leiste, Starter, Sperrbildschirm und Tastenkombinationen von Sway</summary>
+  <summary xml:lang="it">Sfondo, finestre, pannello, lanciatore, schermata di blocco e scorciatoie di Sway</summary>
+  <summary xml:lang="ro">Fundal, ferestre, panou, lansator, ecran de blocare și scurtături Sway</summary>
+  <summary xml:lang="ru">Обои, окна, панель, лаунчер, экран блокировки и сочетания клавиш Sway</summary>
+
+  <description>
+    <p>Soplos Sway Ricing changes how Soplos Linux Sway looks, from one window and without editing files: the wallpaper, the windows, the panel, the launcher and the notices, the icons, the cursor, the font, the lock screen, the keyboard shortcuts and the workspaces.</p>
+    <p xml:lang="es">Soplos Sway Ricing cambia el aspecto de Soplos Linux Sway desde una sola ventana y sin editar ficheros: el fondo, las ventanas, el panel, el lanzador y los avisos, los iconos, el cursor, la fuente, la pantalla de bloqueo, los atajos de teclado y los espacios de trabajo.</p>
+    <p xml:lang="fr">Soplos Sway Ricing change l'apparence de Soplos Linux Sway depuis une seule fenêtre et sans modifier de fichiers : le fond d'écran, les fenêtres, le panneau, le lanceur et les notifications, les icônes, le curseur, la police, l'écran de verrouillage, les raccourcis clavier et les espaces de travail.</p>
+    <p xml:lang="pt">O Soplos Sway Ricing altera o aspeto do Soplos Linux Sway numa só janela e sem editar ficheiros: o fundo, as janelas, o painel, o lançador e os avisos, os ícones, o cursor, a fonte, o ecrã de bloqueio, os atalhos de teclado e os espaços de trabalho.</p>
+    <p xml:lang="de">Soplos Sway Ricing ändert das Aussehen von Soplos Linux Sway in einem einzigen Fenster und ohne Dateien zu bearbeiten: den Hintergrund, die Fenster, die Leiste, den Starter und die Benachrichtigungen, die Symbole, den Zeiger, die Schrift, den Sperrbildschirm, die Tastenkombinationen und die Arbeitsflächen.</p>
+    <p xml:lang="it">Soplos Sway Ricing cambia l'aspetto di Soplos Linux Sway da un'unica finestra e senza modificare file: lo sfondo, le finestre, il pannello, il lanciatore e gli avvisi, le icone, il cursore, il carattere, la schermata di blocco, le scorciatoie da tastiera e gli spazi di lavoro.</p>
+    <p xml:lang="ro">Soplos Sway Ricing schimbă aspectul Soplos Linux Sway dintr-o singură fereastră și fără a edita fișiere: fundalul, ferestrele, panoul, lansatorul și notificările, pictogramele, cursorul, fontul, ecranul de blocare, scurtăturile de tastatură și spațiile de lucru.</p>
+    <p xml:lang="ru">Soplos Sway Ricing меняет внешний вид Soplos Linux Sway из одного окна и без правки файлов: обои, окна, панель, лаунчер и уведомления, значки, курсор, шрифт, экран блокировки, сочетания клавиш и рабочие пространства.</p>
+    <ul>
+      <li>Shows the pictures of a folder, with small copies kept in the cache, and sets the wallpaper</li>
+      <li xml:lang="es">Muestra las imágenes de una carpeta, con copias pequeñas guardadas en la caché, y pone el fondo</li>
+      <li xml:lang="fr">Affiche les images d'un dossier, avec de petites copies gardées en cache, et définit le fond d'écran</li>
+      <li xml:lang="pt">Mostra as imagens de uma pasta, com cópias pequenas guardadas na cache, e define o fundo</li>
+      <li xml:lang="de">Zeigt die Bilder eines Ordners mit kleinen, im Cache gespeicherten Kopien und setzt den Hintergrund</li>
+      <li xml:lang="it">Mostra le immagini di una cartella, con copie piccole conservate nella cache, e imposta lo sfondo</li>
+      <li xml:lang="ro">Arată imaginile unui dosar, cu copii mici păstrate în cache, și setează fundalul</li>
+      <li xml:lang="ru">Показывает изображения из папки с маленькими копиями в кэше и устанавливает обои</li>
+      <li>Changes the border of the windows, the space between them and the focus, with a preview</li>
+      <li xml:lang="es">Cambia el borde de las ventanas, el espacio entre ellas y el foco, con vista previa</li>
+      <li xml:lang="fr">Change la bordure des fenêtres, l'espace entre elles et le focus, avec un aperçu</li>
+      <li xml:lang="pt">Altera a borda das janelas, o espaço entre elas e o foco, com pré-visualização</li>
+      <li xml:lang="de">Ändert den Fensterrand, den Abstand zwischen den Fenstern und den Fokus, mit Vorschau</li>
+      <li xml:lang="it">Cambia il bordo delle finestre, lo spazio tra di esse e il focus, con anteprima</li>
+      <li xml:lang="ro">Schimbă marginea ferestrelor, spațiul dintre ele și focalizarea, cu previzualizare</li>
+      <li xml:lang="ru">Меняет рамку окон, промежутки между ними и фокус с предпросмотром</li>
+      <li>Changes the Waybar panel: position, style, height, and the pieces it shows and where</li>
+      <li xml:lang="es">Cambia el panel de Waybar: posición, estilo, altura, y las piezas que muestra y dónde</li>
+      <li xml:lang="fr">Change le panneau Waybar : position, style, hauteur, et les éléments affichés et leur place</li>
+      <li xml:lang="pt">Altera o painel do Waybar: posição, estilo, altura, e as peças que mostra e onde</li>
+      <li xml:lang="de">Ändert die Waybar-Leiste: Position, Stil, Höhe sowie die angezeigten Teile und ihren Platz</li>
+      <li xml:lang="it">Cambia il pannello di Waybar: posizione, stile, altezza, e gli elementi mostrati e dove</li>
+      <li xml:lang="ro">Schimbă panoul Waybar: poziția, stilul, înălțimea și piesele afișate și unde</li>
+      <li xml:lang="ru">Меняет панель Waybar: положение, стиль, высоту, а также элементы и их места</li>
+      <li>Changes the launcher (Fuzzel) and the notices (Mako)</li>
+      <li xml:lang="es">Cambia el lanzador (Fuzzel) y los avisos (Mako)</li>
+      <li xml:lang="fr">Change le lanceur (Fuzzel) et les notifications (Mako)</li>
+      <li xml:lang="pt">Altera o lançador (Fuzzel) e os avisos (Mako)</li>
+      <li xml:lang="de">Ändert den Starter (Fuzzel) und die Benachrichtigungen (Mako)</li>
+      <li xml:lang="it">Cambia il lanciatore (Fuzzel) e gli avvisi (Mako)</li>
+      <li xml:lang="ro">Schimbă lansatorul (Fuzzel) și notificările (Mako)</li>
+      <li xml:lang="ru">Меняет лаунчер (Fuzzel) и уведомления (Mako)</li>
+      <li>Chooses the icons, the window theme, the cursor and the font</li>
+      <li xml:lang="es">Elige los iconos, el tema de ventanas, el cursor y la fuente</li>
+      <li xml:lang="fr">Choisit les icônes, le thème des fenêtres, le curseur et la police</li>
+      <li xml:lang="pt">Escolhe os ícones, o tema das janelas, o cursor e a fonte</li>
+      <li xml:lang="de">Wählt die Symbole, das Fenster-Theme, den Zeiger und die Schrift</li>
+      <li xml:lang="it">Sceglie le icone, il tema delle finestre, il cursore e il carattere</li>
+      <li xml:lang="ro">Alege pictogramele, tema ferestrelor, cursorul și fontul</li>
+      <li xml:lang="ru">Выбирает значки, тему окон, курсор и шрифт</li>
+      <li>Changes the picture of the lock screen</li>
+      <li xml:lang="es">Cambia la imagen de la pantalla de bloqueo</li>
+      <li xml:lang="fr">Change l'image de l'écran de verrouillage</li>
+      <li xml:lang="pt">Altera a imagem do ecrã de bloqueio</li>
+      <li xml:lang="de">Ändert das Bild des Sperrbildschirms</li>
+      <li xml:lang="it">Cambia l'immagine della schermata di blocco</li>
+      <li xml:lang="ro">Schimbă imaginea ecranului de blocare</li>
+      <li xml:lang="ru">Меняет изображение экрана блокировки</li>
+      <li>Changes the keys of the keyboard shortcuts, refusing the ones already in use</li>
+      <li xml:lang="es">Cambia las teclas de los atajos de teclado, rechazando las que ya están en uso</li>
+      <li xml:lang="fr">Change les touches des raccourcis clavier, en refusant celles déjà utilisées</li>
+      <li xml:lang="pt">Altera as teclas dos atalhos de teclado, recusando as que já estão em uso</li>
+      <li xml:lang="de">Ändert die Tasten der Tastenkombinationen und lehnt bereits belegte ab</li>
+      <li xml:lang="it">Cambia i tasti delle scorciatoie da tastiera, rifiutando quelli già in uso</li>
+      <li xml:lang="ro">Schimbă tastele scurtăturilor de tastatură, refuzându-le pe cele deja folosite</li>
+      <li xml:lang="ru">Меняет клавиши сочетаний и отклоняет уже занятые</li>
+      <li>Adds and removes workspaces, and the panel shows as many</li>
+      <li xml:lang="es">Añade y quita espacios de trabajo, y el panel muestra tantos como haya</li>
+      <li xml:lang="fr">Ajoute et supprime des espaces de travail, et le panneau en affiche autant</li>
+      <li xml:lang="pt">Adiciona e remove espaços de trabalho, e o painel mostra tantos quantos houver</li>
+      <li xml:lang="de">Fügt Arbeitsflächen hinzu und entfernt sie, und die Leiste zeigt ebenso viele</li>
+      <li xml:lang="it">Aggiunge e rimuove spazi di lavoro, e il pannello ne mostra altrettanti</li>
+      <li xml:lang="ro">Adaugă și elimină spații de lucru, iar panoul arată tot atâtea</li>
+      <li xml:lang="ru">Добавляет и убирает рабочие пространства, панель показывает столько же</li>
+      <li>Writes only the lines it changes, keeps a copy of the original, and can go back to the look of Soplos</li>
+      <li xml:lang="es">Escribe solo las líneas que cambia, guarda una copia del original y puede volver a lo de Soplos</li>
+      <li xml:lang="fr">N'écrit que les lignes qu'il change, garde une copie de l'original et peut revenir au style Soplos</li>
+      <li xml:lang="pt">Escreve apenas as linhas que altera, guarda uma cópia do original e pode voltar ao visual do Soplos</li>
+      <li xml:lang="de">Schreibt nur die Zeilen, die es ändert, behält eine Kopie des Originals und kann zum Soplos-Aussehen zurückkehren</li>
+      <li xml:lang="it">Scrive solo le righe che cambia, conserva una copia dell'originale e può tornare allo stile di Soplos</li>
+      <li xml:lang="ro">Scrie doar liniile pe care le schimbă, păstrează o copie a originalului și poate reveni la stilul Soplos</li>
+      <li xml:lang="ru">Записывает только изменяемые строки, хранит копию оригинала и может вернуть вид Soplos</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">soplos-sway-ricing.desktop</launchable>
+  <url type="homepage">https://soplos.org</url>
+  <url type="bugtracker">https://github.com/SoplosLinux/soplos-sway-ricing/issues</url>
+  <developer id="org.soplos">
+    <name>Sergi Perich</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Settings</category>
+    <category>DesktopSettings</category>
+  </categories>
+  <provides>
+    <binary>soplos-sway-ricing</binary>
+  </provides>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Wallpapers: the pictures of a folder</caption>
+      <caption xml:lang="es">Fondos: las imágenes de una carpeta</caption>
+      <caption xml:lang="fr">Fonds d'écran : les images d'un dossier</caption>
+      <caption xml:lang="pt">Fundos: as imagens de uma pasta</caption>
+      <caption xml:lang="de">Hintergründe: die Bilder eines Ordners</caption>
+      <caption xml:lang="it">Sfondi: le immagini di una cartella</caption>
+      <caption xml:lang="ro">Fundaluri: imaginile unui dosar</caption>
+      <caption xml:lang="ru">Обои: изображения из папки</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot01.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Windows: border, spaces and focus, with a preview</caption>
+      <caption xml:lang="es">Ventanas: borde, espacios y foco, con vista previa</caption>
+      <caption xml:lang="fr">Fenêtres : bordure, espaces et focus, avec un aperçu</caption>
+      <caption xml:lang="pt">Janelas: borda, espaços e foco, com pré-visualização</caption>
+      <caption xml:lang="de">Fenster: Rand, Abstände und Fokus, mit Vorschau</caption>
+      <caption xml:lang="it">Finestre: bordo, spazi e focus, con anteprima</caption>
+      <caption xml:lang="ro">Ferestre: margine, spații și focalizare, cu previzualizare</caption>
+      <caption xml:lang="ru">Окна: рамка, промежутки и фокус с предпросмотром</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot02.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Panel: position, style, height and distance from the edge</caption>
+      <caption xml:lang="es">Panel: posición, estilo, altura y distancia al borde</caption>
+      <caption xml:lang="fr">Panneau : position, style, hauteur et distance au bord</caption>
+      <caption xml:lang="pt">Painel: posição, estilo, altura e distância à borda</caption>
+      <caption xml:lang="de">Leiste: Position, Stil, Höhe und Randabstand</caption>
+      <caption xml:lang="it">Pannello: posizione, stile, altezza e distanza dal bordo</caption>
+      <caption xml:lang="ro">Panou: poziție, stil, înălțime și distanța față de margine</caption>
+      <caption xml:lang="ru">Панель: положение, стиль, высота и отступ от края</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot03.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Panel: the pieces it shows and where</caption>
+      <caption xml:lang="es">Panel: las piezas que muestra y dónde</caption>
+      <caption xml:lang="fr">Panneau : les éléments affichés et leur place</caption>
+      <caption xml:lang="pt">Painel: as peças que mostra e onde</caption>
+      <caption xml:lang="de">Leiste: die angezeigten Teile und ihr Platz</caption>
+      <caption xml:lang="it">Pannello: gli elementi mostrati e dove</caption>
+      <caption xml:lang="ro">Panou: piesele afișate și unde</caption>
+      <caption xml:lang="ru">Панель: элементы и их места</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot04.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Launcher and notices</caption>
+      <caption xml:lang="es">Lanzador y avisos</caption>
+      <caption xml:lang="fr">Lanceur et notifications</caption>
+      <caption xml:lang="pt">Lançador e avisos</caption>
+      <caption xml:lang="de">Starter und Benachrichtigungen</caption>
+      <caption xml:lang="it">Lanciatore e avvisi</caption>
+      <caption xml:lang="ro">Lansator și notificări</caption>
+      <caption xml:lang="ru">Лаунчер и уведомления</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot05.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Appearance: icons, window theme, cursor and font</caption>
+      <caption xml:lang="es">Aspecto: iconos, tema de ventanas, cursor y fuente</caption>
+      <caption xml:lang="fr">Apparence : icônes, thème des fenêtres, curseur et police</caption>
+      <caption xml:lang="pt">Aspeto: ícones, tema das janelas, cursor e fonte</caption>
+      <caption xml:lang="de">Erscheinungsbild: Symbole, Fenster-Theme, Zeiger und Schrift</caption>
+      <caption xml:lang="it">Aspetto: icone, tema delle finestre, cursore e carattere</caption>
+      <caption xml:lang="ro">Aspect: pictograme, tema ferestrelor, cursor și font</caption>
+      <caption xml:lang="ru">Внешний вид: значки, тема окон, курсор и шрифт</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot06.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Login and lock: the picture of the lock screen</caption>
+      <caption xml:lang="es">Inicio y bloqueo: la imagen de la pantalla de bloqueo</caption>
+      <caption xml:lang="fr">Connexion et verrouillage : l'image de l'écran de verrouillage</caption>
+      <caption xml:lang="pt">Início e bloqueio: a imagem do ecrã de bloqueio</caption>
+      <caption xml:lang="de">Anmeldung und Sperre: das Bild des Sperrbildschirms</caption>
+      <caption xml:lang="it">Accesso e blocco: l'immagine della schermata di blocco</caption>
+      <caption xml:lang="ro">Autentificare și blocare: imaginea ecranului de blocare</caption>
+      <caption xml:lang="ru">Вход и блокировка: изображение экрана блокировки</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot07.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Shortcuts: change the keys of a shortcut</caption>
+      <caption xml:lang="es">Atajos: cambia las teclas de un atajo</caption>
+      <caption xml:lang="fr">Raccourcis : change les touches d'un raccourci</caption>
+      <caption xml:lang="pt">Atalhos: altere as teclas de um atalho</caption>
+      <caption xml:lang="de">Tastenkombinationen: die Tasten einer Kombination ändern</caption>
+      <caption xml:lang="it">Scorciatoie: cambia i tasti di una scorciatoia</caption>
+      <caption xml:lang="ro">Scurtături: schimbă tastele unei scurtături</caption>
+      <caption xml:lang="ru">Сочетания клавиш: изменить клавиши сочетания</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot08.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Workspaces: how many there are and their keys</caption>
+      <caption xml:lang="es">Espacios de trabajo: cuántos hay y sus teclas</caption>
+      <caption xml:lang="fr">Espaces de travail : combien il y en a et leurs touches</caption>
+      <caption xml:lang="pt">Espaços de trabalho: quantos há e as suas teclas</caption>
+      <caption xml:lang="de">Arbeitsflächen: wie viele es gibt und ihre Tasten</caption>
+      <caption xml:lang="it">Spazi di lavoro: quanti sono e i loro tasti</caption>
+      <caption xml:lang="ro">Spații de lucru: câte sunt și tastele lor</caption>
+      <caption xml:lang="ru">Рабочие пространства: сколько их и их клавиши</caption>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-sway-ricing/main/src-tauri/resources/screenshots/screenshot09.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="3.0.0" date="2026-12-19">
+      <description>
+        <p>First stable release: eight pages to change the look of Soplos Sway without editing files.</p>
+        <p xml:lang="es">Primera versión estable: ocho páginas para cambiar el aspecto de Soplos Sway sin editar ficheros.</p>
+        <p xml:lang="fr">Première version stable : huit pages pour changer l'apparence de Soplos Sway sans modifier de fichiers.</p>
+        <p xml:lang="pt">Primeira versão estável: oito páginas para alterar o aspeto do Soplos Sway sem editar ficheiros.</p>
+        <p xml:lang="de">Erste stabile Version: acht Seiten, um das Aussehen von Soplos Sway ohne Dateibearbeitung zu ändern.</p>
+        <p xml:lang="it">Prima versiune stabilă: opt pagini pentru a schimba aspectul Soplos Sway fără a modifica fișiere.</p>
+        <p xml:lang="ro">Prima versione stabile: otto pagine per cambiare l'aspetto di Soplos Sway senza modificare file.</p>
+        <p xml:lang="ru">Первая стабильная версия: восемь страниц для изменения внешнего вида Soplos Sway без правки файлов.</p>
+      </description>
+    </release>
+  </releases>
+</component>

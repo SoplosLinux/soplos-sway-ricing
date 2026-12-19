@@ -1,0 +1,349 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Réduire",
+      "maximize": "Agrandir",
+      "restore": "Restaurer",
+      "close": "Fermer"
+    }
+  },
+  "sidebar": {
+    "switchToLight": "Passer au thème clair",
+    "switchToDark": "Passer au thème sombre",
+    "interfaceLanguage": "Langue de cette fenêtre",
+    "aboutTooltip": "À propos de Soplos Sway Ricing (F1)"
+  },
+  "about": {
+    "version": "Version {version}",
+    "tagline": "Change l’apparence de Soplos Sway sans modifier de fichiers",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Sous licence GPL-3.0 ou ultérieure"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "apply": "Appliquer",
+    "discard": "Annuler les changements",
+    "unsaved": "Des changements ne sont pas appliqués",
+    "failed": "Impossible d'appliquer : {reason}",
+    "notSway": "Ce n'est pas une session Sway. Tu peux regarder et essayer les commandes ici, mais rien n'est écrit.",
+    "folder": "Dossier",
+    "chooseFolder": "Choisir un autre dossier",
+    "pickFolderTitle": "Choisis un dossier d'images",
+    "noPictures": "Il n'y a aucune image dans ce dossier."
+  },
+  "jobs": {
+    "close": "Fermer"
+  },
+  "tabs": {
+    "wallpapers": {
+      "label": "Fonds",
+      "title": "Fonds d’écran"
+    },
+    "windows": {
+      "label": "Fenêtres",
+      "title": "Fenêtres"
+    },
+    "bar": {
+      "label": "Panneau",
+      "title": "Panneau"
+    },
+    "launcher": {
+      "label": "Recherche et avis",
+      "title": "Recherche et avis"
+    },
+    "appearance": {
+      "label": "Apparence",
+      "title": "Apparence"
+    },
+    "login": {
+      "label": "Connexion et verrou",
+      "title": "Connexion et écran de verrouillage"
+    },
+    "shortcuts": {
+      "label": "Raccourcis",
+      "title": "Raccourcis clavier"
+    },
+    "workspaces": {
+      "label": "Espaces de travail",
+      "title": "Espaces de travail"
+    }
+  },
+  "empty": {
+    "text": "Cette page n’est pas encore écrite."
+  },
+  "bar": {
+    "notSway": "Ce n’est pas une session Sway. Tu peux regarder et essayer les commandes ici, mais rien n’est écrit.",
+    "noFile": "Tu n’as pas encore de configuration Waybar à toi. La barre de Soplos est affichée ; ton fichier est créé quand tu appliques.",
+    "broken": "Ta configuration Waybar est illisible, donc rien n’est changé : {reason}",
+    "preview": "Aperçu",
+    "position": {
+      "title": "Position",
+      "help": "Où se place la barre sur l’écran.",
+      "top": "En haut",
+      "bottom": "En bas"
+    },
+    "style": {
+      "title": "Style",
+      "help": "Une barre sur toute la largeur de l’écran, ou chaque bloc à part.",
+      "bar": "Barre",
+      "islands": "Îlots"
+    },
+    "height": {
+      "title": "Hauteur",
+      "help": "La hauteur de la barre."
+    },
+    "margin": {
+      "title": "Distance au bord",
+      "help": "Espace entre la barre et les bords de l’écran."
+    },
+    "pieces": {
+      "title": "Éléments",
+      "help": "Ce que la barre affiche et où. Déplace les éléments avec les flèches.",
+      "left": "Gauche",
+      "center": "Centre",
+      "right": "Droite",
+      "none": "Rien ici",
+      "available": "Hors de la barre",
+      "add": "Ajouter à :",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "moveLeft": "Vers la gauche",
+      "moveRight": "Vers la droite",
+      "remove": "Retirer de la barre"
+    },
+    "piece": {
+      "logo": "Menu de Soplos",
+      "workspaces": "Espaces de travail",
+      "scratchpad": "Fenêtres cachées",
+      "window": "Titre de la fenêtre",
+      "stats": "Système",
+      "clock": "Horloge",
+      "power": "Bouton d’arrêt",
+      "mode": "Mode de Sway (s'affiche pendant le redimensionnement avec Super+R)",
+      "language": "Disposition du clavier",
+      "bluetooth": "Bluetooth",
+      "backlight": "Luminosité",
+      "temperature": "Température",
+      "disk": "Disque",
+      "idle": "Garder éveillé (œil ouvert : pas de verrouillage)"
+    },
+    "system": {
+      "help": "Le bloc Système réunit le volume, la zone de notification et le reste en un seul élément.",
+      "pulseaudio": "Volume",
+      "tray": "Zone de notification",
+      "network": "Réseau",
+      "cpu": "Processeur",
+      "memory": "Mémoire",
+      "battery": "Batterie"
+    },
+    "unsaved": "Des changements ne sont pas appliqués",
+    "apply": "Appliquer",
+    "discard": "Annuler les changements",
+    "applied": "La barre a changé.",
+    "failed": "Impossible d’appliquer : {reason}",
+    "reset": {
+      "button": "Revenir à l’aspect de Soplos",
+      "title": "Revenir à l’aspect de Soplos",
+      "text": "La barre redevient celle avec laquelle commence tout nouvel utilisateur de Soplos. La première fois, tes fichiers sont gardés à côté sous le nom .sway-ricing-bak.",
+      "confirm": "Revenir",
+      "done": "La barre est de nouveau celle de Soplos."
+    }
+  },
+  "windows": {
+    "notSway": "Ce n'est pas une session Sway. Tu peux regarder et essayer les commandes ici, mais rien n'est écrit.",
+    "noFile": "Tu n'as pas encore de configuration Sway à toi. Celle de Soplos est affichée ; ton fichier est créé quand tu appliques.",
+    "broken": "Ta configuration Sway est illisible, donc rien n'est modifié : {reason}",
+    "preview": "Aperçu",
+    "border": {
+      "title": "Bordure des fenêtres",
+      "help": "L'épaisseur de la ligne autour de chaque fenêtre. 0 veut dire sans ligne."
+    },
+    "inner": {
+      "title": "Espace entre les fenêtres",
+      "help": "L'écart entre deux fenêtres."
+    },
+    "outer": {
+      "title": "Espace au bord",
+      "help": "L'écart entre les fenêtres et les bords de l'écran."
+    },
+    "focus": {
+      "title": "Focus",
+      "help": "Dans quelle fenêtre tu écris.",
+      "follow": "Suit la souris",
+      "click": "Seulement quand je clique"
+    },
+    "unsaved": "Des changements ne sont pas appliqués",
+    "apply": "Appliquer",
+    "discard": "Annuler les changements",
+    "applied": "Les fenêtres ont changé.",
+    "failed": "Impossible d'appliquer : {reason}",
+    "reset": {
+      "button": "Revenir au style Soplos",
+      "title": "Revenir au style Soplos",
+      "text": "La bordure et les espaces redeviennent ceux de Soplos. La première fois, ton fichier est conservé à côté sous le nom config.sway-ricing-bak.",
+      "confirm": "Revenir",
+      "done": "Les fenêtres sont de nouveau celles de Soplos."
+    }
+  },
+  "wallpapers": {
+    "applied": "Le fond d'écran a changé.",
+    "pictures": {
+      "title": "Images",
+      "help": "Les images du dossier. Super+Shift+W ouvre aussi le sélecteur d'hexagones."
+    },
+    "mode": {
+      "title": "Comment il s'adapte à l'écran",
+      "fill": "Remplir",
+      "fillHelp": "Couvre tout l'écran ; l'image peut être coupée.",
+      "fit": "Ajuster",
+      "fitHelp": "L'image entière, avec des bandes si besoin.",
+      "stretch": "Étirer",
+      "stretchHelp": "Remplit l'écran et déforme l'image.",
+      "center": "Centrer",
+      "centerHelp": "Taille d'origine, au milieu.",
+      "tile": "Mosaïque",
+      "tileHelp": "Répète l'image."
+    }
+  },
+  "launcher": {
+    "applied": "Le lanceur et les notifications ont changé.",
+    "launcher": {
+      "title": "Lanceur",
+      "help": "La liste des applications (Super+D).",
+      "center": "Centre",
+      "top": "Haut",
+      "width": "Largeur",
+      "lines": "Lignes",
+      "radius": "Coins arrondis"
+    },
+    "notices": {
+      "title": "Notifications",
+      "help": "Les messages des programmes.",
+      "top-left": "En haut à gauche",
+      "top-right": "En haut à droite",
+      "bottom-left": "En bas à gauche",
+      "bottom-right": "En bas à droite",
+      "width": "Largeur",
+      "seconds": "Durée à l'écran",
+      "secondsHelp": "0 les garde jusqu'à ce que tu les fermes.",
+      "radius": "Coins arrondis"
+    },
+    "reset": {
+      "button": "Revenir au style Soplos",
+      "title": "Revenir au style Soplos",
+      "text": "Le lanceur et les notifications redeviennent ceux de Soplos. La première fois, tes fichiers sont conservés à côté sous le nom .sway-ricing-bak.",
+      "confirm": "Revenir",
+      "done": "Le lanceur et les notifications sont de nouveau ceux de Soplos."
+    }
+  },
+  "appearance": {
+    "applied": "L'apparence a changé.",
+    "icons": {
+      "title": "Icônes",
+      "help": "Les icônes des applications."
+    },
+    "gtk": {
+      "title": "Thème des fenêtres",
+      "help": "L'aspect des boutons et des fenêtres des applications."
+    },
+    "cursor": {
+      "title": "Curseur de la souris",
+      "size": "Taille du curseur"
+    },
+    "font": {
+      "title": "Police",
+      "size": "Taille de la police",
+      "sample": "Portez ce vieux whisky au juge blond qui fume"
+    },
+    "note": "Les applications déjà ouvertes gardent l'ancien aspect jusqu'à ce que tu les rouvres."
+  },
+  "login": {
+    "applied": "L'écran de verrouillage a changé.",
+    "systemNote": "L'écran de connexion appartient à tout le système et c'est l'administrateur qui le change. Ici tu changes ton écran de verrouillage.",
+    "lock": {
+      "title": "Image de l'écran de verrouillage",
+      "own": "C'est ta propre image.",
+      "default": "C'est maintenant l'image de Soplos."
+    },
+    "reset": {
+      "button": "Image de Soplos",
+      "title": "Image de Soplos",
+      "text": "L'écran de verrouillage revient à l'image de Soplos. Ton fichier d'image est supprimé.",
+      "confirm": "Revenir",
+      "done": "L'écran de verrouillage a de nouveau l'image de Soplos."
+    }
+  },
+  "shortcuts": {
+    "search": "Rechercher",
+    "help": "Appuie sur le crayon pour changer les touches d'un raccourci. Tes changements sont gardés dans ton fichier Sway.",
+    "none": "Rien trouvé.",
+    "changed": "Le raccourci a changé.",
+    "taken": "Ces touches sont déjà utilisées par : {name}",
+    "restore": "Revenir à {keys}",
+    "change": "Changer les touches",
+    "dir": {
+      "left": "gauche",
+      "right": "droite",
+      "up": "haut",
+      "down": "bas"
+    },
+    "modal": {
+      "title": "Changer les touches : {name}",
+      "mods": "Choisis les touches que tu maintiens",
+      "press": "Appuie maintenant sur la dernière touche"
+    },
+    "cmd": {
+      "kill": "Fermer la fenêtre",
+      "reload": "Recharger Sway",
+      "terminal": "Ouvrir le terminal",
+      "launcher": "Ouvrir le lanceur",
+      "lock": "Verrouiller l'écran",
+      "powermenu": "Menu d'alimentation",
+      "shortcuts": "Afficher les raccourcis",
+      "wallpaper": "Choisir le fond d'écran",
+      "files": "Ouvrir le gestionnaire de fichiers",
+      "browser": "Ouvrir le navigateur web",
+      "screenshot": "Faire une capture d'écran",
+      "screenshotRegion": "Capture d'une zone",
+      "colorPicker": "Choisir une couleur",
+      "fullscreen": "Plein écran",
+      "floating": "Fenêtre flottante oui ou non",
+      "focusToggle": "Passer de la mosaïque au flottant",
+      "focusParent": "Sélectionner le conteneur",
+      "scratchShow": "Afficher les fenêtres cachées",
+      "scratchMove": "Cacher la fenêtre",
+      "splitH": "Prochaine fenêtre à côté",
+      "splitV": "Prochaine fenêtre en dessous",
+      "stacking": "Disposition : empilées",
+      "tabbed": "Disposition : onglets",
+      "toggleSplit": "Disposition : changer la division",
+      "resize": "Mode redimensionnement",
+      "focus": "Focus : {dir}",
+      "move": "Déplacer la fenêtre : {dir}",
+      "workspace": "Aller à l'espace de travail {n}",
+      "carry": "Envoyer la fenêtre à l'espace de travail {n}",
+      "mute": "Couper le son",
+      "volumeDown": "Baisser le volume",
+      "volumeUp": "Monter le volume",
+      "micMute": "Couper le microphone",
+      "brightnessDown": "Écran plus sombre",
+      "brightnessUp": "Écran plus clair"
+    }
+  },
+  "workspaces": {
+    "applied": "Les espaces de travail ont changé.",
+    "count": {
+      "title": "Combien",
+      "help": "Super + chiffre va à un espace de travail ; Super + Shift + chiffre y envoie la fenêtre.",
+      "less": "Moins",
+      "more": "Plus"
+    },
+    "keys": {
+      "title": "Touches",
+      "help": "Les touches de chaque espace de travail."
+    },
+    "barNote": "La barre affiche autant d'espaces de travail que tu en règles ici."
+  }
+}

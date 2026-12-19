@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [3.0.0] - 2026-12-19
+
+First stable release: the appearance program of Soplos Linux Sway, in the style of Soplos Theme Manager, Soplos Look Manager and Soplos Layout Switcher.
+
+### Added
+
+- Eight pages: Wallpapers, Windows, Panel, Launcher and notices, Appearance, Login and lock, Shortcuts and Workspaces.
+- Wallpapers: the pictures of a folder (`/usr/share/backgrounds` by default, or the one the user chooses and the page remembers), shown with small copies made once and kept in `~/.cache/soplos-sway-ricing/thumbs`; the way the picture fits the screen.
+- Windows: border, space between windows, space to the edge of the screen and focus that follows the mouse, with a preview.
+- Panel: position, style (bar or islands), height and distance from the edge; pieces placed in the left, center and right zones, with fourteen pieces to choose from and the modules of the System block; preview of the result.
+- Launcher and notices: Fuzzel (position, width, lines, rounded corners) and Mako (position, width, time on screen, rounded corners).
+- Appearance: icon theme, GTK theme, mouse cursor and size, font and size.
+- Login and lock: the picture of the lock screen. `soplos-lock` adds the user's `~/.config/soplos-sway/lock.css` to the style of Soplos when it exists.
+- Shortcuts: the shortcuts of Sway with a name for each, search, change of keys (modifiers chosen, last key pressed, so Sway does not take the keys of the program), refusal of keys already in use, and back to the keys of Soplos. The lines are changed in place, so Soplos Shortcuts keeps reading them.
+- Workspaces: from 1 to 20, with their keys; the panel shows as many workspaces as there are.
+- The interface in English, Spanish, German, French, Italian, Portuguese, Romanian and Russian; it starts in the system language and falls back to English. Light or dark theme from the system.
+- Window in the style of the other Soplos 3.0 programs: frameless card with a fixed header, single instance, shortcuts F1, Ctrl+1 to Ctrl+8, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+Q.
+- Nine screenshots of the program, in English, in `src-tauri/resources/screenshots/`, in the README and in the metainfo, with their captions in the eight languages. The package installs them, so the software centers can show them.
+- Manual page (`soplos-sway-ricing.1`), metainfo in eight languages and the copyright file, installed by the package.
+
+### Notes
+
+- Only the changed lines are written; the first time, the original of every file is kept as `<name>.sway-ricing-bak`; every file is written whole or not at all.
+- Nothing is written outside a session of Sway. `SWAY_RICING_CONFIG_DIR` and `SWAY_RICING_FORCE=1` let the program be tried on another folder.

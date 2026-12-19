@@ -1,0 +1,349 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Minimieren",
+      "maximize": "Maximieren",
+      "restore": "Wiederherstellen",
+      "close": "Schließen"
+    }
+  },
+  "sidebar": {
+    "switchToLight": "Zum hellen Thema wechseln",
+    "switchToDark": "Zum dunklen Thema wechseln",
+    "interfaceLanguage": "Sprache dieses Fensters",
+    "aboutTooltip": "Über Soplos Sway Ricing (F1)"
+  },
+  "about": {
+    "version": "Version {version}",
+    "tagline": "Das Aussehen von Soplos Sway ändern, ohne Dateien zu bearbeiten",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Lizenziert unter GPL-3.0 oder neuer"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "apply": "Anwenden",
+    "discard": "Änderungen verwerfen",
+    "unsaved": "Es gibt nicht angewendete Änderungen",
+    "failed": "Es konnte nicht angewendet werden: {reason}",
+    "notSway": "Das ist keine Sway-Sitzung. Du kannst die Regler ansehen und ausprobieren, aber es wird nichts geschrieben.",
+    "folder": "Ordner",
+    "chooseFolder": "Anderen Ordner wählen",
+    "pickFolderTitle": "Wähle einen Ordner mit Bildern",
+    "noPictures": "In diesem Ordner gibt es keine Bilder."
+  },
+  "jobs": {
+    "close": "Schließen"
+  },
+  "tabs": {
+    "wallpapers": {
+      "label": "Hintergründe",
+      "title": "Hintergrundbilder"
+    },
+    "windows": {
+      "label": "Fenster",
+      "title": "Fenster"
+    },
+    "bar": {
+      "label": "Panel",
+      "title": "Panel"
+    },
+    "launcher": {
+      "label": "Suche und Hinweise",
+      "title": "Suche und Hinweise"
+    },
+    "appearance": {
+      "label": "Aussehen",
+      "title": "Aussehen"
+    },
+    "login": {
+      "label": "Anmeldung und Sperre",
+      "title": "Anmeldung und Sperrbildschirm"
+    },
+    "shortcuts": {
+      "label": "Kürzel",
+      "title": "Tastenkürzel"
+    },
+    "workspaces": {
+      "label": "Arbeitsflächen",
+      "title": "Arbeitsflächen"
+    }
+  },
+  "empty": {
+    "text": "Diese Seite ist noch nicht geschrieben."
+  },
+  "bar": {
+    "notSway": "Das ist keine Sway-Sitzung. Hier kannst du die Bedienelemente ansehen und ausprobieren, aber es wird nichts geschrieben.",
+    "noFile": "Du hast noch keine eigene Waybar-Konfiguration. Die Leiste von Soplos wird angezeigt; deine Datei entsteht beim Anwenden.",
+    "broken": "Deine Waybar-Konfiguration kann nicht gelesen werden, daher wird nichts geändert: {reason}",
+    "preview": "Vorschau",
+    "position": {
+      "title": "Position",
+      "help": "Wo die Leiste auf dem Bildschirm sitzt.",
+      "top": "Oben",
+      "bottom": "Unten"
+    },
+    "style": {
+      "title": "Stil",
+      "help": "Eine Leiste über die ganze Breite oder jeder Block für sich.",
+      "bar": "Leiste",
+      "islands": "Inseln"
+    },
+    "height": {
+      "title": "Höhe",
+      "help": "Wie hoch die Leiste ist."
+    },
+    "margin": {
+      "title": "Abstand zum Rand",
+      "help": "Platz zwischen der Leiste und den Rändern des Bildschirms."
+    },
+    "pieces": {
+      "title": "Elemente",
+      "help": "Was die Leiste zeigt und wo. Verschiebe die Elemente mit den Pfeilen.",
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts",
+      "none": "Hier ist nichts",
+      "available": "Nicht in der Leiste",
+      "add": "Hinzufügen zu:",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
+      "remove": "Aus der Leiste entfernen"
+    },
+    "piece": {
+      "logo": "Soplos-Menü",
+      "workspaces": "Arbeitsflächen",
+      "scratchpad": "Versteckte Fenster",
+      "window": "Titel des Fensters",
+      "stats": "System",
+      "clock": "Uhr",
+      "power": "Ausschalter",
+      "mode": "Sway-Modus (erscheint beim Ändern der Größe mit Super+R)",
+      "language": "Tastaturlayout",
+      "bluetooth": "Bluetooth",
+      "backlight": "Helligkeit",
+      "temperature": "Temperatur",
+      "disk": "Festplatte",
+      "idle": "Wachhalten (offenes Auge: keine Sperre)"
+    },
+    "system": {
+      "help": "Der Block System fasst Lautstärke, Tray und den Rest in einem Element zusammen.",
+      "pulseaudio": "Lautstärke",
+      "tray": "Tray",
+      "network": "Netzwerk",
+      "cpu": "Prozessor",
+      "memory": "Speicher",
+      "battery": "Akku"
+    },
+    "unsaved": "Es gibt nicht angewendete Änderungen",
+    "apply": "Anwenden",
+    "discard": "Änderungen verwerfen",
+    "applied": "Die Leiste hat sich geändert.",
+    "failed": "Es konnte nicht angewendet werden: {reason}",
+    "reset": {
+      "button": "Zurück zum Soplos-Aussehen",
+      "title": "Zurück zum Soplos-Aussehen",
+      "text": "Die Leiste wird wieder die, mit der jeder neue Soplos-Benutzer beginnt. Beim ersten Mal werden deine Dateien daneben als .sway-ricing-bak aufbewahrt.",
+      "confirm": "Zurücksetzen",
+      "done": "Die Leiste ist wieder die von Soplos."
+    }
+  },
+  "windows": {
+    "notSway": "Das ist keine Sway-Sitzung. Du kannst die Regler ansehen und ausprobieren, aber es wird nichts geschrieben.",
+    "noFile": "Du hast noch keine eigene Sway-Konfiguration. Die von Soplos wird angezeigt; deine Datei wird beim Anwenden angelegt.",
+    "broken": "Deine Sway-Konfiguration kann nicht gelesen werden, deshalb wird nichts geändert: {reason}",
+    "preview": "Vorschau",
+    "border": {
+      "title": "Fensterrand",
+      "help": "Wie dick die Linie um jedes Fenster ist. 0 heißt keine Linie."
+    },
+    "inner": {
+      "title": "Abstand zwischen Fenstern",
+      "help": "Der Abstand zwischen zwei Fenstern."
+    },
+    "outer": {
+      "title": "Abstand zum Rand",
+      "help": "Der Abstand zwischen den Fenstern und den Bildschirmrändern."
+    },
+    "focus": {
+      "title": "Fokus",
+      "help": "In welches Fenster du schreibst.",
+      "follow": "Folgt der Maus",
+      "click": "Nur wenn ich klicke"
+    },
+    "unsaved": "Es gibt nicht angewendete Änderungen",
+    "apply": "Anwenden",
+    "discard": "Änderungen verwerfen",
+    "applied": "Die Fenster haben sich geändert.",
+    "failed": "Es konnte nicht angewendet werden: {reason}",
+    "reset": {
+      "button": "Zurück zum Soplos-Aussehen",
+      "title": "Zurück zum Soplos-Aussehen",
+      "text": "Rand und Abstände werden wieder die von Soplos. Beim ersten Mal bleibt deine Datei daneben als config.sway-ricing-bak erhalten.",
+      "confirm": "Zurücksetzen",
+      "done": "Die Fenster sind wieder die von Soplos."
+    }
+  },
+  "wallpapers": {
+    "applied": "Der Hintergrund hat sich geändert.",
+    "pictures": {
+      "title": "Bilder",
+      "help": "Die Bilder des Ordners. Super+Shift+W öffnet auch die Sechseck-Auswahl."
+    },
+    "mode": {
+      "title": "Wie es zum Bildschirm passt",
+      "fill": "Füllen",
+      "fillHelp": "Deckt den ganzen Bildschirm ab; das Bild kann beschnitten werden.",
+      "fit": "Einpassen",
+      "fitHelp": "Das ganze Bild, bei Bedarf mit Balken.",
+      "stretch": "Strecken",
+      "stretchHelp": "Füllt den Bildschirm und verzerrt das Bild.",
+      "center": "Zentrieren",
+      "centerHelp": "Originalgröße, in der Mitte.",
+      "tile": "Kacheln",
+      "tileHelp": "Wiederholt das Bild."
+    }
+  },
+  "launcher": {
+    "applied": "Der Starter und die Benachrichtigungen haben sich geändert.",
+    "launcher": {
+      "title": "Starter",
+      "help": "Die Liste der Anwendungen (Super+D).",
+      "center": "Mitte",
+      "top": "Oben",
+      "width": "Breite",
+      "lines": "Zeilen",
+      "radius": "Abgerundete Ecken"
+    },
+    "notices": {
+      "title": "Benachrichtigungen",
+      "help": "Die Meldungen der Programme.",
+      "top-left": "Oben links",
+      "top-right": "Oben rechts",
+      "bottom-left": "Unten links",
+      "bottom-right": "Unten rechts",
+      "width": "Breite",
+      "seconds": "Zeit auf dem Bildschirm",
+      "secondsHelp": "Bei 0 bleiben sie, bis du sie schließt.",
+      "radius": "Abgerundete Ecken"
+    },
+    "reset": {
+      "button": "Zurück zum Soplos-Aussehen",
+      "title": "Zurück zum Soplos-Aussehen",
+      "text": "Starter und Benachrichtigungen werden wieder die von Soplos. Beim ersten Mal bleiben deine Dateien daneben als .sway-ricing-bak erhalten.",
+      "confirm": "Zurücksetzen",
+      "done": "Starter und Benachrichtigungen sind wieder die von Soplos."
+    }
+  },
+  "appearance": {
+    "applied": "Das Aussehen hat sich geändert.",
+    "icons": {
+      "title": "Symbole",
+      "help": "Die Symbole der Anwendungen."
+    },
+    "gtk": {
+      "title": "Fenster-Theme",
+      "help": "Das Aussehen der Schaltflächen und Fenster der Anwendungen."
+    },
+    "cursor": {
+      "title": "Mauszeiger",
+      "size": "Zeigergröße"
+    },
+    "font": {
+      "title": "Schrift",
+      "size": "Schriftgröße",
+      "sample": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern"
+    },
+    "note": "Bereits geöffnete Anwendungen behalten das alte Aussehen, bis du sie neu öffnest."
+  },
+  "login": {
+    "applied": "Der Sperrbildschirm hat sich geändert.",
+    "systemNote": "Der Anmeldebildschirm gehört zum ganzen System und wird vom Administrator geändert. Hier änderst du deinen Sperrbildschirm.",
+    "lock": {
+      "title": "Bild des Sperrbildschirms",
+      "own": "Das ist dein eigenes Bild.",
+      "default": "Jetzt ist es das Bild von Soplos."
+    },
+    "reset": {
+      "button": "Bild von Soplos",
+      "title": "Bild von Soplos",
+      "text": "Der Sperrbildschirm geht zurück zum Bild von Soplos. Deine Bilddatei wird gelöscht.",
+      "confirm": "Zurücksetzen",
+      "done": "Der Sperrbildschirm hat wieder das Bild von Soplos."
+    }
+  },
+  "shortcuts": {
+    "search": "Suchen",
+    "help": "Klicke auf den Stift, um die Tasten einer Tastenkombination zu ändern. Deine Änderungen stehen in deiner Sway-Datei.",
+    "none": "Nichts gefunden.",
+    "changed": "Die Tastenkombination hat sich geändert.",
+    "taken": "Diese Tasten benutzt schon: {name}",
+    "restore": "Zurück zu {keys}",
+    "change": "Tasten ändern",
+    "dir": {
+      "left": "links",
+      "right": "rechts",
+      "up": "oben",
+      "down": "unten"
+    },
+    "modal": {
+      "title": "Tasten ändern: {name}",
+      "mods": "Wähle die Tasten, die du gedrückt hältst",
+      "press": "Drücke jetzt die letzte Taste"
+    },
+    "cmd": {
+      "kill": "Fenster schließen",
+      "reload": "Sway neu laden",
+      "terminal": "Terminal öffnen",
+      "launcher": "Starter öffnen",
+      "lock": "Bildschirm sperren",
+      "powermenu": "Energiemenü",
+      "shortcuts": "Tastenkombinationen anzeigen",
+      "wallpaper": "Hintergrund wählen",
+      "files": "Dateimanager öffnen",
+      "browser": "Webbrowser öffnen",
+      "screenshot": "Screenshot machen",
+      "screenshotRegion": "Screenshot eines Bereichs",
+      "colorPicker": "Farbe wählen",
+      "fullscreen": "Vollbild",
+      "floating": "Schwebendes Fenster ein oder aus",
+      "focusToggle": "Zwischen Kacheln und Schweben wechseln",
+      "focusParent": "Container auswählen",
+      "scratchShow": "Versteckte Fenster zeigen",
+      "scratchMove": "Fenster verstecken",
+      "splitH": "Nächstes Fenster daneben",
+      "splitV": "Nächstes Fenster darunter",
+      "stacking": "Anordnung: gestapelt",
+      "tabbed": "Anordnung: Reiter",
+      "toggleSplit": "Anordnung: Teilung ändern",
+      "resize": "Größenmodus",
+      "focus": "Fokus: {dir}",
+      "move": "Fenster bewegen: {dir}",
+      "workspace": "Zu Arbeitsfläche {n}",
+      "carry": "Fenster zu Arbeitsfläche {n} schicken",
+      "mute": "Ton stumm",
+      "volumeDown": "Leiser",
+      "volumeUp": "Lauter",
+      "micMute": "Mikrofon stumm",
+      "brightnessDown": "Bildschirm dunkler",
+      "brightnessUp": "Bildschirm heller"
+    }
+  },
+  "workspaces": {
+    "applied": "Die Arbeitsflächen haben sich geändert.",
+    "count": {
+      "title": "Wie viele",
+      "help": "Super + Zahl wechselt zu einer Arbeitsfläche; Super + Shift + Zahl bringt das Fenster dorthin.",
+      "less": "Weniger",
+      "more": "Mehr"
+    },
+    "keys": {
+      "title": "Tasten",
+      "help": "Die Tasten jeder Arbeitsfläche."
+    },
+    "barNote": "Die Leiste zeigt so viele Arbeitsflächen, wie du hier einstellst."
+  }
+}

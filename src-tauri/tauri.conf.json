@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "soplos-sway-ricing",
+  "version": "3.0.0",
+  "identifier": "org.soplos.swayricing",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1436",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Soplos Sway Ricing",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb"
+    ],
+    "publisher": "Sergi Perich",
+    "homepage": "https://soplos.org",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "category": "Utility",
+    "shortDescription": "Customize the look of Soplos Sway",
+    "longDescription": "Soplos Sway Ricing changes the look of Soplos Sway without editing files: the bar, the windows, the launcher, the lock screen and the keyboard shortcuts. It writes next to the files of the user and can go back to the look of Soplos at any time.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "section": "utils",
+        "priority": "optional",
+        "depends": [
+          "sway",
+          "waybar"
+        ],
+        "recommends": [
+          "fuzzel",
+          "mako-notifier | mako",
+          "dconf-cli"
+        ],
+        "changelog": "../CHANGELOG.md",
+        "desktopTemplate": "resources/debian/soplos-sway-ricing.desktop.hbs",
+        "files": {
+          "/usr/share/metainfo/org.soplos.swayricing.metainfo.xml": "resources/appstream/org.soplos.swayricing.metainfo.xml",
+          "/usr/share/doc/soplos-sway-ricing/copyright": "resources/debian/copyright",
+          "/usr/share/man/man1/soplos-sway-ricing.1.gz": "resources/docs/soplos-sway-ricing.1.gz",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot01.png": "resources/screenshots/screenshot01.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot02.png": "resources/screenshots/screenshot02.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot03.png": "resources/screenshots/screenshot03.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot04.png": "resources/screenshots/screenshot04.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot05.png": "resources/screenshots/screenshot05.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot06.png": "resources/screenshots/screenshot06.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot07.png": "resources/screenshots/screenshot07.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot08.png": "resources/screenshots/screenshot08.png",
+          "/usr/share/doc/soplos-sway-ricing/screenshots/screenshot09.png": "resources/screenshots/screenshot09.png"
+        }
+      }
+    }
+  }
+}

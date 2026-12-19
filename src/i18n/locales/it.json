@@ -1,0 +1,349 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Riduci a icona",
+      "maximize": "Ingrandisci",
+      "restore": "Ripristina",
+      "close": "Chiudi"
+    }
+  },
+  "sidebar": {
+    "switchToLight": "Passa al tema chiaro",
+    "switchToDark": "Passa al tema scuro",
+    "interfaceLanguage": "Lingua di questa finestra",
+    "aboutTooltip": "Informazioni su Soplos Sway Ricing (F1)"
+  },
+  "about": {
+    "version": "Versione {version}",
+    "tagline": "Cambia l’aspetto di Soplos Sway senza modificare file",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Rilasciato con licenza GPL-3.0 o successiva"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "apply": "Applica",
+    "discard": "Scarta le modifiche",
+    "unsaved": "Ci sono modifiche non applicate",
+    "failed": "Non è stato possibile applicare: {reason}",
+    "notSway": "Questa non è una sessione di Sway. Qui puoi guardare e provare i controlli, ma non viene scritto nulla.",
+    "folder": "Cartella",
+    "chooseFolder": "Scegli un'altra cartella",
+    "pickFolderTitle": "Scegli una cartella con immagini",
+    "noPictures": "Non ci sono immagini in questa cartella."
+  },
+  "jobs": {
+    "close": "Chiudi"
+  },
+  "tabs": {
+    "wallpapers": {
+      "label": "Sfondi",
+      "title": "Sfondi"
+    },
+    "windows": {
+      "label": "Finestre",
+      "title": "Finestre"
+    },
+    "bar": {
+      "label": "Pannello",
+      "title": "Pannello"
+    },
+    "launcher": {
+      "label": "Ricerca e avvisi",
+      "title": "Ricerca e avvisi"
+    },
+    "appearance": {
+      "label": "Aspetto",
+      "title": "Aspetto"
+    },
+    "login": {
+      "label": "Accesso e blocco",
+      "title": "Accesso e schermata di blocco"
+    },
+    "shortcuts": {
+      "label": "Scorciatoie",
+      "title": "Scorciatoie da tastiera"
+    },
+    "workspaces": {
+      "label": "Spazi di lavoro",
+      "title": "Spazi di lavoro"
+    }
+  },
+  "empty": {
+    "text": "Questa pagina non è ancora scritta."
+  },
+  "bar": {
+    "notSway": "Questa non è una sessione di Sway. Qui puoi guardare e provare i controlli, ma non si scrive nulla.",
+    "noFile": "Non hai ancora una configurazione di Waybar tua. Si mostra la barra di Soplos; il tuo file si crea quando applichi.",
+    "broken": "La tua configurazione di Waybar non si può leggere, quindi non si cambia nulla: {reason}",
+    "preview": "Anteprima",
+    "position": {
+      "title": "Posizione",
+      "help": "Dove sta la barra sullo schermo.",
+      "top": "In alto",
+      "bottom": "In basso"
+    },
+    "style": {
+      "title": "Stile",
+      "help": "Una barra da un lato all’altro dello schermo, o ogni blocco per conto suo.",
+      "bar": "Barra",
+      "islands": "Isole"
+    },
+    "height": {
+      "title": "Altezza",
+      "help": "Quanto è alta la barra."
+    },
+    "margin": {
+      "title": "Distanza dal bordo",
+      "help": "Spazio tra la barra e i bordi dello schermo."
+    },
+    "pieces": {
+      "title": "Elementi",
+      "help": "Cosa mostra la barra e dove. Sposta gli elementi con le frecce.",
+      "left": "Sinistra",
+      "center": "Centro",
+      "right": "Destra",
+      "none": "Qui non c’è nulla",
+      "available": "Fuori dalla barra",
+      "add": "Aggiungi a:",
+      "moveUp": "Su",
+      "moveDown": "Giù",
+      "moveLeft": "A sinistra",
+      "moveRight": "A destra",
+      "remove": "Togli dalla barra"
+    },
+    "piece": {
+      "logo": "Menu di Soplos",
+      "workspaces": "Spazi di lavoro",
+      "scratchpad": "Finestre nascoste",
+      "window": "Titolo della finestra",
+      "stats": "Sistema",
+      "clock": "Orologio",
+      "power": "Pulsante di spegnimento",
+      "mode": "Modalità di Sway (appare durante il ridimensionamento con Super+R)",
+      "language": "Layout della tastiera",
+      "bluetooth": "Bluetooth",
+      "backlight": "Luminosità",
+      "temperature": "Temperatura",
+      "disk": "Disco",
+      "idle": "Mantieni attivo (occhio aperto: nessun blocco)"
+    },
+    "system": {
+      "help": "Il blocco Sistema unisce volume, area di notifica e il resto in un solo elemento.",
+      "pulseaudio": "Volume",
+      "tray": "Area di notifica",
+      "network": "Rete",
+      "cpu": "Processore",
+      "memory": "Memoria",
+      "battery": "Batteria"
+    },
+    "unsaved": "Ci sono modifiche non applicate",
+    "apply": "Applica",
+    "discard": "Scarta le modifiche",
+    "applied": "La barra è cambiata.",
+    "failed": "Non si è potuto applicare: {reason}",
+    "reset": {
+      "button": "Torna all’aspetto di Soplos",
+      "title": "Torna all’aspetto di Soplos",
+      "text": "La barra torna a essere quella con cui inizia ogni nuovo utente di Soplos. La prima volta, i tuoi file si conservano accanto come .sway-ricing-bak.",
+      "confirm": "Torna indietro",
+      "done": "La barra è di nuovo quella di Soplos."
+    }
+  },
+  "windows": {
+    "notSway": "Questa non è una sessione di Sway. Qui puoi guardare e provare i controlli, ma non viene scritto nulla.",
+    "noFile": "Non hai ancora una configurazione di Sway tua. Viene mostrata quella di Soplos; il tuo file viene creato quando applichi.",
+    "broken": "La tua configurazione di Sway non si può leggere, quindi non cambia nulla: {reason}",
+    "preview": "Anteprima",
+    "border": {
+      "title": "Bordo delle finestre",
+      "help": "Lo spessore della linea intorno a ogni finestra. 0 vuol dire nessuna linea."
+    },
+    "inner": {
+      "title": "Spazio tra le finestre",
+      "help": "Lo spazio tra due finestre."
+    },
+    "outer": {
+      "title": "Spazio dal bordo",
+      "help": "Lo spazio tra le finestre e i bordi dello schermo."
+    },
+    "focus": {
+      "title": "Focus",
+      "help": "In quale finestra scrivi.",
+      "follow": "Segue il mouse",
+      "click": "Solo quando faccio clic"
+    },
+    "unsaved": "Ci sono modifiche non applicate",
+    "apply": "Applica",
+    "discard": "Scarta le modifiche",
+    "applied": "Le finestre sono cambiate.",
+    "failed": "Non è stato possibile applicare: {reason}",
+    "reset": {
+      "button": "Torna allo stile di Soplos",
+      "title": "Torna allo stile di Soplos",
+      "text": "Il bordo e gli spazi tornano quelli di Soplos. La prima volta, il tuo file viene conservato accanto come config.sway-ricing-bak.",
+      "confirm": "Torna indietro",
+      "done": "Le finestre sono di nuovo quelle di Soplos."
+    }
+  },
+  "wallpapers": {
+    "applied": "Lo sfondo è cambiato.",
+    "pictures": {
+      "title": "Immagini",
+      "help": "Le immagini della cartella. Super+Shift+W apre anche il selettore a esagoni."
+    },
+    "mode": {
+      "title": "Come si adatta allo schermo",
+      "fill": "Riempi",
+      "fillHelp": "Copre tutto lo schermo; può tagliare l'immagine.",
+      "fit": "Adatta",
+      "fitHelp": "L'immagine intera, con bande se serve.",
+      "stretch": "Allunga",
+      "stretchHelp": "Riempie lo schermo e deforma l'immagine.",
+      "center": "Centra",
+      "centerHelp": "Dimensione originale, al centro.",
+      "tile": "Affianca",
+      "tileHelp": "Ripete l'immagine."
+    }
+  },
+  "launcher": {
+    "applied": "Il lanciatore e gli avvisi sono cambiati.",
+    "launcher": {
+      "title": "Lanciatore",
+      "help": "L'elenco delle applicazioni (Super+D).",
+      "center": "Centro",
+      "top": "In alto",
+      "width": "Larghezza",
+      "lines": "Righe",
+      "radius": "Angoli arrotondati"
+    },
+    "notices": {
+      "title": "Avvisi",
+      "help": "I messaggi dei programmi.",
+      "top-left": "In alto a sinistra",
+      "top-right": "In alto a destra",
+      "bottom-left": "In basso a sinistra",
+      "bottom-right": "In basso a destra",
+      "width": "Larghezza",
+      "seconds": "Tempo sullo schermo",
+      "secondsHelp": "0 li lascia finché non li chiudi.",
+      "radius": "Angoli arrotondati"
+    },
+    "reset": {
+      "button": "Torna allo stile di Soplos",
+      "title": "Torna allo stile di Soplos",
+      "text": "Il lanciatore e gli avvisi tornano quelli di Soplos. La prima volta, i tuoi file vengono conservati accanto come .sway-ricing-bak.",
+      "confirm": "Torna indietro",
+      "done": "Il lanciatore e gli avvisi sono di nuovo quelli di Soplos."
+    }
+  },
+  "appearance": {
+    "applied": "L'aspetto è cambiato.",
+    "icons": {
+      "title": "Icone",
+      "help": "Le icone delle applicazioni."
+    },
+    "gtk": {
+      "title": "Tema delle finestre",
+      "help": "L'aspetto dei pulsanti e delle finestre delle applicazioni."
+    },
+    "cursor": {
+      "title": "Cursore del mouse",
+      "size": "Dimensione del cursore"
+    },
+    "font": {
+      "title": "Carattere",
+      "size": "Dimensione del carattere",
+      "sample": "Quel fez misto cado bavagli in pezzi"
+    },
+    "note": "Le applicazioni già aperte mantengono il vecchio aspetto finché non le riapri."
+  },
+  "login": {
+    "applied": "La schermata di blocco è cambiata.",
+    "systemNote": "La schermata di accesso appartiene a tutto il sistema e la cambia l'amministratore. Qui cambi la tua schermata di blocco.",
+    "lock": {
+      "title": "Immagine della schermata di blocco",
+      "own": "Questa è la tua immagine.",
+      "default": "Ora è l'immagine di Soplos."
+    },
+    "reset": {
+      "button": "Immagine di Soplos",
+      "title": "Immagine di Soplos",
+      "text": "La schermata di blocco torna all'immagine di Soplos. Il file della tua immagine viene eliminato.",
+      "confirm": "Torna indietro",
+      "done": "La schermata di blocco ha di nuovo l'immagine di Soplos."
+    }
+  },
+  "shortcuts": {
+    "search": "Cerca",
+    "help": "Premi la matita per cambiare i tasti di una scorciatoia. Le modifiche restano nel tuo file di Sway.",
+    "none": "Nessun risultato.",
+    "changed": "La scorciatoia è cambiata.",
+    "taken": "Quei tasti sono già usati da: {name}",
+    "restore": "Torna a {keys}",
+    "change": "Cambia i tasti",
+    "dir": {
+      "left": "sinistra",
+      "right": "destra",
+      "up": "su",
+      "down": "giù"
+    },
+    "modal": {
+      "title": "Cambia i tasti: {name}",
+      "mods": "Scegli i tasti che tieni premuti",
+      "press": "Ora premi l'ultimo tasto"
+    },
+    "cmd": {
+      "kill": "Chiudi la finestra",
+      "reload": "Ricarica Sway",
+      "terminal": "Apri il terminale",
+      "launcher": "Apri il lanciatore",
+      "lock": "Blocca lo schermo",
+      "powermenu": "Menu di spegnimento",
+      "shortcuts": "Mostra le scorciatoie",
+      "wallpaper": "Scegli lo sfondo",
+      "files": "Apri il gestore di file",
+      "browser": "Apri il browser web",
+      "screenshot": "Fai uno screenshot",
+      "screenshotRegion": "Screenshot di un'area",
+      "colorPicker": "Scegli un colore",
+      "fullscreen": "Schermo intero",
+      "floating": "Finestra fluttuante sì o no",
+      "focusToggle": "Passa tra affiancate e fluttuanti",
+      "focusParent": "Seleziona il contenitore",
+      "scratchShow": "Mostra le finestre nascoste",
+      "scratchMove": "Nascondi la finestra",
+      "splitH": "Prossima finestra di lato",
+      "splitV": "Prossima finestra sotto",
+      "stacking": "Disposizione: in pila",
+      "tabbed": "Disposizione: schede",
+      "toggleSplit": "Disposizione: cambia la divisione",
+      "resize": "Modalità ridimensiona",
+      "focus": "Focus: {dir}",
+      "move": "Sposta la finestra: {dir}",
+      "workspace": "Vai allo spazio di lavoro {n}",
+      "carry": "Manda la finestra allo spazio di lavoro {n}",
+      "mute": "Silenzia l'audio",
+      "volumeDown": "Abbassa il volume",
+      "volumeUp": "Alza il volume",
+      "micMute": "Silenzia il microfono",
+      "brightnessDown": "Schermo più scuro",
+      "brightnessUp": "Schermo più chiaro"
+    }
+  },
+  "workspaces": {
+    "applied": "Gli spazi di lavoro sono cambiati.",
+    "count": {
+      "title": "Quanti",
+      "help": "Super + numero va a uno spazio di lavoro; Super + Shift + numero porta lì la finestra.",
+      "less": "Meno",
+      "more": "Più"
+    },
+    "keys": {
+      "title": "Tasti",
+      "help": "I tasti di ogni spazio di lavoro."
+    },
+    "barNote": "La barra mostra tanti spazi di lavoro quanti ne imposti qui."
+  }
+}

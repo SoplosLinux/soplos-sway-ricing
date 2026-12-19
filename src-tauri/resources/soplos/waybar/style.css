@@ -1,0 +1,147 @@
+@define-color bg #1a1a1a;
+@define-color panel #2a2a2a;
+@define-color orange #ff7d2e;
+@define-color yellow #fec431;
+@define-color red #ef5a33;
+@define-color text #e8e8e8;
+@define-color dim #8a8a8a;
+
+* {
+    font-family: "Ubuntu", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.95);
+    color: @text;
+    border-radius: 12px;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+#custom-logo {
+    background-image: url("/usr/share/branding-soplos/transparent-logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+    min-width: 36px;
+    margin: 0 4px 0 6px;
+}
+
+#workspaces {
+    margin: 5px 4px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 2px;
+    color: @dim;
+    background: transparent;
+    background-image: none;
+    border-radius: 8px;
+}
+
+#workspaces button:hover {
+    background: @panel;
+    color: @text;
+}
+
+#workspaces button.focused {
+    background: @orange;
+    color: @bg;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @bg;
+}
+
+#window {
+    background: @panel;
+    border-radius: 10px;
+    margin: 5px 4px;
+    padding: 0 6px;
+    color: @orange;
+    padding: 0 10px;
+}
+
+/* The windows hidden in the scratchpad; not shown while there are none. */
+#scratchpad {
+    background: @panel;
+    border-radius: 10px;
+    margin: 5px 4px;
+    padding: 0 10px;
+    color: @orange;
+}
+
+#scratchpad:hover {
+    background: @orange;
+    color: @bg;
+}
+
+#clock {
+    background: @panel;
+    border-radius: 10px;
+    margin: 5px 4px;
+    padding: 0 6px;
+    color: @yellow;
+    font-weight: bold;
+}
+
+#tray {
+    margin: 0 6px;
+}
+
+#stats {
+    background: @panel;
+    border-radius: 10px;
+    margin: 5px 4px;
+    padding: 0 6px;
+}
+
+#pulseaudio, #network, #cpu, #memory, #battery {
+    padding: 0 10px;
+    color: @text;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical {
+    color: @red;
+}
+
+#custom-power {
+    background: @panel;
+    color: @orange;
+    border-radius: 10px;
+    padding: 0 14px;
+    margin: 5px 6px 5px 2px;
+}
+
+#custom-power:hover {
+    background: @orange;
+    color: @bg;
+}
+
+tooltip {
+    background-color: rgba(26, 26, 26, 0.96);
+    border: 2px solid @orange;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 6px 10px;
+}

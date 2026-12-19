@@ -1,0 +1,87 @@
+{
+    "layer": "bottom",
+    "position": "bottom",
+    "height": 36,
+    "spacing": 6,
+    "modules-left": ["custom/logo", "sway/workspaces", "sway/scratchpad", "sway/window"],
+    "modules-center": [],
+    "modules-right": ["group/stats", "clock", "custom/power"],
+    "margin-bottom": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "custom/logo": {
+        "format": " ",
+        "on-click": "fuzzel",
+        "tooltip": false
+    },
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+    },
+    "sway/scratchpad": {
+        "format": "\uf2d2  {count}",
+        "show-empty": false,
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}",
+        "on-click": "swaymsg scratchpad show"
+    },
+    "sway/window": {
+        "format": "{}",
+        "max-length": 50
+    },
+    "clock": {
+        "format": "\uf017  {:%H:%M}",
+        "format-alt": "\uf017  {:L%x}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#ff7d2e'><b>{}</b></span>",
+                "weekdays": "<span color='#fec431'><b>{}</b></span>",
+                "days": "<span color='#e8e8e8'>{}</span>",
+                "today": "<span color='#ff7d2e'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": ["pulseaudio", "tray", "cpu", "memory", "battery"]
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "\uf026",
+        "format-icons": { "default": ["\uf027", "\uf028"] },
+        "tooltip": false,
+        "on-click": "/usr/bin/soplos-volume",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "\uf1eb  {essid}",
+        "format-ethernet": "\uf0ac  {ifname}",
+        "format-disconnected": "\uf071",
+        "tooltip-format": "{ifname}  {ipaddr}"
+    },
+    "cpu": {
+        "format": "\uf2db  {usage}%"
+    },
+    "memory": {
+        "format": "\udb80\udf5b  {percentage}%"
+    },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "\uf0e7  {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+    "custom/power": {
+        "format": "\uf011",
+        "on-click": "/usr/bin/soplos-powermenu",
+        "tooltip": false
+    }
+}

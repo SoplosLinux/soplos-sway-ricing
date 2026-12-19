@@ -1,0 +1,349 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Minimizar",
+      "maximize": "Maximizar",
+      "restore": "Restaurar",
+      "close": "Cerrar"
+    }
+  },
+  "sidebar": {
+    "switchToLight": "Cambiar al tema claro",
+    "switchToDark": "Cambiar al tema oscuro",
+    "interfaceLanguage": "Idioma de esta ventana",
+    "aboutTooltip": "Acerca de Soplos Sway Ricing (F1)"
+  },
+  "about": {
+    "version": "Versión {version}",
+    "tagline": "Cambia el aspecto de Soplos Sway sin editar ficheros",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Con licencia GPL-3.0 o posterior"
+  },
+  "common": {
+    "ok": "Aceptar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "apply": "Aplicar",
+    "discard": "Descartar cambios",
+    "unsaved": "Hay cambios sin aplicar",
+    "failed": "No se ha podido aplicar: {reason}",
+    "notSway": "Esta no es una sesión de Sway. Aquí puedes mirar y probar los controles, pero no se escribe nada.",
+    "folder": "Carpeta",
+    "chooseFolder": "Elegir otra carpeta",
+    "pickFolderTitle": "Elige una carpeta con imágenes",
+    "noPictures": "No hay imágenes en esta carpeta."
+  },
+  "jobs": {
+    "close": "Cerrar"
+  },
+  "tabs": {
+    "wallpapers": {
+      "label": "Fondos",
+      "title": "Fondos de pantalla"
+    },
+    "windows": {
+      "label": "Ventanas",
+      "title": "Ventanas"
+    },
+    "bar": {
+      "label": "Panel",
+      "title": "Panel"
+    },
+    "launcher": {
+      "label": "Buscador y avisos",
+      "title": "Buscador y avisos"
+    },
+    "appearance": {
+      "label": "Aspecto",
+      "title": "Aspecto"
+    },
+    "login": {
+      "label": "Inicio y bloqueo",
+      "title": "Inicio de sesión y bloqueo"
+    },
+    "shortcuts": {
+      "label": "Atajos",
+      "title": "Atajos de teclado"
+    },
+    "workspaces": {
+      "label": "Escritorios",
+      "title": "Escritorios"
+    }
+  },
+  "empty": {
+    "text": "Esta página todavía no está escrita."
+  },
+  "bar": {
+    "notSway": "Esta no es una sesión de Sway. Aquí puedes mirar y probar los controles, pero no se escribe nada.",
+    "noFile": "Todavía no tienes una configuración de Waybar propia. Se muestra la barra de Soplos; tu fichero se crea al aplicar.",
+    "broken": "No se puede leer tu configuración de Waybar, así que no se cambia nada: {reason}",
+    "preview": "Vista previa",
+    "position": {
+      "title": "Posición",
+      "help": "Dónde va la barra en la pantalla.",
+      "top": "Arriba",
+      "bottom": "Abajo"
+    },
+    "style": {
+      "title": "Estilo",
+      "help": "Una barra de lado a lado de la pantalla, o cada bloque por su cuenta.",
+      "bar": "Barra",
+      "islands": "Islas"
+    },
+    "height": {
+      "title": "Altura",
+      "help": "Lo alta que es la barra."
+    },
+    "margin": {
+      "title": "Distancia al borde",
+      "help": "Espacio entre la barra y los bordes de la pantalla."
+    },
+    "pieces": {
+      "title": "Piezas",
+      "help": "Lo que enseña la barra y dónde. Mueve las piezas con las flechas.",
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha",
+      "none": "Aquí no hay nada",
+      "available": "Fuera de la barra",
+      "add": "Añadir en:",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "moveLeft": "A la izquierda",
+      "moveRight": "A la derecha",
+      "remove": "Quitar de la barra"
+    },
+    "piece": {
+      "logo": "Menú de Soplos",
+      "workspaces": "Escritorios",
+      "scratchpad": "Ventanas escondidas",
+      "window": "Título de la ventana",
+      "stats": "Sistema",
+      "clock": "Reloj",
+      "power": "Botón de apagado",
+      "mode": "Modo de Sway (aparece al cambiar el tamaño con Super+R)",
+      "language": "Distribución del teclado",
+      "bluetooth": "Bluetooth",
+      "backlight": "Brillo",
+      "temperature": "Temperatura",
+      "disk": "Disco",
+      "idle": "Mantener la pantalla activa (ojo abierto: no se bloquea)"
+    },
+    "system": {
+      "help": "El bloque Sistema junta el volumen, la bandeja y lo demás en una sola pieza.",
+      "pulseaudio": "Volumen",
+      "tray": "Bandeja",
+      "network": "Red",
+      "cpu": "Procesador",
+      "memory": "Memoria",
+      "battery": "Batería"
+    },
+    "unsaved": "Hay cambios sin aplicar",
+    "apply": "Aplicar",
+    "discard": "Descartar cambios",
+    "applied": "La barra ha cambiado.",
+    "failed": "No se ha podido aplicar: {reason}",
+    "reset": {
+      "button": "Volver a lo de Soplos",
+      "title": "Volver a lo de Soplos",
+      "text": "La barra vuelve a ser la que tiene todo usuario nuevo de Soplos. La primera vez, tus ficheros se guardan al lado como .sway-ricing-bak.",
+      "confirm": "Volver",
+      "done": "La barra vuelve a ser la de Soplos."
+    }
+  },
+  "windows": {
+    "notSway": "Esta no es una sesión de Sway. Aquí puedes mirar y probar los controles, pero no se escribe nada.",
+    "noFile": "Todavía no tienes una configuración de Sway propia. Se muestra la de Soplos; tu fichero se crea al aplicar.",
+    "broken": "No se puede leer tu configuración de Sway, así que no se cambia nada: {reason}",
+    "preview": "Vista previa",
+    "border": {
+      "title": "Borde de las ventanas",
+      "help": "Lo gruesa que es la línea alrededor de cada ventana. 0 es sin línea."
+    },
+    "inner": {
+      "title": "Espacio entre ventanas",
+      "help": "El hueco entre dos ventanas."
+    },
+    "outer": {
+      "title": "Espacio al borde",
+      "help": "El hueco entre las ventanas y los bordes de la pantalla."
+    },
+    "focus": {
+      "title": "Foco",
+      "help": "En qué ventana escribes.",
+      "follow": "Sigue al ratón",
+      "click": "Solo cuando hago clic"
+    },
+    "unsaved": "Hay cambios sin aplicar",
+    "apply": "Aplicar",
+    "discard": "Descartar cambios",
+    "applied": "Las ventanas han cambiado.",
+    "failed": "No se ha podido aplicar: {reason}",
+    "reset": {
+      "button": "Volver a lo de Soplos",
+      "title": "Volver a lo de Soplos",
+      "text": "El borde y los espacios vuelven a ser los de Soplos. La primera vez, tu fichero se guarda al lado como config.sway-ricing-bak.",
+      "confirm": "Volver",
+      "done": "Las ventanas vuelven a ser las de Soplos."
+    }
+  },
+  "wallpapers": {
+    "applied": "El fondo ha cambiado.",
+    "pictures": {
+      "title": "Imágenes",
+      "help": "Las imágenes de la carpeta. Super+Shift+W también abre el selector de hexágonos."
+    },
+    "mode": {
+      "title": "Cómo se ajusta a la pantalla",
+      "fill": "Rellenar",
+      "fillHelp": "Cubre toda la pantalla; puede recortar la imagen.",
+      "fit": "Ajustar",
+      "fitHelp": "La imagen entera, con barras si hace falta.",
+      "stretch": "Estirar",
+      "stretchHelp": "Llena la pantalla y deforma la imagen.",
+      "center": "Centrar",
+      "centerHelp": "Tamaño original, en el medio.",
+      "tile": "Mosaico",
+      "tileHelp": "Repite la imagen."
+    }
+  },
+  "launcher": {
+    "applied": "El lanzador y los avisos han cambiado.",
+    "launcher": {
+      "title": "Lanzador",
+      "help": "La lista de aplicaciones (Super+D).",
+      "center": "Centro",
+      "top": "Arriba",
+      "width": "Ancho",
+      "lines": "Líneas",
+      "radius": "Esquinas redondeadas"
+    },
+    "notices": {
+      "title": "Avisos",
+      "help": "Los mensajes de los programas.",
+      "top-left": "Arriba a la izquierda",
+      "top-right": "Arriba a la derecha",
+      "bottom-left": "Abajo a la izquierda",
+      "bottom-right": "Abajo a la derecha",
+      "width": "Ancho",
+      "seconds": "Tiempo en pantalla",
+      "secondsHelp": "0 los deja hasta que los cierres.",
+      "radius": "Esquinas redondeadas"
+    },
+    "reset": {
+      "button": "Volver a lo de Soplos",
+      "title": "Volver a lo de Soplos",
+      "text": "El lanzador y los avisos vuelven a ser los de Soplos. La primera vez, tus ficheros se guardan al lado como .sway-ricing-bak.",
+      "confirm": "Volver",
+      "done": "El lanzador y los avisos vuelven a ser los de Soplos."
+    }
+  },
+  "appearance": {
+    "applied": "La apariencia ha cambiado.",
+    "icons": {
+      "title": "Iconos",
+      "help": "Los iconos de las aplicaciones."
+    },
+    "gtk": {
+      "title": "Tema de ventanas",
+      "help": "El aspecto de los botones y ventanas de las aplicaciones."
+    },
+    "cursor": {
+      "title": "Cursor del ratón",
+      "size": "Tamaño del cursor"
+    },
+    "font": {
+      "title": "Fuente",
+      "size": "Tamaño de la fuente",
+      "sample": "El veloz murciélago hindú comía feliz cardillo y kiwi"
+    },
+    "note": "Las aplicaciones que ya están abiertas mantienen el aspecto anterior hasta que las abras de nuevo."
+  },
+  "login": {
+    "applied": "La pantalla de bloqueo ha cambiado.",
+    "systemNote": "La pantalla de inicio de sesión es de todo el sistema y la cambia el administrador. Aquí cambias tu pantalla de bloqueo.",
+    "lock": {
+      "title": "Imagen de la pantalla de bloqueo",
+      "own": "Esta es tu propia imagen.",
+      "default": "Ahora es la imagen de Soplos."
+    },
+    "reset": {
+      "button": "Imagen de Soplos",
+      "title": "Imagen de Soplos",
+      "text": "La pantalla de bloqueo vuelve a la imagen de Soplos. Se borra el fichero de tu imagen.",
+      "confirm": "Volver",
+      "done": "La pantalla de bloqueo vuelve a tener la imagen de Soplos."
+    }
+  },
+  "shortcuts": {
+    "search": "Buscar",
+    "help": "Pulsa el lápiz para cambiar las teclas de un atajo. Tus cambios se guardan en tu fichero de Sway.",
+    "none": "No se ha encontrado nada.",
+    "changed": "El atajo ha cambiado.",
+    "taken": "Esas teclas ya las usa: {name}",
+    "restore": "Volver a {keys}",
+    "change": "Cambiar las teclas",
+    "dir": {
+      "left": "izquierda",
+      "right": "derecha",
+      "up": "arriba",
+      "down": "abajo"
+    },
+    "modal": {
+      "title": "Cambiar teclas: {name}",
+      "mods": "Elige las teclas que mantienes pulsadas",
+      "press": "Ahora pulsa la última tecla"
+    },
+    "cmd": {
+      "kill": "Cerrar la ventana",
+      "reload": "Recargar Sway",
+      "terminal": "Abrir la terminal",
+      "launcher": "Abrir el lanzador",
+      "lock": "Bloquear la pantalla",
+      "powermenu": "Menú de apagado",
+      "shortcuts": "Mostrar los atajos",
+      "wallpaper": "Elegir el fondo",
+      "files": "Abrir el gestor de archivos",
+      "browser": "Abrir el navegador web",
+      "screenshot": "Hacer una captura",
+      "screenshotRegion": "Captura de una zona",
+      "colorPicker": "Elegir un color",
+      "fullscreen": "Pantalla completa",
+      "floating": "Ventana flotante sí o no",
+      "focusToggle": "Cambiar entre mosaico y flotante",
+      "focusParent": "Seleccionar el contenedor",
+      "scratchShow": "Mostrar las ventanas ocultas",
+      "scratchMove": "Ocultar la ventana",
+      "splitH": "Siguiente ventana al lado",
+      "splitV": "Siguiente ventana debajo",
+      "stacking": "Disposición: apiladas",
+      "tabbed": "Disposición: pestañas",
+      "toggleSplit": "Disposición: cambiar la división",
+      "resize": "Modo cambiar tamaño",
+      "focus": "Foco: {dir}",
+      "move": "Mover la ventana: {dir}",
+      "workspace": "Ir al espacio de trabajo {n}",
+      "carry": "Enviar la ventana al espacio de trabajo {n}",
+      "mute": "Silenciar el sonido",
+      "volumeDown": "Bajar el volumen",
+      "volumeUp": "Subir el volumen",
+      "micMute": "Silenciar el micrófono",
+      "brightnessDown": "Pantalla más oscura",
+      "brightnessUp": "Pantalla más clara"
+    }
+  },
+  "workspaces": {
+    "applied": "Los espacios de trabajo han cambiado.",
+    "count": {
+      "title": "Cuántos",
+      "help": "Super + número va a un espacio de trabajo; Super + Shift + número lleva la ventana allí.",
+      "less": "Menos",
+      "more": "Más"
+    },
+    "keys": {
+      "title": "Teclas",
+      "help": "Las teclas de cada espacio de trabajo."
+    },
+    "barNote": "La barra muestra tantos espacios de trabajo como pongas aquí."
+  }
+}

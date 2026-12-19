@@ -1,0 +1,107 @@
+.TH "SOPLOS-SWAY-RICING" "1" "2026-12-19" "Soplos Linux" "User Commands"
+.SH NAME
+soplos-sway-ricing \- appearance program for Soplos Linux Sway
+.SH SYNOPSIS
+.B soplos-sway-ricing
+.SH DESCRIPTION
+.B soplos-sway-ricing
+changes how Soplos Linux Sway looks, from a graphical interface and without
+editing files. Built with Tauri 2, Rust and Svelte, it has eight pages:
+.IP \[bu] 2
+.B Wallpapers:
+the pictures of a folder (the wallpapers of the system by default, or the one
+the user chooses) and the way the picture fits the screen.
+.IP \[bu]
+.B Windows:
+border, space between windows, space to the edge of the screen and focus that
+follows the mouse.
+.IP \[bu]
+.B Panel:
+position, style (bar or islands), height and distance from the edge of the
+Waybar panel, the pieces it shows and where, and the modules of the System
+block.
+.IP \[bu]
+.B Launcher and notices:
+position, width, lines and rounded corners of Fuzzel; position, width, time on
+screen and rounded corners of the notices of Mako.
+.IP \[bu]
+.B Appearance:
+icon theme, GTK theme, mouse cursor and its size, font and its size.
+.IP \[bu]
+.B Login and lock:
+the picture of the lock screen. The login screen belongs to the whole system.
+.IP \[bu]
+.B Shortcuts:
+the keyboard shortcuts of Sway; the keys of one can be changed, and keys that
+are already in use are refused.
+.IP \[bu]
+.B Workspaces:
+how many there are, from 1 to 20.
+.P
+Only the lines a page is about are changed. The first time a file is changed,
+the one that was there is kept next to it as
+.IR <name>.sway-ricing-bak ,
+and that copy is never replaced. A file is written whole or not at all.
+Nothing is written outside a session of Sway. The window never runs as root.
+.P
+The interface is available in English, Spanish, German, French, Italian,
+Portuguese, Romanian and Russian. It starts in the system language and falls
+back to English.
+.SH ENVIRONMENT
+.TP
+.B SWAY_RICING_CONFIG_DIR
+Folder used instead of
+.IR ~/.config .
+With it, dconf is not changed either. Used to try the program without touching
+the real files.
+.TP
+.B SWAY_RICING_FORCE
+When set to 1, changes are written also outside a session of Sway.
+.SH KEYBOARD SHORTCUTS
+.TP
+.B F1
+About dialog.
+.TP
+.B Ctrl+1 \fRto\fB Ctrl+8
+The pages.
+.TP
+.B Ctrl+Tab
+Next page.
+.TP
+.B Ctrl+Shift+Tab
+Previous page.
+.TP
+.B Ctrl+Q
+Quit the application.
+.SH FILES
+.TP
+.I ~/.config/sway/config, ~/.config/sway/wallpaper.conf
+The configuration of Sway and its wallpaper.
+.TP
+.I ~/.config/waybar/config, ~/.config/waybar/ricing.css
+The Waybar panel and the style that Sway Ricing adds to it.
+.TP
+.I ~/.config/fuzzel/fuzzel.ini, ~/.config/mako/config
+The launcher and the notices.
+.TP
+.I ~/.config/soplos-sway/lock.css
+The picture of the lock screen, read by
+.BR soplos-lock .
+.TP
+.I ~/.cache/soplos-sway-ricing/thumbs/
+Small copies of the pictures, made once so the pages show quickly.
+.SH AUTHOR
+Written by Sergi Perich <info@soploslinux.com> for the Soplos Linux project.
+.SH COPYRIGHT
+Copyright \(co 2026 Sergi Perich <info@soploslinux.com>.
+.br
+License: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>.
+.br
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+.SH SEE ALSO
+.BR sway (5),
+.BR swaymsg (1),
+.BR waybar (5),
+.BR fuzzel.ini (5),
+.BR mako (5)

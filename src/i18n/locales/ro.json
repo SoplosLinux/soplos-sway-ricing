@@ -1,0 +1,349 @@
+{
+  "app": {
+    "window": {
+      "minimize": "Minimizează",
+      "maximize": "Maximizează",
+      "restore": "Restaurează",
+      "close": "Închide"
+    }
+  },
+  "sidebar": {
+    "switchToLight": "Treci la tema deschisă",
+    "switchToDark": "Treci la tema închisă",
+    "interfaceLanguage": "Limba acestei ferestre",
+    "aboutTooltip": "Despre Soplos Sway Ricing (F1)"
+  },
+  "about": {
+    "version": "Versiunea {version}",
+    "tagline": "Schimbă aspectul Soplos Sway fără a edita fișiere",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Licențiat sub GPL-3.0 sau ulterioară"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "apply": "Aplică",
+    "discard": "Renunță la modificări",
+    "unsaved": "Există modificări neaplicate",
+    "failed": "Nu s-a putut aplica: {reason}",
+    "notSway": "Aceasta nu este o sesiune Sway. Poți privi și încerca controalele aici, dar nu se scrie nimic.",
+    "folder": "Dosar",
+    "chooseFolder": "Alege alt dosar",
+    "pickFolderTitle": "Alege un dosar cu imagini",
+    "noPictures": "Nu există imagini în acest dosar."
+  },
+  "jobs": {
+    "close": "Închide"
+  },
+  "tabs": {
+    "wallpapers": {
+      "label": "Fundaluri",
+      "title": "Fundaluri de ecran"
+    },
+    "windows": {
+      "label": "Ferestre",
+      "title": "Ferestre"
+    },
+    "bar": {
+      "label": "Panou",
+      "title": "Panou"
+    },
+    "launcher": {
+      "label": "Căutare și notificări",
+      "title": "Căutare și notificări"
+    },
+    "appearance": {
+      "label": "Aspect",
+      "title": "Aspect"
+    },
+    "login": {
+      "label": "Autentificare și blocare",
+      "title": "Autentificare și ecran de blocare"
+    },
+    "shortcuts": {
+      "label": "Scurtături",
+      "title": "Scurtături de tastatură"
+    },
+    "workspaces": {
+      "label": "Spații de lucru",
+      "title": "Spații de lucru"
+    }
+  },
+  "empty": {
+    "text": "Această pagină nu este scrisă încă."
+  },
+  "bar": {
+    "notSway": "Aceasta nu este o sesiune Sway. Aici poți privi și încerca comenzile, dar nu se scrie nimic.",
+    "noFile": "Nu ai încă o configurație Waybar proprie. Se arată bara Soplos; fișierul tău se creează când aplici.",
+    "broken": "Configurația ta Waybar nu poate fi citită, deci nu se schimbă nimic: {reason}",
+    "preview": "Previzualizare",
+    "position": {
+      "title": "Poziție",
+      "help": "Unde stă bara pe ecran.",
+      "top": "Sus",
+      "bottom": "Jos"
+    },
+    "style": {
+      "title": "Stil",
+      "help": "O bară de la un capăt la altul al ecranului, sau fiecare bloc separat.",
+      "bar": "Bară",
+      "islands": "Insule"
+    },
+    "height": {
+      "title": "Înălțime",
+      "help": "Cât de înaltă este bara."
+    },
+    "margin": {
+      "title": "Distanța față de margine",
+      "help": "Spațiul dintre bară și marginile ecranului."
+    },
+    "pieces": {
+      "title": "Elemente",
+      "help": "Ce arată bara și unde. Mută elementele cu săgețile.",
+      "left": "Stânga",
+      "center": "Centru",
+      "right": "Dreapta",
+      "none": "Aici nu este nimic",
+      "available": "În afara barei",
+      "add": "Adaugă la:",
+      "moveUp": "Sus",
+      "moveDown": "Jos",
+      "moveLeft": "Spre stânga",
+      "moveRight": "Spre dreapta",
+      "remove": "Scoate din bară"
+    },
+    "piece": {
+      "logo": "Meniul Soplos",
+      "workspaces": "Spații de lucru",
+      "scratchpad": "Ferestre ascunse",
+      "window": "Titlul ferestrei",
+      "stats": "Sistem",
+      "clock": "Ceas",
+      "power": "Butonul de oprire",
+      "mode": "Modul Sway (apare la redimensionare cu Super+R)",
+      "language": "Aranjarea tastaturii",
+      "bluetooth": "Bluetooth",
+      "backlight": "Luminozitate",
+      "temperature": "Temperatură",
+      "disk": "Disc",
+      "idle": "Menține activ (ochi deschis: fără blocare)"
+    },
+    "system": {
+      "help": "Blocul Sistem adună volumul, zona de notificare și restul într-un singur element.",
+      "pulseaudio": "Volum",
+      "tray": "Zona de notificare",
+      "network": "Rețea",
+      "cpu": "Procesor",
+      "memory": "Memorie",
+      "battery": "Baterie"
+    },
+    "unsaved": "Sunt modificări neaplicate",
+    "apply": "Aplică",
+    "discard": "Renunță la modificări",
+    "applied": "Bara s-a schimbat.",
+    "failed": "Nu s-a putut aplica: {reason}",
+    "reset": {
+      "button": "Înapoi la aspectul Soplos",
+      "title": "Înapoi la aspectul Soplos",
+      "text": "Bara revine la cea cu care începe orice utilizator nou Soplos. Prima dată, fișierele tale se păstrează alături ca .sway-ricing-bak.",
+      "confirm": "Revino",
+      "done": "Bara este din nou cea Soplos."
+    }
+  },
+  "windows": {
+    "notSway": "Aceasta nu este o sesiune Sway. Poți privi și încerca controalele aici, dar nu se scrie nimic.",
+    "noFile": "Încă nu ai o configurație Sway proprie. Se arată cea din Soplos; fișierul tău se creează când aplici.",
+    "broken": "Configurația ta Sway nu poate fi citită, deci nu se schimbă nimic: {reason}",
+    "preview": "Previzualizare",
+    "border": {
+      "title": "Marginea ferestrelor",
+      "help": "Cât de groasă e linia din jurul fiecărei ferestre. 0 înseamnă fără linie."
+    },
+    "inner": {
+      "title": "Spațiu între ferestre",
+      "help": "Distanța dintre două ferestre."
+    },
+    "outer": {
+      "title": "Spațiu până la margine",
+      "help": "Distanța dintre ferestre și marginile ecranului."
+    },
+    "focus": {
+      "title": "Focalizare",
+      "help": "În ce fereastră scrii.",
+      "follow": "Urmează mouse-ul",
+      "click": "Doar când fac clic"
+    },
+    "unsaved": "Există modificări neaplicate",
+    "apply": "Aplică",
+    "discard": "Renunță la modificări",
+    "applied": "Ferestrele s-au schimbat.",
+    "failed": "Nu s-a putut aplica: {reason}",
+    "reset": {
+      "button": "Înapoi la stilul Soplos",
+      "title": "Înapoi la stilul Soplos",
+      "text": "Marginea și spațiile revin la cele din Soplos. Prima dată, fișierul tău este păstrat alături ca config.sway-ricing-bak.",
+      "confirm": "Revino",
+      "done": "Ferestrele sunt din nou cele din Soplos."
+    }
+  },
+  "wallpapers": {
+    "applied": "Fundalul s-a schimbat.",
+    "pictures": {
+      "title": "Imagini",
+      "help": "Imaginile din dosar. Super+Shift+W deschide și selectorul de hexagoane."
+    },
+    "mode": {
+      "title": "Cum se potrivește pe ecran",
+      "fill": "Umple",
+      "fillHelp": "Acoperă tot ecranul; poate tăia imaginea.",
+      "fit": "Potrivește",
+      "fitHelp": "Imaginea întreagă, cu benzi dacă e nevoie.",
+      "stretch": "Întinde",
+      "stretchHelp": "Umple ecranul și deformează imaginea.",
+      "center": "Centrează",
+      "centerHelp": "Dimensiunea originală, la mijloc.",
+      "tile": "Mozaic",
+      "tileHelp": "Repetă imaginea."
+    }
+  },
+  "launcher": {
+    "applied": "Lansatorul și notificările s-au schimbat.",
+    "launcher": {
+      "title": "Lansator",
+      "help": "Lista de aplicații (Super+D).",
+      "center": "Centru",
+      "top": "Sus",
+      "width": "Lățime",
+      "lines": "Linii",
+      "radius": "Colțuri rotunjite"
+    },
+    "notices": {
+      "title": "Notificări",
+      "help": "Mesajele programelor.",
+      "top-left": "Sus în stânga",
+      "top-right": "Sus în dreapta",
+      "bottom-left": "Jos în stânga",
+      "bottom-right": "Jos în dreapta",
+      "width": "Lățime",
+      "seconds": "Timp pe ecran",
+      "secondsHelp": "0 le păstrează până le închizi.",
+      "radius": "Colțuri rotunjite"
+    },
+    "reset": {
+      "button": "Înapoi la stilul Soplos",
+      "title": "Înapoi la stilul Soplos",
+      "text": "Lansatorul și notificările revin la cele din Soplos. Prima dată, fișierele tale sunt păstrate alături ca .sway-ricing-bak.",
+      "confirm": "Revino",
+      "done": "Lansatorul și notificările sunt din nou cele din Soplos."
+    }
+  },
+  "appearance": {
+    "applied": "Aspectul s-a schimbat.",
+    "icons": {
+      "title": "Pictograme",
+      "help": "Pictogramele aplicațiilor."
+    },
+    "gtk": {
+      "title": "Tema ferestrelor",
+      "help": "Aspectul butoanelor și ferestrelor aplicațiilor."
+    },
+    "cursor": {
+      "title": "Cursorul mouse-ului",
+      "size": "Dimensiunea cursorului"
+    },
+    "font": {
+      "title": "Font",
+      "size": "Dimensiunea fontului",
+      "sample": "Muzicologă în bej vând whisky și tequila, preț fix"
+    },
+    "note": "Aplicațiile deja deschise păstrează vechiul aspect până le deschizi din nou."
+  },
+  "login": {
+    "applied": "Ecranul de blocare s-a schimbat.",
+    "systemNote": "Ecranul de autentificare aparține întregului sistem și îl schimbă administratorul. Aici îți schimbi ecranul de blocare.",
+    "lock": {
+      "title": "Imaginea ecranului de blocare",
+      "own": "Aceasta este imaginea ta.",
+      "default": "Acum este imaginea Soplos."
+    },
+    "reset": {
+      "button": "Imaginea Soplos",
+      "title": "Imaginea Soplos",
+      "text": "Ecranul de blocare revine la imaginea Soplos. Fișierul imaginii tale este șters.",
+      "confirm": "Revino",
+      "done": "Ecranul de blocare are din nou imaginea Soplos."
+    }
+  },
+  "shortcuts": {
+    "search": "Caută",
+    "help": "Apasă creionul ca să schimbi tastele unei scurtături. Modificările rămân în fișierul tău Sway.",
+    "none": "Nu s-a găsit nimic.",
+    "changed": "Scurtătura s-a schimbat.",
+    "taken": "Acele taste sunt deja folosite de: {name}",
+    "restore": "Înapoi la {keys}",
+    "change": "Schimbă tastele",
+    "dir": {
+      "left": "stânga",
+      "right": "dreapta",
+      "up": "sus",
+      "down": "jos"
+    },
+    "modal": {
+      "title": "Schimbă tastele: {name}",
+      "mods": "Alege tastele pe care le ții apăsate",
+      "press": "Acum apasă ultima tastă"
+    },
+    "cmd": {
+      "kill": "Închide fereastra",
+      "reload": "Reîncarcă Sway",
+      "terminal": "Deschide terminalul",
+      "launcher": "Deschide lansatorul",
+      "lock": "Blochează ecranul",
+      "powermenu": "Meniul de alimentare",
+      "shortcuts": "Arată scurtăturile",
+      "wallpaper": "Alege fundalul",
+      "files": "Deschide managerul de fișiere",
+      "browser": "Deschide browserul web",
+      "screenshot": "Fă o captură de ecran",
+      "screenshotRegion": "Captură a unei zone",
+      "colorPicker": "Alege o culoare",
+      "fullscreen": "Ecran complet",
+      "floating": "Fereastră plutitoare da sau nu",
+      "focusToggle": "Comută între mozaic și plutitor",
+      "focusParent": "Selectează containerul",
+      "scratchShow": "Arată ferestrele ascunse",
+      "scratchMove": "Ascunde fereastra",
+      "splitH": "Următoarea fereastră alături",
+      "splitV": "Următoarea fereastră dedesubt",
+      "stacking": "Aranjare: stivuite",
+      "tabbed": "Aranjare: file",
+      "toggleSplit": "Aranjare: schimbă împărțirea",
+      "resize": "Mod redimensionare",
+      "focus": "Focalizare: {dir}",
+      "move": "Mută fereastra: {dir}",
+      "workspace": "Mergi la spațiul de lucru {n}",
+      "carry": "Trimite fereastra la spațiul de lucru {n}",
+      "mute": "Fără sunet",
+      "volumeDown": "Scade volumul",
+      "volumeUp": "Crește volumul",
+      "micMute": "Fără microfon",
+      "brightnessDown": "Ecran mai întunecat",
+      "brightnessUp": "Ecran mai luminos"
+    }
+  },
+  "workspaces": {
+    "applied": "Spațiile de lucru s-au schimbat.",
+    "count": {
+      "title": "Câte",
+      "help": "Super + număr merge la un spațiu de lucru; Super + Shift + număr duce fereastra acolo.",
+      "less": "Mai puține",
+      "more": "Mai multe"
+    },
+    "keys": {
+      "title": "Taste",
+      "help": "Tastele fiecărui spațiu de lucru."
+    },
+    "barNote": "Bara arată atâtea spații de lucru câte setezi aici."
+  }
+}

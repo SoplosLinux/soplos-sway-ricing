@@ -1,0 +1,503 @@
+// The settings of the Waybar bar that the page "Bar" changes, and how they are read from and
+// written to its files. Nothing here touches the disk or the system: the functions take text and
+// give text, so they can be tested alone (commands/bar.rs does the files and the signal).
+//
+// What is written, and only what the user changed:
+//   ~/.config/waybar/config      the keys position, height, margin-*, modules-left, modules-center,
+//                                modules-right and the modules of the group group/stats
+//   ~/.config/waybar/ricing.css  the style of the bar (a bar or islands), imported by style.css
+// Everything else in those files stays as the user has it.
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use std::collections::BTreeSet;
+
+/// The pieces of the bar that Soplos Sway brings, in the order they are offered.
+pub const PIECES: [&str; 14] = [
+    "custom/logo", "sway/workspaces", "sway/scratchpad", "sway/window", "group/stats", "clock", "custom/power",
+    "sway/mode", "sway/language", "bluetooth", "backlight", "temperature", "disk", "idle_inhibitor",
+];
+/// The modules that can go inside the group of the system (`group/stats`).
+pub const SYSTEM_MODULES: [&str; 6] = ["pulseaudio", "tray", "network", "cpu", "memory", "battery"];
+pub const GROUP: &str = "group/stats";
+pub const HEIGHT_MIN: u32 = 24;
+pub const HEIGHT_MAX: u32 = 56;
+pub const MARGIN_MAX: u32 = 24;
+/// The name of the file of style the bar imports.
+pub const STYLE_FILE: &str = "ricing.css";
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct BarSettings {
+    /// "top" or "bottom".
+    pub position: String,
+    /// "bar": one bar; "islands": no bar, each block on its own.
+    pub style: String,
+    pub height: u32,
+    /// The distance from the bar to the edges of the screen.
+    pub margin: u32,
+    pub left: Vec<String>,
+    pub center: Vec<String>,
+    pub right: Vec<String>,
+    /// The modules inside `group/stats`, in order.
+    pub system: Vec<String>,
+}
+
+/// The text of a configuration of Waybar as JSON: Waybar accepts comments and a comma after the
+/// last item, so they are taken out first.
+pub fn strip_jsonc(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    let (mut in_string, mut escaped) = (false, false);
+    while let Some(c) = chars.next() {
+        if in_string {
+            out.push(c);
+            if escaped {
+                escaped = false;
+            } else if c == '\\' {
+                escaped = true;
+            } else if c == '"' {
+                in_string = false;
+            }
+            continue;
+        }
+        match c {
+            '"' => {
+                in_string = true;
+                out.push(c);
+            }
+            '/' if chars.peek() == Some(&'/') => {
+                while let Some(&n) = chars.peek() {
+                    if n == '\n' {
+                        break;
+                    }
+                    chars.next();
+                }
+            }
+            '/' if chars.peek() == Some(&'*') => {
+                chars.next();
+                let mut last = ' ';
+                for n in chars.by_ref() {
+                    if last == '*' && n == '/' {
+                        break;
+                    }
+                    last = n;
+                }
+                out.push(' ');
+            }
+            '}' | ']' => {
+                let trimmed = out.trim_end().len();
+                out.truncate(trimmed);
+                if out.ends_with(',') {
+                    out.pop();
+                }
+                out.push(c);
+            }
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+/// The configuration of the bar as an object. A file with several bars is refused: this page
+/// changes one.
+pub fn parse(text: &str) -> Result<Map<String, Value>, String> {
+    match serde_json::from_str::<Value>(&strip_jsonc(text)) {
+        Ok(Value::Object(map)) => Ok(map),
+        Ok(Value::Array(_)) => Err("the configuration of Waybar has several bars".into()),
+        Ok(_) => Err("the configuration of Waybar is not an object".into()),
+        Err(e) => Err(format!("the configuration of Waybar cannot be read: {e}")),
+    }
+}
+
+fn strings(value: Option<&Value>) -> Vec<String> {
+    value.and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default()
+}
+
+fn number(value: Option<&Value>) -> Option<u32> {
+    value.and_then(Value::as_u64).map(|n| n.min(u32::MAX as u64) as u32)
+}
+
+/// The style the file `ricing.css` says it has, "bar" when there is none.
+pub fn style_of(css: Option<&str>) -> &'static str {
+    match css.and_then(|c| c.lines().next()) {
+        Some(first) if first.contains("style: islands") => "islands",
+        _ => "bar",
+    }
+}
+
+pub fn read_settings(config: &Map<String, Value>, css: Option<&str>) -> BarSettings {
+    let position = if config.get("position").and_then(Value::as_str) == Some("bottom") { "bottom" } else { "top" };
+    let edge = if position == "top" { "margin-top" } else { "margin-bottom" };
+    BarSettings {
+        position: position.into(),
+        style: style_of(css).into(),
+        height: number(config.get("height")).unwrap_or(30),
+        margin: number(config.get(edge)).unwrap_or(0),
+        left: strings(config.get("modules-left")),
+        center: strings(config.get("modules-center")),
+        right: strings(config.get("modules-right")),
+        system: strings(config.get(GROUP).and_then(|g| g.get("modules"))),
+    }
+}
+
+fn plain_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 64
+        && !id.contains("..")
+        && !id.starts_with(['/', '.'])
+        && id.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '/' | '_' | '-' | '.' | '#'))
+}
+
+/// What the page can ask for: the values in their range and no piece twice. A piece the user
+/// added by hand to their file (any name) is accepted, as long as it is a plain name.
+pub fn validate(s: &BarSettings) -> Result<(), String> {
+    if s.position != "top" && s.position != "bottom" {
+        return Err("the position is top or bottom".into());
+    }
+    if s.style != "bar" && s.style != "islands" {
+        return Err("the style is bar or islands".into());
+    }
+    if !(HEIGHT_MIN..=HEIGHT_MAX).contains(&s.height) {
+        return Err(format!("the height is from {HEIGHT_MIN} to {HEIGHT_MAX}"));
+    }
+    if s.margin > MARGIN_MAX {
+        return Err(format!("the margin is from 0 to {MARGIN_MAX}"));
+    }
+    let mut seen = BTreeSet::new();
+    for id in s.left.iter().chain(&s.center).chain(&s.right) {
+        if !plain_id(id) {
+            return Err(format!("{id:?} is not a name of a piece"));
+        }
+        if !seen.insert(id.as_str()) {
+            return Err(format!("{id} is in the bar twice"));
+        }
+    }
+    let mut system = BTreeSet::new();
+    for id in &s.system {
+        if !plain_id(id) || id == GROUP {
+            return Err(format!("{id:?} is not a module of the system"));
+        }
+        if !system.insert(id.as_str()) {
+            return Err(format!("{id} is in the group of the system twice"));
+        }
+    }
+    Ok(())
+}
+
+/// How Waybar draws the pieces that need a format of their own. Without one it writes its English
+/// words (`activated`, `on`, `off`); with these it shows an icon (Font Awesome, as the rest of the
+/// bar) and nothing that needs a language. The tooltips are off for the same reason.
+pub fn default_module(id: &str) -> Option<Value> {
+    use serde_json::json;
+    Some(match id {
+        "idle_inhibitor" => json!({ "format": "{icon}", "format-icons": { "activated": "\u{f06e}", "deactivated": "\u{f070}" }, "tooltip": false }),
+        "bluetooth" => json!({ "format": "\u{f293}", "format-disabled": "\u{f294}", "format-off": "\u{f294}", "format-connected": "\u{f293} {num_connections}", "tooltip": false }),
+        "backlight" => json!({ "format": "\u{f185} {percent}%", "tooltip": false }),
+        "temperature" => json!({ "format": "\u{f2c9} {temperatureC}\u{b0}C", "critical-threshold": 80, "tooltip": false }),
+        "disk" => json!({ "format": "\u{f0a0} {percentage_used}%", "tooltip": false }),
+        "sway/language" => json!({ "format": "\u{f11c} {short}", "tooltip": false }),
+        _ => return None,
+    })
+}
+
+fn list(items: &[String]) -> Value {
+    Value::Array(items.iter().map(|i| Value::String(i.clone())).collect())
+}
+
+/// Puts the settings in the configuration, changing only what is different from `current`
+/// (what the file says now). Whatever else the file has is left as it is.
+pub fn apply(config: &mut Map<String, Value>, current: &BarSettings, wanted: &BarSettings) -> Result<(), String> {
+    validate(wanted)?;
+    if wanted.height != current.height {
+        config.insert("height".into(), Value::from(wanted.height));
+    }
+    if wanted.position != current.position {
+        config.insert("position".into(), Value::String(wanted.position.clone()));
+    }
+    if wanted.position != current.position || wanted.margin != current.margin {
+        // The distance goes to the edge the bar is on; the other one has none.
+        let (edge, other) = if wanted.position == "top" { ("margin-top", "margin-bottom") } else { ("margin-bottom", "margin-top") };
+        config.shift_remove(other);
+        config.insert(edge.into(), Value::from(wanted.margin));
+        if wanted.margin != current.margin {
+            config.insert("margin-left".into(), Value::from(wanted.margin));
+            config.insert("margin-right".into(), Value::from(wanted.margin));
+        }
+    }
+    for (key, now, then) in [
+        ("modules-left", &wanted.left, &current.left),
+        ("modules-center", &wanted.center, &current.center),
+        ("modules-right", &wanted.right, &current.right),
+    ] {
+        if now != then {
+            config.insert(key.into(), list(now));
+        }
+    }
+    // A piece of the page that the file has no settings for gets the ones that draw an icon.
+    for id in wanted.left.iter().chain(&wanted.center).chain(&wanted.right) {
+        if !config.contains_key(id) {
+            if let Some(module) = default_module(id) {
+                config.insert(id.clone(), module);
+            }
+        }
+    }
+    if wanted.system != current.system {
+        let group = config.entry(GROUP.to_string()).or_insert_with(|| Value::Object(Map::new()));
+        if let Value::Object(group) = group {
+            group.entry("orientation".to_string()).or_insert_with(|| Value::String("horizontal".into()));
+            group.insert("modules".into(), list(&wanted.system));
+        }
+    }
+    Ok(())
+}
+
+/// The configuration as text, with the indent of four spaces the Soplos file has.
+pub fn to_text(config: &Map<String, Value>) -> Result<String, String> {
+    let mut out = Vec::new();
+    let formatter = serde_json::ser::PrettyFormatter::with_indent(b"    ");
+    let mut serializer = serde_json::Serializer::with_formatter(&mut out, formatter);
+    Value::Object(config.clone()).serialize(&mut serializer).map_err(|e| e.to_string())?;
+    let mut text = String::from_utf8(out).map_err(|e| e.to_string())?;
+    text.push('\n');
+    Ok(text)
+}
+
+/// The workspaces the bar always shows, empty or not: 1..=n, in the module `sway/workspaces`.
+/// Returns whether something changed. A configuration without that module is left alone.
+pub fn set_persistent_workspaces(config: &mut Map<String, Value>, n: u32) -> bool {
+    let Some(Value::Object(module)) = config.get_mut("sway/workspaces") else { return false };
+    let mut wanted = Map::new();
+    for k in 1..=n { wanted.insert(k.to_string(), Value::Array(Vec::new())); }
+    let wanted = Value::Object(wanted);
+    if module.get("persistent-workspaces") == Some(&wanted) { return false; }
+    module.insert("persistent-workspaces".into(), wanted);
+    true
+}
+
+/// The file of style for a style of the bar. "bar" says nothing: the bar is the one of
+/// `style.css`. "islands" takes the background of the bar away and gives a block of its own to
+/// what had none.
+pub fn style_css(style: &str) -> String {
+    match style {
+        "islands" => "/* Written by Soplos Sway Ricing (style: islands). Delete this file to go back. */\n\
+window#waybar { background: transparent; }\n\
+#custom-logo, #workspaces, #mode, #language, #bluetooth, #backlight, #temperature, #disk, #idle_inhibitor { background-color: #2a2a2a; border-radius: 10px; margin: 5px 4px; padding: 0 8px; }\n"
+            .to_string(),
+        _ => "/* Written by Soplos Sway Ricing (style: bar). Delete this file to go back. */\n".to_string(),
+    }
+}
+
+/// `style.css` with the line that imports the file of style, or None when it has it already.
+pub fn with_import(style_css: &str) -> Option<String> {
+    if style_css.contains(STYLE_FILE) {
+        return None;
+    }
+    let mut text = style_css.to_string();
+    if !text.is_empty() && !text.ends_with('\n') {
+        text.push('\n');
+    }
+    text.push_str(&format!("\n/* Soplos Sway Ricing: its style goes last, so it wins. */\n@import \"{STYLE_FILE}\";\n"));
+    Some(text)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SOPLOS: &str = include_str!("../resources/soplos/waybar/config");
+
+    fn soplos() -> (Map<String, Value>, BarSettings) {
+        let config = parse(SOPLOS).unwrap();
+        let settings = read_settings(&config, None);
+        (config, settings)
+    }
+
+    fn ids(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn the_bar_of_soplos_is_read() {
+        let (_, s) = soplos();
+        assert_eq!((s.position.as_str(), s.style.as_str(), s.height, s.margin), ("bottom", "bar", 36, 6));
+        assert_eq!(s.left, ids(&["custom/logo", "sway/workspaces", "sway/scratchpad", "sway/window"]));
+        assert!(s.center.is_empty());
+        assert_eq!(s.right, ids(&["group/stats", "clock", "custom/power"]));
+        assert_eq!(s.system, ids(&["pulseaudio", "tray", "cpu", "memory", "battery"]));
+        assert!(validate(&s).is_ok());
+        for piece in s.left.iter().chain(&s.right) {
+            assert!(PIECES.contains(&piece.as_str()), "{piece}");
+        }
+    }
+
+    #[test]
+    fn the_bar_shows_as_many_workspaces_as_there_are() {
+        let (mut config, _) = soplos();
+        assert!(set_persistent_workspaces(&mut config, 10));
+        assert_eq!(config["sway/workspaces"]["persistent-workspaces"].as_object().unwrap().len(), 10);
+        assert!(!set_persistent_workspaces(&mut config, 10));
+        assert!(set_persistent_workspaces(&mut config, 2));
+        assert_eq!(config["sway/workspaces"]["persistent-workspaces"].as_object().unwrap().len(), 2);
+        assert_eq!(config["sway/workspaces"]["format"], "{name}");
+        let mut none = Map::new();
+        assert!(!set_persistent_workspaces(&mut none, 3));
+    }
+
+    #[test]
+    fn new_pieces_get_a_format_with_an_icon() {
+        let (mut config, s) = soplos();
+        let mut w = s.clone();
+        w.center.push("idle_inhibitor".into());
+        w.right.push("bluetooth".into());
+        apply(&mut config, &s, &w).unwrap();
+        assert_eq!(config["idle_inhibitor"]["format"], "{icon}");
+        assert_eq!(config["idle_inhibitor"]["tooltip"], false);
+        assert!(config.contains_key("bluetooth"));
+        // What the user already has for a piece is not replaced.
+        let mut own = config.clone();
+        own.insert("disk".into(), serde_json::json!({ "format": "mine" }));
+        let mut w2 = read_settings(&own, None);
+        w2.left.push("disk".into());
+        let before = read_settings(&own, None);
+        apply(&mut own, &before, &w2).unwrap();
+        assert_eq!(own["disk"]["format"], "mine");
+    }
+
+    #[test]
+    fn nothing_changes_when_nothing_is_asked() {
+        let (mut config, s) = soplos();
+        let before = config.clone();
+        apply(&mut config, &s, &s.clone()).unwrap();
+        assert_eq!(config, before);
+    }
+
+    #[test]
+    fn only_what_changed_is_written() {
+        let (mut config, s) = soplos();
+        let mut wanted = s.clone();
+        wanted.height = 44;
+        wanted.right = ids(&["clock", "group/stats", "custom/power"]);
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!(config["height"], 44);
+        assert_eq!(strings(config.get("modules-right")), wanted.right);
+        // The margins on the sides were not asked for: they stay as the file has them.
+        assert_eq!(config["margin-left"], 10);
+        assert_eq!(config["margin-bottom"], 6);
+        // The keys stay where they were.
+        let keys: Vec<&String> = config.keys().collect();
+        assert_eq!(keys[0], "layer");
+    }
+
+    #[test]
+    fn the_bar_goes_to_the_top_with_its_distance() {
+        let (mut config, s) = soplos();
+        let mut wanted = s.clone();
+        wanted.position = "top".into();
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!(config["position"], "top");
+        assert_eq!(config["margin-top"], 6);
+        assert!(!config.contains_key("margin-bottom"));
+        assert_eq!(config["margin-left"], 10);
+        let again = read_settings(&config, None);
+        assert_eq!((again.position.as_str(), again.margin), ("top", 6));
+    }
+
+    #[test]
+    fn a_new_distance_goes_to_the_three_sides() {
+        let (mut config, s) = soplos();
+        let mut wanted = s.clone();
+        wanted.margin = 12;
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!((config["margin-bottom"].clone(), config["margin-left"].clone(), config["margin-right"].clone()), (12.into(), 12.into(), 12.into()));
+    }
+
+    #[test]
+    fn the_pieces_of_the_system_group_are_changed_in_its_group() {
+        let (mut config, s) = soplos();
+        let mut wanted = s.clone();
+        wanted.system = ids(&["pulseaudio", "network", "tray"]);
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!(strings(config[GROUP].get("modules")), wanted.system);
+        assert_eq!(config[GROUP]["orientation"], "horizontal");
+        assert!(config.contains_key("pulseaudio"), "the settings of a module stay");
+    }
+
+    #[test]
+    fn what_is_not_valid_is_refused() {
+        let (_, s) = soplos();
+        let mut bad = Vec::new();
+        for change in [
+            |s: &mut BarSettings| s.position = "left".into(),
+            |s: &mut BarSettings| s.style = "wild".into(),
+            |s: &mut BarSettings| s.height = 5,
+            |s: &mut BarSettings| s.height = 500,
+            |s: &mut BarSettings| s.margin = 99,
+            |s: &mut BarSettings| s.left.push("clock".into()),
+            |s: &mut BarSettings| s.center = vec!["a b".into()],
+            |s: &mut BarSettings| s.center = vec!["../x".into()],
+            |s: &mut BarSettings| s.system = vec!["cpu".into(), "cpu".into()],
+            |s: &mut BarSettings| s.system = vec![GROUP.into()],
+        ] {
+            let mut t = s.clone();
+            change(&mut t);
+            bad.push(validate(&t).is_err());
+        }
+        assert!(bad.iter().all(|b| *b), "{bad:?}");
+    }
+
+    #[test]
+    fn comments_and_a_last_comma_are_accepted() {
+        let text = "// the bar\n{\n  \"position\": \"top\", /* up */\n  \"height\": 30,\n  \"modules-left\": [\"clock\",],\n  \"x\": \"a // not a comment\",\n}\n";
+        let config = parse(text).unwrap();
+        assert_eq!(config["position"], "top");
+        assert_eq!(strings(config.get("modules-left")), ids(&["clock"]));
+        assert_eq!(config["x"], "a // not a comment");
+    }
+
+    #[test]
+    fn a_file_that_is_not_one_bar_is_refused() {
+        assert!(parse("[{\"position\":\"top\"},{\"position\":\"bottom\"}]").unwrap_err().contains("several"));
+        assert!(parse("not json").is_err());
+        assert!(parse("").is_err());
+    }
+
+    #[test]
+    fn a_piece_the_user_added_by_hand_is_kept() {
+        let mut config = parse("{\"modules-left\":[\"custom/mine\",\"clock\"]}").unwrap();
+        let s = read_settings(&config, None);
+        let mut wanted = s.clone();
+        wanted.left.reverse();
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!(strings(config.get("modules-left")), ids(&["clock", "custom/mine"]));
+    }
+
+    #[test]
+    fn the_style_is_written_and_read() {
+        assert_eq!(style_of(None), "bar");
+        assert_eq!(style_of(Some(&style_css("bar"))), "bar");
+        assert_eq!(style_of(Some(&style_css("islands"))), "islands");
+        assert!(style_css("islands").contains("window#waybar { background: transparent; }"));
+        let (config, _) = soplos();
+        assert_eq!(read_settings(&config, Some(&style_css("islands"))).style, "islands");
+    }
+
+    #[test]
+    fn the_import_is_added_once() {
+        let css = include_str!("../resources/soplos/waybar/style.css");
+        let with = with_import(css).unwrap();
+        assert!(with.starts_with(css));
+        assert!(with.trim_end().ends_with("@import \"ricing.css\";"));
+        assert!(with_import(&with).is_none());
+        assert_eq!(with_import("").unwrap().matches("@import").count(), 1);
+    }
+
+    #[test]
+    fn the_text_has_four_spaces_and_reads_back() {
+        let (config, _) = soplos();
+        let text = to_text(&config).unwrap();
+        assert!(text.contains("\n    \"layer\": \"bottom\""));
+        assert!(text.ends_with("}\n"));
+        assert_eq!(parse(&text).unwrap(), config);
+    }
+}

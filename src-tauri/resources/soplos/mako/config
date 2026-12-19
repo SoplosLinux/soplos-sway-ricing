@@ -1,0 +1,15 @@
+font=Ubuntu 11
+anchor=top-right
+width=360
+margin=14
+padding=14
+border-size=2
+border-radius=12
+default-timeout=6000
+background-color=#1a1a1af2
+text-color=#e8e8e8
+border-color=#ff7d2e
+
+[urgency=high]
+border-color=#ef5a33
+default-timeout=0
