@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { _ } from "svelte-i18n";
-  import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, X, Check, Save, RotateCcw, Info, AlertTriangle } from "lucide-svelte";
+  import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Plus, X, Check, Save, RotateCcw, Info, AlertTriangle } from "lucide-svelte";
   import { api } from "../lib/api";
   import {
-    ZONES, HEIGHT, MARGIN, SYSTEM, available, add, across, clone, pieceKey, remove, same, shift, toggleSystem,
+    ZONES, HEIGHT, MARGIN, SYSTEM, BARS_MAX, available, add, across, clone, isDock, newBar, pieceKey, remove, same, shift, toggleSystem, withDock,
     type BarSettings, type BarState,
   } from "../lib/bar";
   import BarPiece from "../components/BarPiece.svelte";
@@ -13,8 +13,9 @@
 
   // The bar of Waybar. What is on the screen is the draft; nothing is written until it is applied.
   let state: BarState | null = null;
-  let draft: BarSettings | null = null;
-  let saved: BarSettings | null = null;
+  let drafts: BarSettings[] = [];
+  let saved: BarSettings[] = [];
+  let selected = 0;
   let message: string | null = null;
   let failed = "";
   let busy = false;
@@ -23,8 +24,9 @@
 
   function take(next: BarState) {
     state = next;
-    saved = clone(next.settings);
-    draft = clone(next.settings);
+    saved = clone(next.bars);
+    drafts = clone(next.bars);
+    selected = Math.min(selected, next.bars.length - 1);
   }
 
   onMount(async () => {
@@ -35,7 +37,9 @@
     }
   });
 
-  $: edited = !!draft && !!saved && !same(draft, saved);
+  // The bar the controls change.
+  $: draft = drafts[selected] ?? null;
+  $: edited = !!state && !same(drafts, saved);
   $: s = previewWidth / 1920;
   $: free = draft && state ? available(draft, state.pieces) : [];
   $: systemList = draft && state ? [...state.systemModules, ...draft.system.filter((m) => !state!.systemModules.includes(m))] : [];
@@ -56,12 +60,38 @@
     }
   }
 
-  const apply = () => draft && run("apply_bar", { settings: draft }, $_("bar.applied"));
+  const apply = () => run("apply_bar", { bars: drafts }, $_("bar.applied"));
   const reset = () => {
     confirmReset = false;
     void run("reset_bar", {}, $_("bar.reset.done"));
   };
-  const discard = () => saved && (draft = clone(saved));
+  const discard = () => {
+    drafts = clone(saved);
+    selected = Math.min(selected, drafts.length - 1);
+  };
+
+  /** Puts a changed bar in the place of the one on screen. */
+  const set = (next: BarSettings) => (drafts[selected] = next);
+  const patch = (change: Partial<BarSettings>) => draft && set({ ...draft, ...change });
+
+  function addBar() {
+    drafts = [...drafts, newBar(drafts)];
+    selected = drafts.length - 1;
+  }
+  function addDock() {
+    drafts = withDock(drafts);
+    selected = drafts.length - 1;
+  }
+  function removeBar() {
+    drafts = drafts.filter((_, i) => i !== selected);
+    selected = Math.max(0, selected - 1);
+  }
+
+  const barLabel = (b: BarSettings, i: number, t: (key: string, o?: any) => string) =>
+    isDock(b) ? t("bar.panels.dock") : t("bar.panels.bar", { values: { n: i + 1 } });
+  // Two bars on the same edge are drawn one after the other, as Waybar stacks them.
+  const offset = (bars: BarSettings[], i: number) =>
+    bars.slice(0, i).filter((b) => b.position === bars[i].position).reduce((sum, b) => sum + b.height + b.margin, 0) + bars[i].margin;
 
   const label = (id: string, t: (key: string) => string) => {
     const key = pieceKey(id);
@@ -71,6 +101,7 @@
 
   const iconButton =
     "grid place-items-center w-6 h-6 rounded text-text-muted hover:bg-primary/15 hover:text-primary disabled:opacity-25 disabled:pointer-events-none";
+  const small = "flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-[0.78rem] text-text hover:border-primary hover:text-primary disabled:opacity-40 disabled:pointer-events-none";
   const panel = "rounded-lg border border-border bg-surface px-5 py-4 flex flex-col gap-3";
   const heading = "text-[0.72rem] font-semibold tracking-[0.08em] uppercase text-text-muted/80";
   const choice = (on: boolean) =>
@@ -109,23 +140,42 @@
         style="aspect-ratio:16/9;background-image:url('/assets/preview/wallpaper.jpg');background-size:cover;background-position:center;"
       >
         {#if s > 0}
+          {#each drafts as b, n}
           <div
             class="absolute grid items-center"
-            style="{draft.position}:{draft.margin * s}px;left:{draft.margin * s}px;right:{draft.margin * s}px;height:{draft.height * s}px;grid-template-columns:1fr auto 1fr;gap:{6 * s}px;{draft.style === 'bar'
+            style="{b.position}:{offset(drafts, n) * s}px;left:{b.margin * s}px;right:{b.margin * s}px;height:{b.height * s}px;grid-template-columns:1fr auto 1fr;gap:{6 * s}px;{b.style === 'bar'
               ? `background:rgba(26,26,26,0.95);border-radius:${12 * s}px;`
               : ''}"
           >
             <div class="flex items-center min-w-0" style="gap:{4 * s}px;padding:0 {4 * s}px;">
-              {#each draft.left as id (id)}<BarPiece {id} system={draft.system} {s} barHeight={draft.height} islands={draft.style === "islands"} />{/each}
+              {#each b.left as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
             </div>
             <div class="flex items-center justify-center" style="gap:{4 * s}px;">
-              {#each draft.center as id (id)}<BarPiece {id} system={draft.system} {s} barHeight={draft.height} islands={draft.style === "islands"} />{/each}
+              {#each b.center as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
             </div>
             <div class="flex items-center justify-end min-w-0" style="gap:{4 * s}px;padding:0 {4 * s}px;">
-              {#each draft.right as id (id)}<BarPiece {id} system={draft.system} {s} barHeight={draft.height} islands={draft.style === "islands"} />{/each}
+              {#each b.right as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
             </div>
           </div>
+          {/each}
         {/if}
+      </div>
+    </section>
+
+    <section class={panel}>
+      <div class="flex flex-col gap-1">
+        <h3 class={heading}>{$_("bar.panels.title")}</h3>
+        <p class="text-[0.78rem] text-text-muted">{$_("bar.panels.help")}</p>
+      </div>
+      <div class="flex gap-3">
+        {#each drafts as b, i}
+          <button class={choice(selected === i)} on:click={() => (selected = i)}>{barLabel(b, i, $_)}</button>
+        {/each}
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class={small} disabled={drafts.length >= BARS_MAX} on:click={addBar}><Plus size={13} />{$_("bar.panels.addBar")}</button>
+        <button class={small} disabled={drafts.length >= BARS_MAX || drafts.some(isDock)} on:click={addDock}><Plus size={13} />{$_("bar.panels.addDock")}</button>
+        <button class={small} disabled={drafts.length <= 1} on:click={removeBar}><X size={13} />{$_("bar.panels.remove")}</button>
       </div>
     </section>
 
@@ -135,8 +185,8 @@
         <p class="text-[0.78rem] text-text-muted">{$_("bar.position.help")}</p>
       </div>
       <div class="flex gap-3">
-        <button class={choice(draft.position === "top")} on:click={() => draft && (draft.position = "top")}>{$_("bar.position.top")}</button>
-        <button class={choice(draft.position === "bottom")} on:click={() => draft && (draft.position = "bottom")}>{$_("bar.position.bottom")}</button>
+        <button class={choice(draft.position === "top")} on:click={() => patch({ position: "top" })}>{$_("bar.position.top")}</button>
+        <button class={choice(draft.position === "bottom")} on:click={() => patch({ position: "bottom" })}>{$_("bar.position.bottom")}</button>
       </div>
     </section>
 
@@ -146,8 +196,8 @@
         <p class="text-[0.78rem] text-text-muted">{$_("bar.style.help")}</p>
       </div>
       <div class="flex gap-3">
-        <button class={choice(draft.style === "bar")} on:click={() => draft && (draft.style = "bar")}>{$_("bar.style.bar")}</button>
-        <button class={choice(draft.style === "islands")} on:click={() => draft && (draft.style = "islands")}>{$_("bar.style.islands")}</button>
+        <button class={choice(draft.style === "bar")} on:click={() => patch({ style: "bar" })}>{$_("bar.style.bar")}</button>
+        <button class={choice(draft.style === "islands")} on:click={() => patch({ style: "islands" })}>{$_("bar.style.islands")}</button>
       </div>
     </section>
 
@@ -158,7 +208,7 @@
             <span class={heading}>{$_("bar.height.title")}</span>
             <span class="font-mono text-[0.82rem] text-text-bright">{draft.height} px</span>
           </span>
-          <input type="range" class="w-full accent-primary" min={HEIGHT.min} max={HEIGHT.max} step="1" bind:value={draft.height} />
+          <input type="range" class="w-full accent-primary" min={HEIGHT.min} max={HEIGHT.max} step="1" bind:value={drafts[selected].height} />
           <span class="text-[0.78rem] text-text-muted">{$_("bar.height.help")}</span>
         </label>
         <label class="flex flex-col gap-1.5">
@@ -166,7 +216,7 @@
             <span class={heading}>{$_("bar.margin.title")}</span>
             <span class="font-mono text-[0.82rem] text-text-bright">{draft.margin} px</span>
           </span>
-          <input type="range" class="w-full accent-primary" min={MARGIN.min} max={MARGIN.max} step="1" bind:value={draft.margin} />
+          <input type="range" class="w-full accent-primary" min={MARGIN.min} max={MARGIN.max} step="1" bind:value={drafts[selected].margin} />
           <span class="text-[0.78rem] text-text-muted">{$_("bar.margin.help")}</span>
         </label>
       </div>
@@ -188,11 +238,11 @@
               <div class="rounded border border-border bg-surface-2 px-2 py-1.5 flex flex-col gap-1.5">
                 <div class="flex items-center gap-0.5">
                   <span class="flex-1 min-w-0 truncate text-[0.82rem] text-text-bright" title={id}>{label(id, $_)}</span>
-                  <button class={iconButton} title={$_("bar.pieces.moveUp")} disabled={i === 0} on:click={() => draft && (draft = shift(draft, zone, i, -1))}><ArrowUp size={13} /></button>
-                  <button class={iconButton} title={$_("bar.pieces.moveDown")} disabled={i === draft[zone].length - 1} on:click={() => draft && (draft = shift(draft, zone, i, 1))}><ArrowDown size={13} /></button>
-                  <button class={iconButton} title={$_("bar.pieces.moveLeft")} disabled={zone === "left"} on:click={() => draft && (draft = across(draft, zone, i, -1))}><ArrowLeft size={13} /></button>
-                  <button class={iconButton} title={$_("bar.pieces.moveRight")} disabled={zone === "right"} on:click={() => draft && (draft = across(draft, zone, i, 1))}><ArrowRight size={13} /></button>
-                  <button class={iconButton} title={$_("bar.pieces.remove")} on:click={() => draft && (draft = remove(draft, id))}><X size={13} /></button>
+                  <button class={iconButton} title={$_("bar.pieces.moveUp")} disabled={i === 0} on:click={() => draft && set(shift(draft, zone, i, -1))}><ArrowUp size={13} /></button>
+                  <button class={iconButton} title={$_("bar.pieces.moveDown")} disabled={i === draft[zone].length - 1} on:click={() => draft && set(shift(draft, zone, i, 1))}><ArrowDown size={13} /></button>
+                  <button class={iconButton} title={$_("bar.pieces.moveLeft")} disabled={zone === "left"} on:click={() => draft && set(across(draft, zone, i, -1))}><ArrowLeft size={13} /></button>
+                  <button class={iconButton} title={$_("bar.pieces.moveRight")} disabled={zone === "right"} on:click={() => draft && set(across(draft, zone, i, 1))}><ArrowRight size={13} /></button>
+                  <button class={iconButton} title={$_("bar.pieces.remove")} on:click={() => draft && set(remove(draft, id))}><X size={13} /></button>
                 </div>
                 {#if id === SYSTEM}
                   <div class="flex flex-wrap gap-1 pt-0.5" title={$_("bar.system.help")}>
@@ -202,7 +252,7 @@
                         class="flex items-center gap-1 px-2 py-0.5 rounded-full border text-[0.7rem] transition-colors {on
                           ? 'border-primary/50 bg-primary/15 text-primary'
                           : 'border-border text-text-muted hover:text-text-bright'}"
-                        on:click={() => draft && state && (draft = toggleSystem(draft, module, state.systemModules))}
+                        on:click={() => draft && state && set(toggleSystem(draft, module, state.systemModules))}
                       >
                         {#if on}<Check size={10} />{/if}
                         {systemLabel(module, $_)}
@@ -226,7 +276,7 @@
               {#each ZONES as zone (zone)}
                 <button
                   class="px-2.5 py-1 rounded border border-border text-[0.74rem] text-text hover:border-primary hover:text-primary"
-                  on:click={() => draft && (draft = add(draft, id, zone))}
+                  on:click={() => draft && set(add(draft, id, zone))}
                 >
                   {$_(`bar.pieces.${zone}`)}
                 </button>

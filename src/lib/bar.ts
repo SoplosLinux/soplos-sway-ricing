@@ -5,6 +5,9 @@ export type Zone = "left" | "center" | "right";
 export const ZONES: Zone[] = ["left", "center", "right"];
 
 export interface BarSettings {
+  name: string;
+  /** Its place in the file; null for a bar that is not there yet. */
+  origin: number | null;
   position: "top" | "bottom";
   style: "bar" | "islands";
   height: number;
@@ -16,7 +19,8 @@ export interface BarSettings {
 }
 
 export interface BarState {
-  settings: BarSettings;
+  bars: BarSettings[];
+  workspaces: number;
   exists: boolean;
   canApply: boolean;
   error: string | null;
@@ -27,6 +31,8 @@ export interface BarState {
 export const HEIGHT = { min: 24, max: 56 };
 export const MARGIN = { min: 0, max: 24 };
 export const SYSTEM = "group/stats";
+export const BARS_MAX = 4;
+export const TASKBAR = "wlr/taskbar";
 
 const KEYS: Record<string, string> = {
   "custom/logo": "logo",
@@ -43,13 +49,50 @@ const KEYS: Record<string, string> = {
   temperature: "temperature",
   disk: "disk",
   idle_inhibitor: "idle",
+  "wlr/taskbar": "taskbar",
+  "custom/terminal": "terminal",
+  "custom/files": "files",
+  "custom/browser": "browser",
 };
 
 /** The word the interface has for a piece, or null when it is one of the user's own. */
 export const pieceKey = (id: string): string | null => KEYS[id] ?? null;
 
-export const clone = (s: BarSettings): BarSettings => JSON.parse(JSON.stringify(s));
-export const same = (a: BarSettings, b: BarSettings): boolean => JSON.stringify(a) === JSON.stringify(b);
+export const clone = <T>(s: T): T => JSON.parse(JSON.stringify(s));
+export const same = <T>(a: T, b: T): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+export const isDock = (s: BarSettings): boolean => [...s.left, ...s.center, ...s.right].includes(TASKBAR);
+
+/** A second bar, on the edge the first one leaves free. */
+export const newBar = (bars: BarSettings[]): BarSettings => ({
+  name: "panel",
+  origin: null,
+  position: bars[0]?.position === "top" ? "bottom" : "top",
+  style: "bar",
+  height: 32,
+  margin: 6,
+  left: ["sway/workspaces", "sway/window"],
+  center: ["clock"],
+  right: ["group/stats"],
+  system: ["pulseaudio", "tray", "battery"],
+});
+
+/** A dock at the bottom: the launchers and the open windows. The bars that were there go up. */
+export const withDock = (bars: BarSettings[]): BarSettings[] => [
+  ...bars.map((b) => ({ ...clone(b), position: "top" as const })),
+  {
+    name: "dock",
+    origin: null,
+    position: "bottom",
+    style: "islands",
+    height: 44,
+    margin: 6,
+    left: [],
+    center: ["custom/logo", "custom/terminal", "custom/files", "custom/browser", TASKBAR],
+    right: [],
+    system: [],
+  },
+];
 
 /** Every piece that is in the bar, in the order of the zones. */
 export const placed = (s: BarSettings): string[] => [...s.left, ...s.center, ...s.right];

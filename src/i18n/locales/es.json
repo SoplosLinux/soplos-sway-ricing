@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Esta no es una sesión de Sway. Aquí puedes mirar y probar los controles, pero no se escribe nada.",
-    "noFile": "Todavía no tienes una configuración de Waybar propia. Se muestra la barra de Soplos; tu fichero se crea al aplicar.",
+    "noFile": "Todavía no tienes una configuración de Waybar propia. Se muestra el panel de Soplos; tu fichero se crea al aplicar.",
     "broken": "No se puede leer tu configuración de Waybar, así que no se cambia nada: {reason}",
     "preview": "Vista previa",
     "position": {
       "title": "Posición",
-      "help": "Dónde va la barra en la pantalla.",
+      "help": "Dónde va el panel en la pantalla.",
       "top": "Arriba",
       "bottom": "Abajo"
     },
     "style": {
       "title": "Estilo",
-      "help": "Una barra de lado a lado de la pantalla, o cada bloque por su cuenta.",
-      "bar": "Barra",
+      "help": "Un panel de lado a lado de la pantalla, o cada bloque por su cuenta.",
+      "bar": "Entero",
       "islands": "Islas"
     },
     "height": {
       "title": "Altura",
-      "help": "Lo alta que es la barra."
+      "help": "Lo alto que es el panel."
     },
     "margin": {
       "title": "Distancia al borde",
-      "help": "Espacio entre la barra y los bordes de la pantalla."
+      "help": "Espacio entre el panel y los bordes de la pantalla."
     },
     "pieces": {
       "title": "Piezas",
-      "help": "Lo que enseña la barra y dónde. Mueve las piezas con las flechas.",
+      "help": "Lo que enseña el panel y dónde. Mueve las piezas con las flechas.",
       "left": "Izquierda",
       "center": "Centro",
       "right": "Derecha",
       "none": "Aquí no hay nada",
-      "available": "Fuera de la barra",
+      "available": "Fuera del panel",
       "add": "Añadir en:",
       "moveUp": "Subir",
       "moveDown": "Bajar",
       "moveLeft": "A la izquierda",
       "moveRight": "A la derecha",
-      "remove": "Quitar de la barra"
+      "remove": "Quitar del panel"
     },
     "piece": {
       "logo": "Menú de Soplos",
@@ -127,7 +127,11 @@
       "backlight": "Brillo",
       "temperature": "Temperatura",
       "disk": "Disco",
-      "idle": "Mantener la pantalla activa (ojo abierto: no se bloquea)"
+      "idle": "Mantener la pantalla activa (ojo abierto: no se bloquea)",
+      "taskbar": "Ventanas abiertas",
+      "terminal": "Terminal",
+      "files": "Archivos",
+      "browser": "Navegador web"
     },
     "system": {
       "help": "El bloque Sistema junta el volumen, la bandeja y lo demás en una sola pieza.",
@@ -141,14 +145,23 @@
     "unsaved": "Hay cambios sin aplicar",
     "apply": "Aplicar",
     "discard": "Descartar cambios",
-    "applied": "La barra ha cambiado.",
+    "applied": "El panel ha cambiado.",
     "failed": "No se ha podido aplicar: {reason}",
     "reset": {
       "button": "Volver a lo de Soplos",
       "title": "Volver a lo de Soplos",
-      "text": "La barra vuelve a ser la que tiene todo usuario nuevo de Soplos. La primera vez, tus ficheros se guardan al lado como .sway-ricing-bak.",
+      "text": "El panel vuelve a ser el que tiene todo usuario nuevo de Soplos. La primera vez, tus ficheros se guardan al lado como .sway-ricing-bak.",
       "confirm": "Volver",
-      "done": "La barra vuelve a ser la de Soplos."
+      "done": "El panel vuelve a ser el de Soplos."
+    },
+    "panels": {
+      "title": "Paneles",
+      "help": "Un panel arriba, un dock o los dos. Los controles de abajo cambian el que esté elegido.",
+      "bar": "Panel {n}",
+      "dock": "Dock",
+      "addBar": "Añadir panel",
+      "addDock": "Añadir dock",
+      "remove": "Quitar este"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Teclas",
-      "help": "Las teclas de cada espacio de trabajo."
+      "help": "Las teclas de cada espacio de trabajo.",
+      "active": "Los enmarcados están en uso ahora."
     },
-    "barNote": "La barra muestra tantos espacios de trabajo como pongas aquí."
+    "barNote": "El panel muestra tantos espacios de trabajo como pongas aquí."
   }
 }

@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "This is not a Sway session. You can look and try the controls here, but nothing is written.",
-    "noFile": "You have no Waybar configuration of your own yet. The bar of Soplos is shown; your file is created when you apply.",
+    "noFile": "You have no Waybar configuration of your own yet. The panel of Soplos is shown; your file is created when you apply.",
     "broken": "Your Waybar configuration cannot be read, so nothing is changed: {reason}",
     "preview": "Preview",
     "position": {
       "title": "Position",
-      "help": "Where the bar goes on the screen.",
+      "help": "Where the panel goes on the screen.",
       "top": "Top",
       "bottom": "Bottom"
     },
     "style": {
       "title": "Style",
-      "help": "One bar across the screen, or each block on its own.",
-      "bar": "Bar",
+      "help": "One panel across the screen, or each block on its own.",
+      "bar": "Full",
       "islands": "Islands"
     },
     "height": {
       "title": "Height",
-      "help": "How tall the bar is."
+      "help": "How tall the panel is."
     },
     "margin": {
       "title": "Distance from the edge",
-      "help": "Space between the bar and the edges of the screen."
+      "help": "Space between the panel and the edges of the screen."
     },
     "pieces": {
       "title": "Pieces",
-      "help": "What the bar shows and where. Move the pieces with the arrows.",
+      "help": "What the panel shows and where. Move the pieces with the arrows.",
       "left": "Left",
       "center": "Center",
       "right": "Right",
       "none": "Nothing here",
-      "available": "Not in the bar",
+      "available": "Not in the panel",
       "add": "Add to:",
       "moveUp": "Up",
       "moveDown": "Down",
       "moveLeft": "To the left",
       "moveRight": "To the right",
-      "remove": "Remove from the bar"
+      "remove": "Remove from the panel"
     },
     "piece": {
       "logo": "Soplos menu",
@@ -127,7 +127,11 @@
       "backlight": "Brightness",
       "temperature": "Temperature",
       "disk": "Disk",
-      "idle": "Keep awake (open eye: the screen never locks)"
+      "idle": "Keep awake (open eye: the screen never locks)",
+      "taskbar": "Open windows",
+      "terminal": "Terminal",
+      "files": "Files",
+      "browser": "Web browser"
     },
     "system": {
       "help": "The System block holds the volume, the tray and the rest in one piece.",
@@ -141,14 +145,23 @@
     "unsaved": "There are changes not applied",
     "apply": "Apply",
     "discard": "Discard changes",
-    "applied": "The bar has changed.",
+    "applied": "The panel has changed.",
     "failed": "It could not be applied: {reason}",
     "reset": {
       "button": "Back to the look of Soplos",
       "title": "Back to the look of Soplos",
-      "text": "The bar goes back to the one every new user of Soplos starts with. The first time, your files are kept next to them as .sway-ricing-bak.",
+      "text": "The panel goes back to the one every new user of Soplos starts with. The first time, your files are kept next to them as .sway-ricing-bak.",
       "confirm": "Go back",
-      "done": "The bar is the one of Soplos again."
+      "done": "The panel is the one of Soplos again."
+    },
+    "panels": {
+      "title": "Panels",
+      "help": "A top panel, a dock or both. The controls below change the one selected.",
+      "bar": "Panel {n}",
+      "dock": "Dock",
+      "addBar": "Add panel",
+      "addDock": "Add dock",
+      "remove": "Remove this one"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Keys",
-      "help": "The keys of each workspace."
+      "help": "The keys of each workspace.",
+      "active": "The framed ones are in use now."
     },
-    "barNote": "The bar shows as many workspaces as you set here."
+    "barNote": "The panel shows as many workspaces as you set here."
   }
 }

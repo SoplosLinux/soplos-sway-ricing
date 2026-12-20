@@ -69,6 +69,8 @@
     const key = swayKey(event.code);
     if (!key) return;
     event.preventDefault();
+    // The key belongs to the shortcut: the program's own (Ctrl+Q, F1...) must not see it.
+    if (key !== "Escape") event.stopPropagation();
     pressed = key;
     problem = "";
   }
@@ -89,7 +91,7 @@
   }
 </script>
 
-<svelte:window on:keydown={onKey} />
+<svelte:window on:keydown|capture={onKey} />
 
 <div class="flex flex-col gap-5 w-full">
   <StateNotices canApply={state?.canApply} {failed} />

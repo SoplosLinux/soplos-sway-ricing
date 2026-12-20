@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Ce n’est pas une session Sway. Tu peux regarder et essayer les commandes ici, mais rien n’est écrit.",
-    "noFile": "Tu n’as pas encore de configuration Waybar à toi. La barre de Soplos est affichée ; ton fichier est créé quand tu appliques.",
+    "noFile": "Tu n’as pas encore de configuration Waybar à toi. Le panneau de Soplos est affiché ; ton fichier est créé quand tu appliques.",
     "broken": "Ta configuration Waybar est illisible, donc rien n’est changé : {reason}",
     "preview": "Aperçu",
     "position": {
       "title": "Position",
-      "help": "Où se place la barre sur l’écran.",
+      "help": "Où se place le panneau sur l’écran.",
       "top": "En haut",
       "bottom": "En bas"
     },
     "style": {
       "title": "Style",
-      "help": "Une barre sur toute la largeur de l’écran, ou chaque bloc à part.",
-      "bar": "Barre",
+      "help": "Un panneau sur toute la largeur de l’écran, ou chaque bloc à part.",
+      "bar": "D’un bloc",
       "islands": "Îlots"
     },
     "height": {
       "title": "Hauteur",
-      "help": "La hauteur de la barre."
+      "help": "La hauteur du panneau."
     },
     "margin": {
       "title": "Distance au bord",
-      "help": "Espace entre la barre et les bords de l’écran."
+      "help": "Espace entre le panneau et les bords de l’écran."
     },
     "pieces": {
       "title": "Éléments",
-      "help": "Ce que la barre affiche et où. Déplace les éléments avec les flèches.",
+      "help": "Ce que le panneau affiche et où. Déplace les éléments avec les flèches.",
       "left": "Gauche",
       "center": "Centre",
       "right": "Droite",
       "none": "Rien ici",
-      "available": "Hors de la barre",
+      "available": "Hors du panneau",
       "add": "Ajouter à :",
       "moveUp": "Monter",
       "moveDown": "Descendre",
       "moveLeft": "Vers la gauche",
       "moveRight": "Vers la droite",
-      "remove": "Retirer de la barre"
+      "remove": "Retirer du panneau"
     },
     "piece": {
       "logo": "Menu de Soplos",
@@ -127,7 +127,11 @@
       "backlight": "Luminosité",
       "temperature": "Température",
       "disk": "Disque",
-      "idle": "Garder éveillé (œil ouvert : pas de verrouillage)"
+      "idle": "Garder éveillé (œil ouvert : pas de verrouillage)",
+      "taskbar": "Fenêtres ouvertes",
+      "terminal": "Terminal",
+      "files": "Fichiers",
+      "browser": "Navigateur web"
     },
     "system": {
       "help": "Le bloc Système réunit le volume, la zone de notification et le reste en un seul élément.",
@@ -141,14 +145,23 @@
     "unsaved": "Des changements ne sont pas appliqués",
     "apply": "Appliquer",
     "discard": "Annuler les changements",
-    "applied": "La barre a changé.",
+    "applied": "Le panneau a changé.",
     "failed": "Impossible d’appliquer : {reason}",
     "reset": {
       "button": "Revenir à l’aspect de Soplos",
       "title": "Revenir à l’aspect de Soplos",
-      "text": "La barre redevient celle avec laquelle commence tout nouvel utilisateur de Soplos. La première fois, tes fichiers sont gardés à côté sous le nom .sway-ricing-bak.",
+      "text": "Le panneau redevient celui avec lequel commence tout nouvel utilisateur de Soplos. La première fois, tes fichiers sont gardés à côté sous le nom .sway-ricing-bak.",
       "confirm": "Revenir",
-      "done": "La barre est de nouveau celle de Soplos."
+      "done": "Le panneau est de nouveau celui de Soplos."
+    },
+    "panels": {
+      "title": "Panneaux",
+      "help": "Un panneau en haut, un dock ou les deux. Les réglages ci-dessous modifient celui choisi.",
+      "bar": "Panneau {n}",
+      "dock": "Dock",
+      "addBar": "Ajouter un panneau",
+      "addDock": "Ajouter un dock",
+      "remove": "Retirer celui-ci"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Touches",
-      "help": "Les touches de chaque espace de travail."
+      "help": "Les touches de chaque espace de travail.",
+      "active": "Ceux encadrés sont utilisés en ce moment."
     },
-    "barNote": "La barre affiche autant d'espaces de travail que tu en règles ici."
+    "barNote": "Le panneau affiche autant d'espaces de travail que tu en règles ici."
   }
 }

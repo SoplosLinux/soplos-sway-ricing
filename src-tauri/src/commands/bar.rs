@@ -41,8 +41,8 @@ pub fn read_bar() -> BarState {
 }
 
 #[tauri::command]
-pub fn apply_bar(settings: BarSettings) -> Result<BarState, String> {
-    let state = bar_files::apply(&dirs(), &settings, can_apply())?;
+pub fn apply_bar(bars: Vec<BarSettings>) -> Result<BarState, String> {
+    let state = bar_files::apply(&dirs(), &bars, can_apply())?;
     reload_waybar();
     Ok(state)
 }

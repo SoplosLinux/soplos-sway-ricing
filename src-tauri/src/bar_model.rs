@@ -1,6 +1,7 @@
 // The settings of the Waybar bar that the page "Bar" changes, and how they are read from and
 // written to its files. Nothing here touches the disk or the system: the functions take text and
 // give text, so they can be tested alone (commands/bar.rs does the files and the signal).
+// The file can hold one bar (an object) or several (a list): a top bar and a dock, for instance.
 //
 // What is written, and only what the user changed:
 //   ~/.config/waybar/config      the keys position, height, margin-*, modules-left, modules-center,
@@ -13,7 +14,8 @@ use serde_json::{Map, Value};
 use std::collections::BTreeSet;
 
 /// The pieces of the bar that Soplos Sway brings, in the order they are offered.
-pub const PIECES: [&str; 14] = [
+pub const PIECES: [&str; 18] = [
+    "wlr/taskbar", "custom/terminal", "custom/files", "custom/browser",
     "custom/logo", "sway/workspaces", "sway/scratchpad", "sway/window", "group/stats", "clock", "custom/power",
     "sway/mode", "sway/language", "bluetooth", "backlight", "temperature", "disk", "idle_inhibitor",
 ];
@@ -25,10 +27,20 @@ pub const HEIGHT_MAX: u32 = 56;
 pub const MARGIN_MAX: u32 = 24;
 /// The name of the file of style the bar imports.
 pub const STYLE_FILE: &str = "ricing.css";
+/// The most bars the page handles.
+pub const BARS_MAX: usize = 4;
+/// The configuration of Soplos: where a piece that the user's file does not define comes from.
+pub const SOPLOS_CONFIG: &str = include_str!("../resources/soplos/waybar/config");
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct BarSettings {
+    /// The "name" of the bar: Waybar adds it as a class, so each bar can have its own style.
+    #[serde(default)]
+    pub name: String,
+    /// The place of the bar in the file, None for a bar that is not there yet.
+    #[serde(default)]
+    pub origin: Option<usize>,
     /// "top" or "bottom".
     pub position: String,
     /// "bar": one bar; "islands": no bar, each block on its own.
@@ -99,13 +111,16 @@ pub fn strip_jsonc(text: &str) -> String {
     out
 }
 
-/// The configuration of the bar as an object. A file with several bars is refused: this page
-/// changes one.
-pub fn parse(text: &str) -> Result<Map<String, Value>, String> {
+/// The bars of the configuration: the object of the file, or each object of its list.
+pub fn parse_bars(text: &str) -> Result<Vec<Map<String, Value>>, String> {
+    let not_a_bar = || "the configuration of Waybar is not an object".to_string();
     match serde_json::from_str::<Value>(&strip_jsonc(text)) {
-        Ok(Value::Object(map)) => Ok(map),
-        Ok(Value::Array(_)) => Err("the configuration of Waybar has several bars".into()),
-        Ok(_) => Err("the configuration of Waybar is not an object".into()),
+        Ok(Value::Object(map)) => Ok(vec![map]),
+        Ok(Value::Array(list)) if !list.is_empty() => list.into_iter().map(|v| match v {
+            Value::Object(map) => Ok(map),
+            _ => Err(not_a_bar()),
+        }).collect(),
+        Ok(_) => Err(not_a_bar()),
         Err(e) => Err(format!("the configuration of Waybar cannot be read: {e}")),
     }
 }
@@ -118,20 +133,28 @@ fn number(value: Option<&Value>) -> Option<u32> {
     value.and_then(Value::as_u64).map(|n| n.min(u32::MAX as u64) as u32)
 }
 
-/// The style the file `ricing.css` says it has, "bar" when there is none.
-pub fn style_of(css: Option<&str>) -> &'static str {
-    match css.and_then(|c| c.lines().next()) {
-        Some(first) if first.contains("style: islands") => "islands",
-        _ => "bar",
-    }
+/// The style the file `ricing.css` says the bar `name` has, "bar" when there is none. Its first
+/// line is `(style: islands)` for a single bar, or `(islands: a, b)` for several.
+pub fn style_of(css: Option<&str>, name: &str) -> &'static str {
+    let Some(first) = css.and_then(|c| c.lines().next()) else { return "bar" };
+    let listed = first.split_once("(islands:").and_then(|(_, r)| r.split_once(')')).map_or(false, |(l, _)| l.split(',').any(|n| n.trim() == name && !name.is_empty()));
+    if listed || first.contains("style: islands") { "islands" } else { "bar" }
+}
+
+/// The settings of every bar of the file.
+pub fn read_all(bars: &[Map<String, Value>], css: Option<&str>) -> Vec<BarSettings> {
+    bars.iter().enumerate().map(|(i, b)| BarSettings { origin: Some(i), ..read_settings(b, css) }).collect()
 }
 
 pub fn read_settings(config: &Map<String, Value>, css: Option<&str>) -> BarSettings {
     let position = if config.get("position").and_then(Value::as_str) == Some("bottom") { "bottom" } else { "top" };
     let edge = if position == "top" { "margin-top" } else { "margin-bottom" };
+    let name = config.get("name").and_then(Value::as_str).unwrap_or_default().to_string();
     BarSettings {
+        style: style_of(css, &name).into(),
+        name,
+        origin: None,
         position: position.into(),
-        style: style_of(css).into(),
         height: number(config.get("height")).unwrap_or(30),
         margin: number(config.get(edge)).unwrap_or(0),
         left: strings(config.get("modules-left")),
@@ -190,7 +213,12 @@ pub fn validate(s: &BarSettings) -> Result<(), String> {
 /// bar) and nothing that needs a language. The tooltips are off for the same reason.
 pub fn default_module(id: &str) -> Option<Value> {
     use serde_json::json;
+    let launcher = |icon: &str, command: &str| json!({ "format": icon, "on-click": command, "tooltip": false });
     Some(match id {
+        "wlr/taskbar" => json!({ "format": "{icon}", "icon-size": 24, "on-click": "activate", "on-click-middle": "close", "tooltip-format": "{title}" }),
+        "custom/terminal" => launcher("\u{f120}", "/usr/bin/soplos-terminal"),
+        "custom/files" => launcher("\u{f07b}", "thunar"),
+        "custom/browser" => launcher("\u{f0ac}", "firefox"),
         "idle_inhibitor" => json!({ "format": "{icon}", "format-icons": { "activated": "\u{f06e}", "deactivated": "\u{f070}" }, "tooltip": false }),
         "bluetooth" => json!({ "format": "\u{f293}", "format-disabled": "\u{f294}", "format-off": "\u{f294}", "format-connected": "\u{f293} {num_connections}", "tooltip": false }),
         "backlight" => json!({ "format": "\u{f185} {percent}%", "tooltip": false }),
@@ -235,10 +263,19 @@ pub fn apply(config: &mut Map<String, Value>, current: &BarSettings, wanted: &Ba
         }
     }
     // A piece of the page that the file has no settings for gets the ones that draw an icon.
+    let soplos = parse_bars(SOPLOS_CONFIG)?.remove(0);
     for id in wanted.left.iter().chain(&wanted.center).chain(&wanted.right) {
         if !config.contains_key(id) {
-            if let Some(module) = default_module(id) {
+            if let Some(module) = default_module(id).or_else(|| soplos.get(id).cloned()) {
                 config.insert(id.clone(), module);
+            }
+            // The modules of the group of the system need their settings too.
+            if id == GROUP {
+                for module in &wanted.system {
+                    if let (false, Some(v)) = (config.contains_key(module), soplos.get(module)) {
+                        config.insert(module.clone(), v.clone());
+                    }
+                }
             }
         }
     }
@@ -252,12 +289,67 @@ pub fn apply(config: &mut Map<String, Value>, current: &BarSettings, wanted: &Ba
     Ok(())
 }
 
-/// The configuration as text, with the indent of four spaces the Soplos file has.
-pub fn to_text(config: &Map<String, Value>) -> Result<String, String> {
+/// The bars the page asks for, from the ones of the file. A bar keeps what its object has; a new
+/// one starts from the first bar (so the modules are set as the user has them). With several bars
+/// each gets a name of its own, to be styled apart. Gives the new objects and the final settings.
+pub fn apply_all(
+    bars: &[Map<String, Value>],
+    css: Option<&str>,
+    wanted: &[BarSettings],
+) -> Result<(Vec<Map<String, Value>>, Vec<BarSettings>), String> {
+    if wanted.is_empty() || wanted.len() > BARS_MAX {
+        return Err(format!("from 1 to {BARS_MAX} bars"));
+    }
+    let mut used = BTreeSet::new();
+    for w in wanted {
+        validate(w)?;
+        if let Some(i) = w.origin {
+            if i >= bars.len() || !used.insert(i) {
+                return Err("the bars changed on disk: open the page again".into());
+            }
+        }
+    }
+    let mut names: BTreeSet<String> = wanted.iter().filter(|w| w.origin.is_some()).map(|w| w.name.clone()).collect();
+    let (mut out, mut settings) = (Vec::new(), Vec::new());
+    for w in wanted {
+        let mut w = w.clone();
+        let mut config = bars[w.origin.unwrap_or(0)].clone();
+        let mut current = read_settings(&config, css);
+        if w.origin.is_none() {
+            // Nothing of the bar it starts from is taken as already set.
+            config.shift_remove("name");
+            current = BarSettings { name: String::new(), origin: None, position: String::new(), style: w.style.clone(), height: 0, margin: u32::MAX, left: vec!["\0".into()], center: vec!["\0".into()], right: vec!["\0".into()], system: current.system };
+        }
+        if wanted.len() > 1 && (w.origin.is_none() || w.name.is_empty()) {
+            let base: String = w.name.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
+            let base = if base.starts_with(|c: char| c.is_ascii_alphabetic()) { base } else { "panel".into() };
+            let mut name = base.clone();
+            let mut n = 2;
+            while !names.insert(name.clone()) {
+                name = format!("{base}-{n}");
+                n += 1;
+            }
+            config.insert("name".into(), Value::String(name.clone()));
+            w.name = name;
+        }
+        apply(&mut config, &current, &w)?;
+        out.push(config);
+        settings.push(w);
+    }
+    Ok((out, settings))
+}
+
+/// The configuration as text, with the indent of four spaces the Soplos file has: an object for
+/// one bar, a list for several.
+pub fn to_text(bars: &[Map<String, Value>]) -> Result<String, String> {
     let mut out = Vec::new();
     let formatter = serde_json::ser::PrettyFormatter::with_indent(b"    ");
     let mut serializer = serde_json::Serializer::with_formatter(&mut out, formatter);
-    Value::Object(config.clone()).serialize(&mut serializer).map_err(|e| e.to_string())?;
+    let value = match bars {
+        [one] => Value::Object(one.clone()),
+        _ => Value::Array(bars.iter().cloned().map(Value::Object).collect()),
+    };
+    value.serialize(&mut serializer).map_err(|e| e.to_string())?;
     let mut text = String::from_utf8(out).map_err(|e| e.to_string())?;
     text.push('\n');
     Ok(text)
@@ -275,17 +367,41 @@ pub fn set_persistent_workspaces(config: &mut Map<String, Value>, n: u32) -> boo
     true
 }
 
-/// The file of style for a style of the bar. "bar" says nothing: the bar is the one of
-/// `style.css`. "islands" takes the background of the bar away and gives a block of its own to
-/// what had none.
-pub fn style_css(style: &str) -> String {
-    match style {
-        "islands" => "/* Written by Soplos Sway Ricing (style: islands). Delete this file to go back. */\n\
-window#waybar { background: transparent; }\n\
-#custom-logo, #workspaces, #mode, #language, #bluetooth, #backlight, #temperature, #disk, #idle_inhibitor { background-color: #2a2a2a; border-radius: 10px; margin: 5px 4px; padding: 0 8px; }\n"
-            .to_string(),
-        _ => "/* Written by Soplos Sway Ricing (style: bar). Delete this file to go back. */\n".to_string(),
+/// How many workspaces the bars always show (the highest number), None when they say nothing.
+pub fn persistent_workspaces(bars: &[Map<String, Value>]) -> Option<u32> {
+    bars.iter()
+        .filter_map(|b| b.get("sway/workspaces")?.get("persistent-workspaces")?.as_object())
+        .flat_map(|m| m.keys().filter_map(|k| k.parse::<u32>().ok()))
+        .max()
+}
+
+/// The file of style for the bars. "bar" says nothing: the bar is the one of `style.css`.
+/// "islands" takes the background of the bar away and gives a block of its own to what had none.
+/// With several bars each rule names its bar. The pieces of a dock have no style in `style.css`,
+/// so it goes here.
+pub fn style_css(bars: &[BarSettings]) -> String {
+    const ISLANDS: [&str; 9] = ["#custom-logo", "#workspaces", "#mode", "#language", "#bluetooth", "#backlight", "#temperature", "#disk", "#idle_inhibitor"];
+    const DOCK: [(&str, &str); 4] = [("wlr/taskbar", "#taskbar"), ("custom/terminal", "#custom-terminal"), ("custom/files", "#custom-files"), ("custom/browser", "#custom-browser")];
+    let single = bars.len() == 1;
+    let islands: Vec<&BarSettings> = bars.iter().filter(|b| b.style == "islands").collect();
+    let mark = match (single, islands.is_empty()) {
+        (true, false) => "style: islands".to_string(),
+        (_, true) => "style: bar".to_string(),
+        (false, false) => format!("islands: {}", islands.iter().map(|b| b.name.as_str()).collect::<Vec<_>>().join(", ")),
+    };
+    let mut css = format!("/* Written by Soplos Sway Ricing ({mark}). Delete this file to go back. */\n");
+    let used: Vec<&str> = DOCK.iter().filter(|(id, _)| bars.iter().any(|b| b.left.iter().chain(&b.center).chain(&b.right).any(|p| p == id))).map(|(_, sel)| *sel).collect();
+    if !used.is_empty() {
+        css.push_str(&format!("{} {{ background-color: #2a2a2a; color: #e8e8e8; border-radius: 10px; margin: 4px 2px; padding: 0 12px; }}\n", used.join(", ")));
+        css.push_str("#taskbar button { padding: 0 4px; border-radius: 8px; }\n#taskbar button.active { background: #ff7d2e; }\n");
     }
+    for b in islands {
+        let scope = if single || b.name.is_empty() { String::new() } else { format!(".{}", b.name) };
+        css.push_str(&format!("window#waybar{scope} {{ background: transparent; }}\n"));
+        let blocks: Vec<String> = ISLANDS.iter().map(|i| if scope.is_empty() { i.to_string() } else { format!("window#waybar{scope} {i}") }).collect();
+        css.push_str(&format!("{} {{ background-color: #2a2a2a; border-radius: 10px; margin: 5px 4px; padding: 0 8px; }}\n", blocks.join(", ")));
+    }
+    css
 }
 
 /// `style.css` with the line that imports the file of style, or None when it has it already.
@@ -305,7 +421,11 @@ pub fn with_import(style_css: &str) -> Option<String> {
 mod tests {
     use super::*;
 
-    const SOPLOS: &str = include_str!("../resources/soplos/waybar/config");
+    const SOPLOS: &str = SOPLOS_CONFIG;
+
+    fn parse(text: &str) -> Result<Map<String, Value>, String> {
+        parse_bars(text).map(|mut b| b.remove(0))
+    }
 
     fn soplos() -> (Map<String, Value>, BarSettings) {
         let config = parse(SOPLOS).unwrap();
@@ -456,10 +576,60 @@ mod tests {
     }
 
     #[test]
-    fn a_file_that_is_not_one_bar_is_refused() {
-        assert!(parse("[{\"position\":\"top\"},{\"position\":\"bottom\"}]").unwrap_err().contains("several"));
-        assert!(parse("not json").is_err());
-        assert!(parse("").is_err());
+    fn a_file_that_is_not_bars_is_refused() {
+        assert_eq!(parse_bars("[{\"position\":\"top\"},{\"position\":\"bottom\"}]").unwrap().len(), 2);
+        assert!(parse_bars("not json").is_err());
+        assert!(parse_bars("[]").is_err());
+        assert!(parse_bars("[1]").is_err());
+        assert!(parse_bars("").is_err());
+    }
+
+    fn dock() -> BarSettings {
+        BarSettings { name: "dock".into(), origin: None, position: "bottom".into(), style: "islands".into(), height: 44, margin: 6, left: vec![], center: ids(&["custom/terminal", "wlr/taskbar"]), right: vec![], system: vec![] }
+    }
+
+    #[test]
+    fn a_top_bar_and_a_dock() {
+        let (config, mut first) = soplos();
+        first.origin = Some(0);
+        first.position = "top".into();
+        let (bars, settings) = apply_all(&[config], None, &[first, dock()]).unwrap();
+        assert_eq!((bars[0]["name"].as_str(), bars[1]["name"].as_str()), (Some("panel"), Some("dock")));
+        assert_eq!(bars[1]["position"], "bottom");
+        assert_eq!(bars[1]["height"], 44);
+        assert!(bars[1]["modules-left"].as_array().unwrap().is_empty());
+        assert_eq!(bars[1]["wlr/taskbar"]["on-click"], "activate");
+        assert_eq!(bars[1]["custom/terminal"]["on-click"], "/usr/bin/soplos-terminal");
+        // Written as a list and read back with each style.
+        let css = style_css(&settings);
+        assert!(css.contains("window#waybar.dock { background: transparent; }") && css.contains("#taskbar"));
+        assert!(!css.contains("window#waybar.panel"));
+        let again = parse_bars(&to_text(&bars).unwrap()).unwrap();
+        let read = read_all(&again, Some(&css));
+        assert_eq!((read[0].style.as_str(), read[1].style.as_str()), ("bar", "islands"));
+        // Taking the first away leaves the dock, as one object.
+        let (one, _) = apply_all(&again, Some(&css), &read[1..]).unwrap();
+        assert_eq!(one.len(), 1);
+        assert!(to_text(&one).unwrap().starts_with('{'));
+        // Asked again, nothing changes.
+        assert_eq!(apply_all(&again, Some(&css), &read).unwrap().0, again);
+    }
+
+    #[test]
+    fn bars_that_cannot_be_are_refused() {
+        let (config, first) = soplos();
+        let bars = [config];
+        assert!(apply_all(&bars, None, &[]).is_err());
+        assert!(apply_all(&bars, None, &[BarSettings { origin: Some(3), ..first.clone() }]).is_err());
+        let twice = BarSettings { origin: Some(0), ..first };
+        assert!(apply_all(&bars, None, &[twice.clone(), twice]).is_err());
+    }
+
+    #[test]
+    fn the_workspaces_of_the_bar_are_counted() {
+        let (config, _) = soplos();
+        assert_eq!(persistent_workspaces(&[config]), Some(5));
+        assert_eq!(persistent_workspaces(&[Map::new()]), None);
     }
 
     #[test]
@@ -474,12 +644,14 @@ mod tests {
 
     #[test]
     fn the_style_is_written_and_read() {
-        assert_eq!(style_of(None), "bar");
-        assert_eq!(style_of(Some(&style_css("bar"))), "bar");
-        assert_eq!(style_of(Some(&style_css("islands"))), "islands");
-        assert!(style_css("islands").contains("window#waybar { background: transparent; }"));
-        let (config, _) = soplos();
-        assert_eq!(read_settings(&config, Some(&style_css("islands"))).style, "islands");
+        let (config, first) = soplos();
+        let islands = BarSettings { style: "islands".into(), ..first.clone() };
+        assert_eq!(style_of(None, ""), "bar");
+        assert_eq!(style_of(Some(&style_css(std::slice::from_ref(&first))), ""), "bar");
+        let css = style_css(&[islands]);
+        assert_eq!(style_of(Some(&css), ""), "islands");
+        assert!(css.contains("window#waybar { background: transparent; }"));
+        assert_eq!(read_settings(&config, Some(&css)).style, "islands");
     }
 
     #[test]
@@ -495,7 +667,7 @@ mod tests {
     #[test]
     fn the_text_has_four_spaces_and_reads_back() {
         let (config, _) = soplos();
-        let text = to_text(&config).unwrap();
+        let text = to_text(std::slice::from_ref(&config)).unwrap();
         assert!(text.contains("\n    \"layer\": \"bottom\""));
         assert!(text.ends_with("}\n"));
         assert_eq!(parse(&text).unwrap(), config);

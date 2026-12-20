@@ -220,6 +220,68 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-1" date="2026-12-20">
+      <description>
+        <p>Several panels and a dock, and fixes to the workspaces and the Waybar configuration.</p>
+        <p xml:lang="es">Varios paneles y un dock, y correcciones en los espacios de trabajo y en la configuración de Waybar.</p>
+        <p xml:lang="fr">Plusieurs panneaux et un dock, et des corrections sur les espaces de travail et la configuration de Waybar.</p>
+        <p xml:lang="pt">Vários painéis e um dock, e correções nos espaços de trabalho e na configuração do Waybar.</p>
+        <p xml:lang="de">Mehrere Leisten und ein Dock sowie Korrekturen bei den Arbeitsflächen und der Waybar-Konfiguration.</p>
+        <p xml:lang="it">Più pannelli e un dock, e correzioni agli spazi di lavoro e alla configurazione di Waybar.</p>
+        <p xml:lang="ro">Mai multe panouri și un dock, plus remedieri la spațiile de lucru și la configurația Waybar.</p>
+        <p xml:lang="ru">Несколько панелей и док, а также исправления в рабочих пространствах и конфигурации Waybar.</p>
+        <ul>
+          <li>Up to four panels, for instance a top panel and a dock with launchers and the open windows</li>
+          <li xml:lang="es">Hasta cuatro paneles, por ejemplo un panel arriba y un dock con lanzadores y las ventanas abiertas</li>
+          <li xml:lang="fr">Jusqu'à quatre panneaux, par exemple un panneau en haut et un dock avec des lanceurs et les fenêtres ouvertes</li>
+          <li xml:lang="pt">Até quatro painéis, por exemplo um painel em cima e um dock com lançadores e as janelas abertas</li>
+          <li xml:lang="de">Bis zu vier Leisten, zum Beispiel eine Leiste oben und ein Dock mit Startern und den offenen Fenstern</li>
+          <li xml:lang="it">Fino a quattro pannelli, per esempio un pannello in alto e un dock con lanciatori e le finestre aperte</li>
+          <li xml:lang="ro">Până la patru panouri, de exemplu un panou sus și un dock cu lansatoare și ferestrele deschise</li>
+          <li xml:lang="ru">До четырёх панелей, например панель сверху и док с ярлыками запуска и открытыми окнами</li>
+          <li>The workspaces in use are framed</li>
+          <li xml:lang="es">Los espacios de trabajo en uso salen enmarcados</li>
+          <li xml:lang="fr">Les espaces de travail utilisés sont encadrés</li>
+          <li xml:lang="pt">Os espaços de trabalho em uso aparecem contornados</li>
+          <li xml:lang="de">Benutzte Arbeitsflächen sind umrahmt</li>
+          <li xml:lang="it">Gli spazi di lavoro in uso sono incorniciati</li>
+          <li xml:lang="ro">Spațiile de lucru folosite sunt încadrate</li>
+          <li xml:lang="ru">Используемые рабочие пространства обведены рамкой</li>
+          <li>Fixed: Workspaces shows the same number as the panel</li>
+          <li xml:lang="es">Corregido: Espacios de trabajo muestra el mismo número que el panel</li>
+          <li xml:lang="fr">Corrigé : Espaces de travail affiche le même nombre que le panneau</li>
+          <li xml:lang="pt">Corrigido: Espaços de trabalho mostra o mesmo número que o painel</li>
+          <li xml:lang="de">Behoben: Arbeitsflächen zeigt dieselbe Anzahl wie die Leiste</li>
+          <li xml:lang="it">Corretto: Spazi di lavoro mostra lo stesso numero del pannello</li>
+          <li xml:lang="ro">Remediat: Spații de lucru arată același număr ca panoul</li>
+          <li xml:lang="ru">Исправлено: в разделе рабочих пространств то же число, что и на панели</li>
+          <li>Fixed: a Waybar configuration with several panels, or in config.jsonc, is now read</li>
+          <li xml:lang="es">Corregido: ahora se lee una configuración de Waybar con varios paneles o en config.jsonc</li>
+          <li xml:lang="fr">Corrigé : une configuration Waybar avec plusieurs panneaux, ou dans config.jsonc, est désormais lue</li>
+          <li xml:lang="pt">Corrigido: uma configuração do Waybar com vários painéis, ou em config.jsonc, passa a ser lida</li>
+          <li xml:lang="de">Behoben: eine Waybar-Konfiguration mit mehreren Leisten oder in config.jsonc wird jetzt gelesen</li>
+          <li xml:lang="it">Corretto: ora si legge una configurazione di Waybar con più pannelli o in config.jsonc</li>
+          <li xml:lang="ro">Remediat: o configurație Waybar cu mai multe panouri sau în config.jsonc este acum citită</li>
+          <li xml:lang="ru">Исправлено: теперь читается конфигурация Waybar с несколькими панелями или в config.jsonc</li>
+          <li>Fixed: going back to the look of Soplos keeps the number of workspaces</li>
+          <li xml:lang="es">Corregido: volver a lo de Soplos conserva el número de espacios de trabajo</li>
+          <li xml:lang="fr">Corrigé : le retour au style Soplos conserve le nombre d'espaces de travail</li>
+          <li xml:lang="pt">Corrigido: voltar ao visual do Soplos mantém o número de espaços de trabalho</li>
+          <li xml:lang="de">Behoben: die Rückkehr zum Soplos-Aussehen behält die Anzahl der Arbeitsflächen</li>
+          <li xml:lang="it">Corretto: il ritorno allo stile di Soplos conserva il numero di spazi di lavoro</li>
+          <li xml:lang="ro">Remediat: revenirea la stilul Soplos păstrează numărul de spații de lucru</li>
+          <li xml:lang="ru">Исправлено: возврат к виду Soplos сохраняет число рабочих пространств</li>
+          <li>Fixed: Ctrl+Q and F1 no longer close the program or open About while a shortcut is being changed</li>
+          <li xml:lang="es">Corregido: Ctrl+Q y F1 ya no cierran el programa ni abren Acerca de mientras se cambia un atajo</li>
+          <li xml:lang="fr">Corrigé : Ctrl+Q et F1 ne ferment plus le programme et n'ouvrent plus À propos pendant le changement d'un raccourci</li>
+          <li xml:lang="pt">Corrigido: Ctrl+Q e F1 já não fecham o programa nem abrem Acerca de enquanto se altera um atalho</li>
+          <li xml:lang="de">Behoben: Strg+Q und F1 schließen beim Ändern einer Tastenkombination nicht mehr das Programm und öffnen nicht mehr Info</li>
+          <li xml:lang="it">Corretto: Ctrl+Q e F1 non chiudono più il programma e non aprono Informazioni mentre si cambia una scorciatoia</li>
+          <li xml:lang="ro">Remediat: Ctrl+Q și F1 nu mai închid programul și nu mai deschid Despre în timp ce se schimbă o scurtătură</li>
+          <li xml:lang="ru">Исправлено: Ctrl+Q и F1 больше не закрывают программу и не открывают окно «О программе» при изменении сочетания клавиш</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0" date="2026-12-19">
       <description>
         <p>First stable release: eight pages to change the look of Soplos Sway without editing files.</p>

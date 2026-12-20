@@ -151,11 +151,26 @@ pub fn change_shortcut(line: usize, keys: String) -> Result<ShortcutState, Strin
 pub struct WorkspaceState {
     pub count: u32,
     pub max: u32,
+    /// The workspaces Sway has now (with windows, or on screen).
+    pub active: Vec<u32>,
     pub can_apply: bool,
 }
 
+fn waybar_dirs() -> crate::bar_files::Dirs {
+    crate::bar_files::Dirs { waybar: config_home().join("waybar"), skel: PathBuf::from("/etc/skel/.config/waybar") }
+}
+
+fn active_workspaces() -> Vec<u32> {
+    if !in_sway() { return Vec::new(); }
+    output("swaymsg", &["-r", "-t", "get_workspaces"]).map(|t| crate::workspaces_files::active(&t)).unwrap_or_default()
+}
+
 fn workspace_state() -> WorkspaceState {
-    WorkspaceState { count: shortcuts_files::workspace_count(&sway_files()), max: crate::workspaces_files::MAX, can_apply: can_apply() }
+    // What the bar shows is what the user sees; the keys only when the bar says nothing.
+    let count = crate::bar_files::workspaces(&waybar_dirs()).ok().flatten().filter(|n| *n > 0)
+        .map(|n| n.min(crate::workspaces_files::MAX))
+        .unwrap_or_else(|| shortcuts_files::workspace_count(&sway_files()));
+    WorkspaceState { count, max: crate::workspaces_files::MAX, active: active_workspaces(), can_apply: can_apply() }
 }
 
 #[tauri::command]
@@ -163,10 +178,12 @@ pub fn read_workspaces() -> WorkspaceState { workspace_state() }
 
 #[tauri::command]
 pub fn apply_workspaces(count: u32) -> Result<WorkspaceState, String> {
+    // A bar that cannot be read stops the change before Sway's file is touched.
+    let waybar = waybar_dirs();
+    crate::bar_files::workspaces(&waybar)?;
     shortcuts_files::write_workspaces(&sway_files(), count, can_apply())?;
     reload_sway();
-    // The bar shows as many as there are (it had five fixed).
-    let waybar = crate::bar_files::Dirs { waybar: config_home().join("waybar"), skel: PathBuf::from("/etc/skel/.config/waybar") };
+    // The bar shows as many as there are.
     if crate::bar_files::set_workspaces(&waybar, count, can_apply())? {
         crate::commands::bar::reload_waybar();
     }

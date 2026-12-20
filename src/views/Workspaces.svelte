@@ -8,7 +8,7 @@
   import StateNotices from "../components/StateNotices.svelte";
   import Notice from "../components/Notice.svelte";
 
-  interface State { count: number; max: number; canApply: boolean }
+  interface State { count: number; max: number; active: number[]; canApply: boolean }
 
   let state: State | null = null;
   let count = 10;
@@ -54,9 +54,11 @@
     <section class={panel}>
       <h3 class={heading}>{$_("workspaces.keys.title")}</h3>
       <p class="text-[0.78rem] text-text-muted">{$_("workspaces.keys.help")}</p>
+      {#if state.active.length}<p class="text-[0.78rem] text-primary">{$_("workspaces.keys.active")}</p>{/if}
       <div class="grid grid-cols-4 gap-2">
         {#each Array.from({ length: count }, (_, i) => i + 1) as k (k)}
-          <div class="rounded border border-border bg-surface-2 px-3 py-2 flex items-baseline gap-2">
+          {@const on = state.active.includes(k)}
+          <div class="rounded border bg-surface-2 px-3 py-2 flex items-baseline gap-2 {on ? 'border-primary' : 'border-border'}">
             <span class="font-mono text-[0.95rem] text-text-bright">{k}</span>
             <span class="text-[0.72rem] text-text-muted truncate">{keys(k)}</span>
           </div>

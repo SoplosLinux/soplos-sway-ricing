@@ -10,6 +10,7 @@
 
 use crate::bar_model::{self, BarSettings};
 use serde::Serialize;
+use serde_json::{Map, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -29,7 +30,10 @@ pub struct Dirs {
 #[derive(Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct BarState {
-    pub settings: BarSettings,
+    /// One for each bar of the file.
+    pub bars: Vec<BarSettings>,
+    /// How many workspaces the bar always shows.
+    pub workspaces: u32,
     /// The user has a configuration of Waybar. Without it the page shows the one of Soplos.
     pub exists: bool,
     /// The changes can be written: this is a session of Sway.
@@ -68,45 +72,63 @@ fn keep_original(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// The configuration Waybar reads: `config`, else `config.jsonc`.
+fn config_path(dirs: &Dirs) -> PathBuf {
+    let plain = dirs.waybar.join("config");
+    let jsonc = dirs.waybar.join("config.jsonc");
+    if !plain.exists() && jsonc.exists() { jsonc } else { plain }
+}
+
+fn soplos() -> Vec<Map<String, Value>> {
+    bar_model::parse_bars(DEFAULT_CONFIG).expect("the configuration of Soplos is valid")
+}
+
 pub fn read_state(dirs: &Dirs, can_apply: bool) -> BarState {
-    let file = read(&dirs.waybar.join("config"));
+    let file = read(&config_path(dirs));
     let css = read(&dirs.waybar.join(bar_model::STYLE_FILE));
     let exists = file.is_some();
-    match bar_model::parse(file.as_deref().unwrap_or(DEFAULT_CONFIG)) {
-        Ok(config) => {
-            let (pieces, system_modules) = catalog();
-            BarState { settings: bar_model::read_settings(&config, css.as_deref()), exists, can_apply, error: None, pieces, system_modules }
-        }
-        Err(error) => {
-            // What cannot be read is shown as the bar of Soplos, and nothing can be applied over it.
-            let soplos = bar_model::parse(DEFAULT_CONFIG).expect("the configuration of Soplos is valid");
-            let (pieces, system_modules) = catalog();
-            BarState { settings: bar_model::read_settings(&soplos, None), exists, can_apply: false, error: Some(error), pieces, system_modules }
-        }
+    // What cannot be read is shown as the bar of Soplos, and nothing can be applied over it.
+    let (bars, css, error) = match bar_model::parse_bars(file.as_deref().unwrap_or(DEFAULT_CONFIG)) {
+        Ok(bars) => (bars, css, None),
+        Err(error) => (soplos(), None, Some(error)),
+    };
+    let (pieces, system_modules) = catalog();
+    BarState {
+        workspaces: bar_model::persistent_workspaces(&bars).unwrap_or(0),
+        bars: bar_model::read_all(&bars, css.as_deref()),
+        exists,
+        can_apply: can_apply && error.is_none(),
+        error,
+        pieces,
+        system_modules,
     }
 }
 
-pub fn apply(dirs: &Dirs, wanted: &BarSettings, can_apply: bool) -> Result<BarState, String> {
+/// The workspaces the bar shows: the ones of the user's file (of Soplos without a file).
+pub fn workspaces(dirs: &Dirs) -> Result<Option<u32>, String> {
+    let text = read(&config_path(dirs));
+    Ok(bar_model::persistent_workspaces(&bar_model::parse_bars(text.as_deref().unwrap_or(DEFAULT_CONFIG))?))
+}
+
+pub fn apply(dirs: &Dirs, wanted: &[BarSettings], can_apply: bool) -> Result<BarState, String> {
     if !can_apply {
         return Err("this is not a session of Sway: the changes are not written".into());
     }
-    let config_path = dirs.waybar.join("config");
+    let config_path = config_path(dirs);
     let style_path = dirs.waybar.join("style.css");
     let text = read(&config_path);
     let css = read(&dirs.waybar.join(bar_model::STYLE_FILE));
-    let mut config = bar_model::parse(text.as_deref().unwrap_or(DEFAULT_CONFIG))?;
-    let current = bar_model::read_settings(&config, css.as_deref());
-    bar_model::validate(wanted)?;
-    if *wanted == current && text.is_some() {
+    let bars = bar_model::parse_bars(text.as_deref().unwrap_or(DEFAULT_CONFIG))?;
+    let (new_bars, settings) = bar_model::apply_all(&bars, css.as_deref(), wanted)?;
+    if wanted == bar_model::read_all(&bars, css.as_deref()) && text.is_some() {
         return Ok(read_state(dirs, can_apply));
     }
 
     fs::create_dir_all(&dirs.waybar).map_err(|e| format!("{}: {e}", dirs.waybar.display()))?;
     keep_original(&config_path)?;
     keep_original(&style_path)?;
-    bar_model::apply(&mut config, &current, wanted)?;
-    write_atomic(&config_path, &bar_model::to_text(&config)?)?;
-    write_atomic(&dirs.waybar.join(bar_model::STYLE_FILE), &bar_model::style_css(&wanted.style))?;
+    write_atomic(&config_path, &bar_model::to_text(&new_bars)?)?;
+    write_atomic(&dirs.waybar.join(bar_model::STYLE_FILE), &bar_model::style_css(&settings))?;
     let style = read(&style_path).unwrap_or_else(|| DEFAULT_STYLE.to_string());
     if let Some(with_import) = bar_model::with_import(&style) {
         write_atomic(&style_path, &with_import)?;
@@ -114,39 +136,49 @@ pub fn apply(dirs: &Dirs, wanted: &BarSettings, can_apply: bool) -> Result<BarSt
     Ok(read_state(dirs, can_apply))
 }
 
-/// The bar shows `n` workspaces. Returns whether the file was written.
+/// Every bar with workspaces shows `n` of them. Returns whether the file was written.
 pub fn set_workspaces(dirs: &Dirs, n: u32, can_apply: bool) -> Result<bool, String> {
     if !can_apply {
         return Err("this is not a session of Sway: the changes are not written".into());
     }
-    let path = dirs.waybar.join("config");
+    let path = config_path(dirs);
     let text = read(&path);
-    let mut config = bar_model::parse(text.as_deref().unwrap_or(DEFAULT_CONFIG))?;
-    if !bar_model::set_persistent_workspaces(&mut config, n) {
+    let mut bars = bar_model::parse_bars(text.as_deref().unwrap_or(DEFAULT_CONFIG))?;
+    let mut changed = false;
+    for bar in &mut bars {
+        changed |= bar_model::set_persistent_workspaces(bar, n);
+    }
+    if !changed {
         return Ok(false);
     }
     fs::create_dir_all(&dirs.waybar).map_err(|e| format!("{}: {e}", dirs.waybar.display()))?;
     keep_original(&path)?;
-    write_atomic(&path, &bar_model::to_text(&config)?)?;
+    write_atomic(&path, &bar_model::to_text(&bars)?)?;
     Ok(true)
 }
 
 /// Back to the look of Soplos: the files of the skel (or the ones the program carries) take the
-/// place of the user's, which are kept as a copy the first time.
+/// place of the user's, which are kept as a copy the first time. The number of workspaces the
+/// user had stays: it goes with their keys.
 pub fn reset(dirs: &Dirs, can_apply: bool) -> Result<BarState, String> {
     if !can_apply {
         return Err("this is not a session of Sway: the changes are not written".into());
     }
+    let count = workspaces(dirs).ok().flatten();
     fs::create_dir_all(&dirs.waybar).map_err(|e| format!("{}: {e}", dirs.waybar.display()))?;
-    for (name, default) in [("config", DEFAULT_CONFIG), ("style.css", DEFAULT_STYLE)] {
-        let path = dirs.waybar.join(name);
-        keep_original(&path)?;
+    let used = config_path(dirs);
+    let style = dirs.waybar.join("style.css");
+    for (path, name, default) in [(&used, "config", DEFAULT_CONFIG), (&style, "style.css", DEFAULT_STYLE)] {
+        keep_original(path)?;
         let text = read(&dirs.skel.join(name)).unwrap_or_else(|| default.to_string());
-        write_atomic(&path, &text)?;
+        write_atomic(path, &text)?;
     }
     let css = dirs.waybar.join(bar_model::STYLE_FILE);
     if css.exists() {
         fs::remove_file(&css).map_err(|e| format!("{}: {e}", css.display()))?;
+    }
+    if let Some(n) = count {
+        set_workspaces(dirs, n, can_apply)?;
     }
     Ok(read_state(dirs, can_apply))
 }
@@ -173,8 +205,16 @@ mod tests {
         }
     }
 
+    fn first(dirs: &Dirs) -> BarSettings {
+        read_state(dirs, true).bars.remove(0)
+    }
+
+    fn one(dirs: &Dirs, s: &BarSettings, can_apply: bool) -> Result<BarState, String> {
+        apply(dirs, std::slice::from_ref(s), can_apply)
+    }
+
     fn wanted(dirs: &Dirs) -> BarSettings {
-        let mut s = read_state(dirs, true).settings;
+        let mut s = first(dirs);
         s.position = "top".into();
         s.style = "islands".into();
         s.height = 40;
@@ -186,7 +226,7 @@ mod tests {
         let t = Scratch::new("none");
         let state = read_state(&t.dirs(), true);
         assert!(!state.exists && state.error.is_none());
-        assert_eq!((state.settings.position.as_str(), state.settings.height), ("bottom", 36));
+        assert_eq!((state.bars[0].position.as_str(), state.bars[0].height), ("bottom", 36));
     }
 
     #[test]
@@ -194,15 +234,15 @@ mod tests {
         let t = Scratch::new("apply");
         let d = t.dirs();
         let w = wanted(&d);
-        let state = apply(&d, &w, true).unwrap();
+        let state = one(&d, &w, true).unwrap();
         assert!(state.exists);
-        assert_eq!(state.settings, w);
+        assert_eq!(state.bars[0], BarSettings { origin: Some(0), ..w.clone() });
         let style = fs::read_to_string(d.waybar.join("style.css")).unwrap();
         assert!(style.contains(DEFAULT_STYLE) && style.contains("@import \"ricing.css\""));
         // There was nothing of the user's: no copy to keep.
         assert!(!d.waybar.join("config.sway-ricing-bak").exists());
         // The same again changes nothing and does not stack the import.
-        apply(&d, &w, true).unwrap();
+        one(&d, &w, true).unwrap();
         assert_eq!(fs::read_to_string(d.waybar.join("style.css")).unwrap().matches("@import").count(), 1);
     }
 
@@ -214,19 +254,42 @@ mod tests {
         let mine = "// mine\n{ \"position\": \"bottom\", \"height\": 30, \"modules-left\": [\"clock\"], \"custom/own\": { \"format\": \"x\" } }\n";
         fs::write(d.waybar.join("config"), mine).unwrap();
         fs::write(d.waybar.join("style.css"), "* { color: red; }\n").unwrap();
-        let mut w = read_state(&d, true).settings;
+        let mut w = first(&d);
         w.height = 44;
-        apply(&d, &w, true).unwrap();
+        one(&d, &w, true).unwrap();
         assert_eq!(fs::read_to_string(d.waybar.join("config.sway-ricing-bak")).unwrap(), mine);
-        let config = bar_model::parse(&fs::read_to_string(d.waybar.join("config")).unwrap()).unwrap();
+        let config = bar_model::parse_bars(&fs::read_to_string(d.waybar.join("config")).unwrap()).unwrap().remove(0);
         assert_eq!(config["height"], 44);
         assert_eq!(config["custom/own"]["format"], "x");
         let style = fs::read_to_string(d.waybar.join("style.css")).unwrap();
         assert!(style.starts_with("* { color: red; }\n"));
         // A second change does not replace the copy of the original.
         w.height = 50;
-        apply(&d, &w, true).unwrap();
+        one(&d, &w, true).unwrap();
         assert_eq!(fs::read_to_string(d.waybar.join("config.sway-ricing-bak")).unwrap(), mine);
+    }
+
+    #[test]
+    fn a_config_jsonc_is_the_one_used() {
+        let t = Scratch::new("jsonc");
+        let d = t.dirs();
+        fs::create_dir_all(&d.waybar).unwrap();
+        fs::write(d.waybar.join("config.jsonc"), "{ \"height\": 30 }").unwrap();
+        let mut w = first(&d);
+        assert_eq!(w.height, 30);
+        w.height = 40;
+        one(&d, &w, true).unwrap();
+        assert!(!d.waybar.join("config").exists());
+        assert_eq!(first(&d).height, 40);
+    }
+
+    #[test]
+    fn the_workspaces_stay_after_going_back_to_soplos() {
+        let t = Scratch::new("count");
+        let d = t.dirs();
+        assert_eq!(read_state(&d, true).workspaces, 5);
+        set_workspaces(&d, 8, true).unwrap();
+        assert_eq!(reset(&d, true).unwrap().workspaces, 8);
     }
 
     #[test]
@@ -234,7 +297,7 @@ mod tests {
         let t = Scratch::new("outside");
         let d = t.dirs();
         let w = wanted(&d);
-        assert!(apply(&d, &w, false).is_err());
+        assert!(one(&d, &w, false).is_err());
         assert!(reset(&d, false).is_err());
         assert!(!d.waybar.exists());
     }
@@ -245,7 +308,7 @@ mod tests {
         let d = t.dirs();
         let mut w = wanted(&d);
         w.height = 3;
-        assert!(apply(&d, &w, true).is_err());
+        assert!(one(&d, &w, true).is_err());
         assert!(!d.waybar.join("config").exists());
     }
 
@@ -254,17 +317,17 @@ mod tests {
         let t = Scratch::new("reset");
         let d = t.dirs();
         let w = wanted(&d);
-        apply(&d, &w, true).unwrap();
+        one(&d, &w, true).unwrap();
         fs::create_dir_all(&d.skel).unwrap();
         fs::write(d.skel.join("config"), "{ \"position\": \"bottom\", \"height\": 31 }\n").unwrap();
         fs::write(d.skel.join("style.css"), "/* skel */\n").unwrap();
         let state = reset(&d, true).unwrap();
-        assert_eq!((state.settings.height, state.settings.style.as_str()), (31, "bar"));
+        assert_eq!((state.bars[0].height, state.bars[0].style.as_str()), (31, "bar"));
         assert!(!d.waybar.join("ricing.css").exists());
         assert_eq!(fs::read_to_string(d.waybar.join("style.css")).unwrap(), "/* skel */\n");
         // Without a skel the one the program carries is used.
         fs::remove_dir_all(&d.skel).unwrap();
-        assert_eq!(reset(&d, true).unwrap().settings.height, 36);
+        assert_eq!(reset(&d, true).unwrap().bars[0].height, 36);
     }
 
     #[test]
@@ -276,7 +339,7 @@ mod tests {
         let state = read_state(&d, true);
         assert!(state.error.is_some() && !state.can_apply);
         let w = wanted(&d);
-        assert!(apply(&d, &w, true).is_err());
+        assert!(one(&d, &w, true).is_err());
         assert_eq!(fs::read_to_string(d.waybar.join("config")).unwrap(), "{ this is not json");
     }
 }

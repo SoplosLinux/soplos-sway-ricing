@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Esta não é uma sessão do Sway. Aqui podes ver e experimentar os controlos, mas não se escreve nada.",
-    "noFile": "Ainda não tens uma configuração do Waybar própria. Mostra-se a barra do Soplos; o teu ficheiro cria-se ao aplicar.",
+    "noFile": "Ainda não tens uma configuração do Waybar própria. Mostra-se o painel do Soplos; o teu ficheiro cria-se ao aplicar.",
     "broken": "A tua configuração do Waybar não se consegue ler, por isso não se muda nada: {reason}",
     "preview": "Pré-visualização",
     "position": {
       "title": "Posição",
-      "help": "Onde fica a barra no ecrã.",
+      "help": "Onde fica o painel no ecrã.",
       "top": "Em cima",
       "bottom": "Em baixo"
     },
     "style": {
       "title": "Estilo",
-      "help": "Uma barra de lado a lado do ecrã, ou cada bloco por si.",
-      "bar": "Barra",
+      "help": "Um painel de lado a lado do ecrã, ou cada bloco por si.",
+      "bar": "Inteiro",
       "islands": "Ilhas"
     },
     "height": {
       "title": "Altura",
-      "help": "Quão alta é a barra."
+      "help": "Quão alto é o painel."
     },
     "margin": {
       "title": "Distância ao bordo",
-      "help": "Espaço entre a barra e os bordos do ecrã."
+      "help": "Espaço entre o painel e os bordos do ecrã."
     },
     "pieces": {
       "title": "Peças",
-      "help": "O que a barra mostra e onde. Move as peças com as setas.",
+      "help": "O que o painel mostra e onde. Move as peças com as setas.",
       "left": "Esquerda",
       "center": "Centro",
       "right": "Direita",
       "none": "Aqui não há nada",
-      "available": "Fora da barra",
+      "available": "Fora do painel",
       "add": "Adicionar em:",
       "moveUp": "Subir",
       "moveDown": "Descer",
       "moveLeft": "Para a esquerda",
       "moveRight": "Para a direita",
-      "remove": "Tirar da barra"
+      "remove": "Tirar do painel"
     },
     "piece": {
       "logo": "Menu do Soplos",
@@ -127,7 +127,11 @@
       "backlight": "Brilho",
       "temperature": "Temperatura",
       "disk": "Disco",
-      "idle": "Manter ativo (olho aberto: não bloqueia)"
+      "idle": "Manter ativo (olho aberto: não bloqueia)",
+      "taskbar": "Janelas abertas",
+      "terminal": "Terminal",
+      "files": "Ficheiros",
+      "browser": "Navegador web"
     },
     "system": {
       "help": "O bloco Sistema junta o volume, a bandeja e o resto numa só peça.",
@@ -141,14 +145,23 @@
     "unsaved": "Há alterações por aplicar",
     "apply": "Aplicar",
     "discard": "Descartar alterações",
-    "applied": "A barra mudou.",
+    "applied": "O painel mudou.",
     "failed": "Não se conseguiu aplicar: {reason}",
     "reset": {
       "button": "Voltar ao aspeto do Soplos",
       "title": "Voltar ao aspeto do Soplos",
-      "text": "A barra volta a ser a com que começa todo o utilizador novo do Soplos. Da primeira vez, os teus ficheiros guardam-se ao lado como .sway-ricing-bak.",
+      "text": "O painel volta a ser aquele com que começa todo o utilizador novo do Soplos. Da primeira vez, os teus ficheiros guardam-se ao lado como .sway-ricing-bak.",
       "confirm": "Voltar",
-      "done": "A barra voltou a ser a do Soplos."
+      "done": "O painel voltou a ser o do Soplos."
+    },
+    "panels": {
+      "title": "Painéis",
+      "help": "Um painel em cima, um dock ou ambos. Os controlos abaixo alteram o que estiver escolhido.",
+      "bar": "Painel {n}",
+      "dock": "Dock",
+      "addBar": "Adicionar painel",
+      "addDock": "Adicionar dock",
+      "remove": "Remover este"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Teclas",
-      "help": "As teclas de cada espaço de trabalho."
+      "help": "As teclas de cada espaço de trabalho.",
+      "active": "Os contornados estão a ser usados agora."
     },
-    "barNote": "A barra mostra tantos espaços de trabalho quantos definires aqui."
+    "barNote": "O painel mostra tantos espaços de trabalho quantos definires aqui."
   }
 }

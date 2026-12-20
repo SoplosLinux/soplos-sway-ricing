@@ -9,9 +9,11 @@
   export let barHeight = 36;
   /** In the style of islands every block has a background of its own. */
   export let islands = false;
+  /** The workspaces the bar always shows. */
+  export let workspaces = 5;
 
   // In the bar of Soplos these have a block of their own; the logo and the workspaces do not.
-  const BLOCKS = ["sway/window", "sway/scratchpad", "group/stats", "clock", "custom/power", "sway/mode", "sway/language", "bluetooth", "backlight", "temperature", "disk", "idle_inhibitor"];
+  const BLOCKS = ["sway/window", "sway/scratchpad", "group/stats", "clock", "custom/power", "sway/mode", "sway/language", "bluetooth", "backlight", "temperature", "disk", "idle_inhibitor", "wlr/taskbar", "custom/terminal", "custom/files", "custom/browser"];
   $: block = islands || BLOCKS.includes(id);
   $: height = Math.max(barHeight - 10, 8) * s;
   const dot = (w: number, h: number, color: string, round = 3) => `width:${w * s}px;height:${h * s}px;border-radius:${round * s}px;background:${color};`;
@@ -24,7 +26,7 @@
   {#if id === "custom/logo"}
     <span style="width:{18 * s}px;height:{18 * s}px;border-radius:{5 * s}px;background:linear-gradient(#ffc21f,#ff7a12);"></span>
   {:else if id === "sway/workspaces"}
-    {#each [0, 1, 2, 3, 4] as n}
+    {#each Array.from({ length: workspaces || 1 }, (_, i) => i) as n}
       <span style={dot(14, 14, n === 0 ? "#ff7d2e" : "#8a8a8a66", 5)}></span>
     {/each}
   {:else if id === "sway/scratchpad"}
@@ -43,6 +45,12 @@
     <span style={dot(34, 6, "#fec431", 3)}></span>
   {:else if id === "custom/power"}
     <span style="width:{12 * s}px;height:{12 * s}px;border-radius:50%;border:{Math.max(2 * s, 1)}px solid #ff7d2e;"></span>
+  {:else if id === "wlr/taskbar"}
+    {#each [0, 1, 2] as n}
+      <span style={dot(18, 18, n === 0 ? "#ff7d2e" : "#e8e8e8aa", 5)}></span>
+    {/each}
+  {:else if id === "custom/terminal" || id === "custom/files" || id === "custom/browser"}
+    <span style={dot(16, 16, "#e8e8e8aa", 4)}></span>
   {:else}
     <span style="width:{26 * s}px;height:{8 * s}px;border-radius:{3 * s}px;border:1px dashed #8a8a8a;"></span>
   {/if}

@@ -65,6 +65,14 @@ pub fn set_count(text: &str, n: u32) -> Result<String, String> {
     Ok(r)
 }
 
+/// The numbers in the answer of `swaymsg -t get_workspaces`.
+pub fn active(json: &str) -> Vec<u32> {
+    let list: Vec<serde_json::Value> = serde_json::from_str(json).unwrap_or_default();
+    let mut nums: Vec<u32> = list.iter().filter_map(|w| w.get("num")?.as_i64().and_then(|n| u32::try_from(n).ok())).collect();
+    nums.sort_unstable();
+    nums
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -88,6 +96,10 @@ mod tests {
         let r = set_count(&set_count(S, 6).unwrap(), 3).unwrap();
         assert_eq!(count(&r), 3);
         assert_eq!(r.lines().count(), S.lines().count());
+    }
+    #[test] fn reads_the_active_ones() {
+        assert_eq!(active(r#"[{"num":3},{"num":-1,"name":"web"},{"num":1}]"#), vec![1, 3]);
+        assert!(active("no").is_empty());
     }
     #[test] fn limits() { assert!(set_count(S, 0).is_err()); assert!(set_count(S, 21).is_err()); }
 }

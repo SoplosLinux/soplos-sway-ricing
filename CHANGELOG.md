@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-1] - 2026-12-20
+
+### Added
+
+- Panel: several bars (up to four), for instance a top bar and a dock with launchers and the open windows.
+- Workspaces: the ones in use are framed.
+
+### Fixed
+
+- Workspaces shows the number the panel shows, not the number of keys in Sway's file; the panel preview draws that many.
+- A Waybar configuration with several bars is no longer refused.
+- "Back to Soplos" keeps the number of workspaces.
+- A `config.jsonc` of Waybar is read and written instead of being hidden by a new `config`.
+- Shortcuts: Ctrl+Q and F1 pressed in the change dialog no longer close the program or open About.
+
 ## [3.0.0] - 2026-12-19
 
 First stable release: the appearance program of Soplos Linux Sway, in the style of Soplos Theme Manager, Soplos Look Manager and Soplos Layout Switcher.

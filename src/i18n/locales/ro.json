@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Aceasta nu este o sesiune Sway. Aici poți privi și încerca comenzile, dar nu se scrie nimic.",
-    "noFile": "Nu ai încă o configurație Waybar proprie. Se arată bara Soplos; fișierul tău se creează când aplici.",
+    "noFile": "Nu ai încă o configurație Waybar proprie. Se arată panoul Soplos; fișierul tău se creează când aplici.",
     "broken": "Configurația ta Waybar nu poate fi citită, deci nu se schimbă nimic: {reason}",
     "preview": "Previzualizare",
     "position": {
       "title": "Poziție",
-      "help": "Unde stă bara pe ecran.",
+      "help": "Unde stă panoul pe ecran.",
       "top": "Sus",
       "bottom": "Jos"
     },
     "style": {
       "title": "Stil",
-      "help": "O bară de la un capăt la altul al ecranului, sau fiecare bloc separat.",
-      "bar": "Bară",
+      "help": "Un panou de la un capăt la altul al ecranului, sau fiecare bloc separat.",
+      "bar": "Întreg",
       "islands": "Insule"
     },
     "height": {
       "title": "Înălțime",
-      "help": "Cât de înaltă este bara."
+      "help": "Cât de înalt este panoul."
     },
     "margin": {
       "title": "Distanța față de margine",
-      "help": "Spațiul dintre bară și marginile ecranului."
+      "help": "Spațiul dintre panou și marginile ecranului."
     },
     "pieces": {
       "title": "Elemente",
-      "help": "Ce arată bara și unde. Mută elementele cu săgețile.",
+      "help": "Ce arată panoul și unde. Mută elementele cu săgețile.",
       "left": "Stânga",
       "center": "Centru",
       "right": "Dreapta",
       "none": "Aici nu este nimic",
-      "available": "În afara barei",
+      "available": "În afara panoului",
       "add": "Adaugă la:",
       "moveUp": "Sus",
       "moveDown": "Jos",
       "moveLeft": "Spre stânga",
       "moveRight": "Spre dreapta",
-      "remove": "Scoate din bară"
+      "remove": "Scoate din panou"
     },
     "piece": {
       "logo": "Meniul Soplos",
@@ -127,7 +127,11 @@
       "backlight": "Luminozitate",
       "temperature": "Temperatură",
       "disk": "Disc",
-      "idle": "Menține activ (ochi deschis: fără blocare)"
+      "idle": "Menține activ (ochi deschis: fără blocare)",
+      "taskbar": "Ferestre deschise",
+      "terminal": "Terminal",
+      "files": "Fișiere",
+      "browser": "Navigator web"
     },
     "system": {
       "help": "Blocul Sistem adună volumul, zona de notificare și restul într-un singur element.",
@@ -141,14 +145,23 @@
     "unsaved": "Sunt modificări neaplicate",
     "apply": "Aplică",
     "discard": "Renunță la modificări",
-    "applied": "Bara s-a schimbat.",
+    "applied": "Panoul s-a schimbat.",
     "failed": "Nu s-a putut aplica: {reason}",
     "reset": {
       "button": "Înapoi la aspectul Soplos",
       "title": "Înapoi la aspectul Soplos",
-      "text": "Bara revine la cea cu care începe orice utilizator nou Soplos. Prima dată, fișierele tale se păstrează alături ca .sway-ricing-bak.",
+      "text": "Panoul revine la cel cu care începe orice utilizator nou Soplos. Prima dată, fișierele tale se păstrează alături ca .sway-ricing-bak.",
       "confirm": "Revino",
-      "done": "Bara este din nou cea Soplos."
+      "done": "Panoul este din nou cel Soplos."
+    },
+    "panels": {
+      "title": "Panouri",
+      "help": "Un panou sus, un dock sau ambele. Controalele de mai jos îl modifică pe cel ales.",
+      "bar": "Panoul {n}",
+      "dock": "Dock",
+      "addBar": "Adaugă panou",
+      "addDock": "Adaugă dock",
+      "remove": "Elimină-l pe acesta"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Taste",
-      "help": "Tastele fiecărui spațiu de lucru."
+      "help": "Tastele fiecărui spațiu de lucru.",
+      "active": "Cele încadrate sunt folosite acum."
     },
-    "barNote": "Bara arată atâtea spații de lucru câte setezi aici."
+    "barNote": "Panoul arată atâtea spații de lucru câte setezi aici."
   }
 }

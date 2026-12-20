@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Questa non è una sessione di Sway. Qui puoi guardare e provare i controlli, ma non si scrive nulla.",
-    "noFile": "Non hai ancora una configurazione di Waybar tua. Si mostra la barra di Soplos; il tuo file si crea quando applichi.",
+    "noFile": "Non hai ancora una configurazione di Waybar tua. Si mostra il pannello di Soplos; il tuo file si crea quando applichi.",
     "broken": "La tua configurazione di Waybar non si può leggere, quindi non si cambia nulla: {reason}",
     "preview": "Anteprima",
     "position": {
       "title": "Posizione",
-      "help": "Dove sta la barra sullo schermo.",
+      "help": "Dove sta il pannello sullo schermo.",
       "top": "In alto",
       "bottom": "In basso"
     },
     "style": {
       "title": "Stile",
-      "help": "Una barra da un lato all’altro dello schermo, o ogni blocco per conto suo.",
-      "bar": "Barra",
+      "help": "Un pannello da un lato all’altro dello schermo, o ogni blocco per conto suo.",
+      "bar": "Intero",
       "islands": "Isole"
     },
     "height": {
       "title": "Altezza",
-      "help": "Quanto è alta la barra."
+      "help": "Quanto è alto il pannello."
     },
     "margin": {
       "title": "Distanza dal bordo",
-      "help": "Spazio tra la barra e i bordi dello schermo."
+      "help": "Spazio tra il pannello e i bordi dello schermo."
     },
     "pieces": {
       "title": "Elementi",
-      "help": "Cosa mostra la barra e dove. Sposta gli elementi con le frecce.",
+      "help": "Cosa mostra il pannello e dove. Sposta gli elementi con le frecce.",
       "left": "Sinistra",
       "center": "Centro",
       "right": "Destra",
       "none": "Qui non c’è nulla",
-      "available": "Fuori dalla barra",
+      "available": "Fuori dal pannello",
       "add": "Aggiungi a:",
       "moveUp": "Su",
       "moveDown": "Giù",
       "moveLeft": "A sinistra",
       "moveRight": "A destra",
-      "remove": "Togli dalla barra"
+      "remove": "Togli dal pannello"
     },
     "piece": {
       "logo": "Menu di Soplos",
@@ -127,7 +127,11 @@
       "backlight": "Luminosità",
       "temperature": "Temperatura",
       "disk": "Disco",
-      "idle": "Mantieni attivo (occhio aperto: nessun blocco)"
+      "idle": "Mantieni attivo (occhio aperto: nessun blocco)",
+      "taskbar": "Finestre aperte",
+      "terminal": "Terminale",
+      "files": "File",
+      "browser": "Browser web"
     },
     "system": {
       "help": "Il blocco Sistema unisce volume, area di notifica e il resto in un solo elemento.",
@@ -141,14 +145,23 @@
     "unsaved": "Ci sono modifiche non applicate",
     "apply": "Applica",
     "discard": "Scarta le modifiche",
-    "applied": "La barra è cambiata.",
+    "applied": "Il pannello è cambiato.",
     "failed": "Non si è potuto applicare: {reason}",
     "reset": {
       "button": "Torna all’aspetto di Soplos",
       "title": "Torna all’aspetto di Soplos",
-      "text": "La barra torna a essere quella con cui inizia ogni nuovo utente di Soplos. La prima volta, i tuoi file si conservano accanto come .sway-ricing-bak.",
+      "text": "Il pannello torna a essere quello con cui inizia ogni nuovo utente di Soplos. La prima volta, i tuoi file si conservano accanto come .sway-ricing-bak.",
       "confirm": "Torna indietro",
-      "done": "La barra è di nuovo quella di Soplos."
+      "done": "Il pannello è di nuovo quello di Soplos."
+    },
+    "panels": {
+      "title": "Pannelli",
+      "help": "Un pannello in alto, un dock o entrambi. I controlli qui sotto modificano quello scelto.",
+      "bar": "Pannello {n}",
+      "dock": "Dock",
+      "addBar": "Aggiungi pannello",
+      "addDock": "Aggiungi dock",
+      "remove": "Rimuovi questo"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Tasti",
-      "help": "I tasti di ogni spazio di lavoro."
+      "help": "I tasti di ogni spazio di lavoro.",
+      "active": "Quelli con la cornice sono in uso ora."
     },
-    "barNote": "La barra mostra tanti spazi di lavoro quanti ne imposti qui."
+    "barNote": "Il pannello mostra tanti spazi di lavoro quanti ne imposti qui."
   }
 }

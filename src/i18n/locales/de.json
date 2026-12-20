@@ -75,43 +75,43 @@
   },
   "bar": {
     "notSway": "Das ist keine Sway-Sitzung. Hier kannst du die Bedienelemente ansehen und ausprobieren, aber es wird nichts geschrieben.",
-    "noFile": "Du hast noch keine eigene Waybar-Konfiguration. Die Leiste von Soplos wird angezeigt; deine Datei entsteht beim Anwenden.",
+    "noFile": "Du hast noch keine eigene Waybar-Konfiguration. Das Panel von Soplos wird angezeigt; deine Datei entsteht beim Anwenden.",
     "broken": "Deine Waybar-Konfiguration kann nicht gelesen werden, daher wird nichts geändert: {reason}",
     "preview": "Vorschau",
     "position": {
       "title": "Position",
-      "help": "Wo die Leiste auf dem Bildschirm sitzt.",
+      "help": "Wo das Panel auf dem Bildschirm sitzt.",
       "top": "Oben",
       "bottom": "Unten"
     },
     "style": {
       "title": "Stil",
-      "help": "Eine Leiste über die ganze Breite oder jeder Block für sich.",
-      "bar": "Leiste",
+      "help": "Ein Panel über die ganze Breite oder jeder Block für sich.",
+      "bar": "Durchgehend",
       "islands": "Inseln"
     },
     "height": {
       "title": "Höhe",
-      "help": "Wie hoch die Leiste ist."
+      "help": "Wie hoch das Panel ist."
     },
     "margin": {
       "title": "Abstand zum Rand",
-      "help": "Platz zwischen der Leiste und den Rändern des Bildschirms."
+      "help": "Platz zwischen dem Panel und den Rändern des Bildschirms."
     },
     "pieces": {
       "title": "Elemente",
-      "help": "Was die Leiste zeigt und wo. Verschiebe die Elemente mit den Pfeilen.",
+      "help": "Was das Panel zeigt und wo. Verschiebe die Elemente mit den Pfeilen.",
       "left": "Links",
       "center": "Mitte",
       "right": "Rechts",
       "none": "Hier ist nichts",
-      "available": "Nicht in der Leiste",
+      "available": "Nicht im Panel",
       "add": "Hinzufügen zu:",
       "moveUp": "Nach oben",
       "moveDown": "Nach unten",
       "moveLeft": "Nach links",
       "moveRight": "Nach rechts",
-      "remove": "Aus der Leiste entfernen"
+      "remove": "Aus dem Panel entfernen"
     },
     "piece": {
       "logo": "Soplos-Menü",
@@ -127,7 +127,11 @@
       "backlight": "Helligkeit",
       "temperature": "Temperatur",
       "disk": "Festplatte",
-      "idle": "Wachhalten (offenes Auge: keine Sperre)"
+      "idle": "Wachhalten (offenes Auge: keine Sperre)",
+      "taskbar": "Offene Fenster",
+      "terminal": "Terminal",
+      "files": "Dateien",
+      "browser": "Webbrowser"
     },
     "system": {
       "help": "Der Block System fasst Lautstärke, Tray und den Rest in einem Element zusammen.",
@@ -141,14 +145,23 @@
     "unsaved": "Es gibt nicht angewendete Änderungen",
     "apply": "Anwenden",
     "discard": "Änderungen verwerfen",
-    "applied": "Die Leiste hat sich geändert.",
+    "applied": "Das Panel hat sich geändert.",
     "failed": "Es konnte nicht angewendet werden: {reason}",
     "reset": {
       "button": "Zurück zum Soplos-Aussehen",
       "title": "Zurück zum Soplos-Aussehen",
-      "text": "Die Leiste wird wieder die, mit der jeder neue Soplos-Benutzer beginnt. Beim ersten Mal werden deine Dateien daneben als .sway-ricing-bak aufbewahrt.",
+      "text": "Das Panel wird wieder das, mit dem jeder neue Soplos-Benutzer beginnt. Beim ersten Mal werden deine Dateien daneben als .sway-ricing-bak aufbewahrt.",
       "confirm": "Zurücksetzen",
-      "done": "Die Leiste ist wieder die von Soplos."
+      "done": "Das Panel ist wieder das von Soplos."
+    },
+    "panels": {
+      "title": "Panels",
+      "help": "Ein Panel oben, ein Dock oder beides. Die Regler darunter ändern das ausgewählte.",
+      "bar": "Panel {n}",
+      "dock": "Dock",
+      "addBar": "Panel hinzufügen",
+      "addDock": "Dock hinzufügen",
+      "remove": "Diese entfernen"
     }
   },
   "windows": {
@@ -342,8 +355,9 @@
     },
     "keys": {
       "title": "Tasten",
-      "help": "Die Tasten jeder Arbeitsfläche."
+      "help": "Die Tasten jeder Arbeitsfläche.",
+      "active": "Die umrahmten sind gerade in Benutzung."
     },
-    "barNote": "Die Leiste zeigt so viele Arbeitsflächen, wie du hier einstellst."
+    "barNote": "Das Panel zeigt so viele Arbeitsflächen, wie du hier einstellst."
   }
 }
