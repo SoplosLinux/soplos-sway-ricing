@@ -57,6 +57,10 @@
       "label": "Aspect",
       "title": "Aspect"
     },
+    "colors": {
+      "label": "Culori",
+      "title": "Culori"
+    },
     "login": {
       "label": "Autentificare și blocare",
       "title": "Autentificare și ecran de blocare"
@@ -80,9 +84,11 @@
     "preview": "Previzualizare",
     "position": {
       "title": "Poziție",
-      "help": "Unde stă panoul pe ecran.",
+      "help": "Unde stă panoul pe ecran. Poți face clic și pe o margine a previzualizării.",
       "top": "Sus",
-      "bottom": "Jos"
+      "bottom": "Jos",
+      "left": "La stânga",
+      "right": "La dreapta"
     },
     "style": {
       "title": "Stil",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Înălțime",
       "help": "Cât de înalt este panoul."
+    },
+    "width": {
+      "title": "Lățime",
+      "help": "Cât de lat este un panou la stânga sau la dreapta."
     },
     "margin": {
       "title": "Distanța față de margine",
@@ -162,6 +172,40 @@
       "addBar": "Adaugă panou",
       "addDock": "Adaugă dock",
       "remove": "Elimină-l pe acesta"
+    }
+  },
+  "colors": {
+    "notSway": "Aceasta nu este o sesiune Sway. Poți privi și încerca controalele aici, dar nu se scrie nimic.",
+    "preview": "Previzualizare",
+    "where": "O schiță: fereastra cu focus, panoul, lansatorul și notificările preiau culoarea de accent.",
+    "accent": {
+      "title": "Culoare de accent",
+      "help": "O culoare pentru tot desktopul. Alege una dintre acestea sau orice culoare a ta."
+    },
+    "soplos": "Portocaliul Soplos",
+    "custom": "Culoarea ta",
+    "invalid": "Șase cifre hexazecimale, ca ff7d2e.",
+    "scope": {
+      "title": "Ce se schimbă",
+      "help": "Culoarea de accent se scrie în aceste locuri:",
+      "windows": "Conturul ferestrei cu focus (Sway).",
+      "panel": "Accentele portocalii ale panoului (Waybar).",
+      "launcher": "Conturul și selecția lansatorului (Fuzzel).",
+      "notices": "Conturul notificărilor (Mako); cele urgente rămân roșii.",
+      "lock": "Cardul, câmpul și butoanele ecranului de blocare.",
+      "not": "Sigla, fundalul, meniul de ieșire și culorile aplicațiilor nu se schimbă."
+    },
+    "unsaved": "Există modificări neaplicate",
+    "apply": "Aplică",
+    "discard": "Renunță la modificări",
+    "applied": "Culoarea de accent s-a schimbat.",
+    "failed": "Nu s-a putut aplica: {reason}",
+    "reset": {
+      "button": "Înapoi la portocaliul Soplos",
+      "title": "Înapoi la portocaliul Soplos",
+      "text": "Culoarea de accent revine la portocaliul Soplos în fiecare fișier. Prima dată, fiecare fișier pe care l-ai avut este păstrat alături cu terminația .sway-ricing-bak.",
+      "confirm": "Revino",
+      "done": "Culoarea de accent este din nou portocaliul Soplos."
     }
   },
   "windows": {

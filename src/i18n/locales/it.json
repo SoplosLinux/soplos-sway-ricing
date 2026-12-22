@@ -57,6 +57,10 @@
       "label": "Aspetto",
       "title": "Aspetto"
     },
+    "colors": {
+      "label": "Colori",
+      "title": "Colori"
+    },
     "login": {
       "label": "Accesso e blocco",
       "title": "Accesso e schermata di blocco"
@@ -80,9 +84,11 @@
     "preview": "Anteprima",
     "position": {
       "title": "Posizione",
-      "help": "Dove sta il pannello sullo schermo.",
+      "help": "Dove sta il pannello sullo schermo. Puoi anche fare clic su un bordo dell’anteprima.",
       "top": "In alto",
-      "bottom": "In basso"
+      "bottom": "In basso",
+      "left": "A sinistra",
+      "right": "A destra"
     },
     "style": {
       "title": "Stile",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Altezza",
       "help": "Quanto è alto il pannello."
+    },
+    "width": {
+      "title": "Larghezza",
+      "help": "Quanto è largo un pannello a sinistra o a destra."
     },
     "margin": {
       "title": "Distanza dal bordo",
@@ -162,6 +172,40 @@
       "addBar": "Aggiungi pannello",
       "addDock": "Aggiungi dock",
       "remove": "Rimuovi questo"
+    }
+  },
+  "colors": {
+    "notSway": "Questa non è una sessione di Sway. Qui puoi guardare e provare i controlli, ma non viene scritto nulla.",
+    "preview": "Anteprima",
+    "where": "Uno schizzo: la finestra con il focus, il pannello, il lanciatore e le notifiche prendono l'accento.",
+    "accent": {
+      "title": "Colore di accento",
+      "help": "Un colore per tutto il desktop. Scegline uno di questi o un colore tutto tuo."
+    },
+    "soplos": "Arancione di Soplos",
+    "custom": "Il tuo colore",
+    "invalid": "Sei cifre esadecimali, come ff7d2e.",
+    "scope": {
+      "title": "Cosa cambia",
+      "help": "L'accento viene scritto in questi posti:",
+      "windows": "Il bordo della finestra con il focus (Sway).",
+      "panel": "I tocchi di arancione del pannello (Waybar).",
+      "launcher": "Il bordo e la selezione del lanciatore (Fuzzel).",
+      "notices": "Il bordo delle notifiche (Mako); quelle urgenti restano rosse.",
+      "lock": "La scheda, il campo e i pulsanti della schermata di blocco.",
+      "not": "Il logo, lo sfondo, il menu di uscita e i colori delle applicazioni non cambiano."
+    },
+    "unsaved": "Ci sono modifiche non applicate",
+    "apply": "Applica",
+    "discard": "Annulla le modifiche",
+    "applied": "Il colore di accento è cambiato.",
+    "failed": "Non è stato possibile applicarlo: {reason}",
+    "reset": {
+      "button": "Torna all'arancione di Soplos",
+      "title": "Torna all'arancione di Soplos",
+      "text": "L'accento torna all'arancione di Soplos in ogni file. La prima volta, ogni file che avevi viene conservato accanto con la terminazione .sway-ricing-bak.",
+      "confirm": "Torna indietro",
+      "done": "L'accento è di nuovo l'arancione di Soplos."
     }
   },
   "windows": {

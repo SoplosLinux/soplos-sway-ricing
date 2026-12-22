@@ -3,7 +3,7 @@
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { getVersion } from "@tauri-apps/api/app";
   import { _ } from "svelte-i18n";
-  import { Image, LayoutGrid, PanelBottom, Search, Palette, Lock, Keyboard, LayoutDashboard } from "lucide-svelte";
+  import { Image, LayoutGrid, PanelBottom, Search, Palette, Droplet, Lock, Keyboard, LayoutDashboard } from "lucide-svelte";
   import { api } from "./lib/api";
   import Sidebar from "./components/Sidebar.svelte";
   import WindowControls from "./components/WindowControls.svelte";
@@ -14,24 +14,26 @@
   import Wallpapers from "./views/Wallpapers.svelte";
   import Launcher from "./views/Launcher.svelte";
   import Appearance from "./views/Appearance.svelte";
+  import Colors from "./views/Colors.svelte";
   import Login from "./views/Login.svelte";
   import Shortcuts from "./views/Shortcuts.svelte";
   import Workspaces from "./views/Workspaces.svelte";
   import Empty from "./views/Empty.svelte";
 
   // The pages, in the order of the sidebar. All the pages are written.
-  const views: Record<string, ComponentType> = { wallpapers: Wallpapers, windows: Windows, bar: Bar, launcher: Launcher, appearance: Appearance, login: Login, shortcuts: Shortcuts, workspaces: Workspaces };
+  const views: Record<string, ComponentType> = { wallpapers: Wallpapers, windows: Windows, bar: Bar, launcher: Launcher, appearance: Appearance, colors: Colors, login: Login, shortcuts: Shortcuts, workspaces: Workspaces };
   const ICONS: Record<string, ComponentType> = {
     wallpapers: Image,
     windows: LayoutGrid,
     bar: PanelBottom,
     launcher: Search,
     appearance: Palette,
+    colors: Droplet,
     login: Lock,
     shortcuts: Keyboard,
     workspaces: LayoutDashboard,
   };
-  const IDS = ["wallpapers", "windows", "bar", "launcher", "appearance", "login", "shortcuts", "workspaces"];
+  const IDS = ["wallpapers", "windows", "bar", "launcher", "appearance", "colors", "login", "shortcuts", "workspaces"];
 
   $: tabs = IDS.map((id) => ({ id, icon: ICONS[id], label: $_(`tabs.${id}.label`), title: $_(`tabs.${id}.title`) }));
 
@@ -85,7 +87,7 @@
   let aboutOpen = false;
   setContext("openAbout", () => (aboutOpen = true));
 
-  // F1 -> About, Ctrl+Q -> quit, Ctrl+1..8 -> pages, Ctrl+Tab -> next page.
+  // F1 -> About, Ctrl+Q -> quit, Ctrl+1..9 -> pages, Ctrl+Tab -> next page.
   function handleKeydown(e: KeyboardEvent) {
     if (e.key === "F1") {
       e.preventDefault();

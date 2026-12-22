@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-2] - 2026-12-22
+
+### Added
+
+- Colors: a new page with an accent color for the whole desktop, chosen from eight colors or any hexadecimal color. It is written in the border of the window with the focus (Sway), the selection and the border of the launcher (Fuzzel), the border of the notices (Mako), the orange touches of the panel (Waybar, in `accent.css`) and the lock screen. Urgent notices stay red. Back to the orange of Soplos in one button; the first time, each file is kept as `<name>.sway-ricing-bak`.
+- Panel: a panel can go to the left or the right, as in Soplos Look Manager: four buttons for the place, and a click on an edge of the preview moves the selected panel there. A top panel with islands and a dock at the left work together.
+- Panel: a panel at the left or the right has a width (24 to 96 px) instead of a height, and its pieces and the system block are laid in a column.
+
+### Changed
+
+- The pages are nine: Ctrl+1 to Ctrl+9.
+- The active button of the dock is painted with the accent color.
+- Login and lock keeps the accent block of the lock screen when the picture is changed or taken away.
+
 ## [3.0.0-1] - 2026-12-20
 
 ### Added

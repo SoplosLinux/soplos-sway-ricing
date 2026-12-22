@@ -2,6 +2,7 @@
 // `~/.config/soplos-sway/lock.css` to the style of Soplos when it exists, so this file only
 // holds one rule. Removing it gives back the picture of Soplos.
 
+use crate::colors_files;
 use crate::textfile;
 use crate::wallpapers_files::check_image;
 use serde::Serialize;
@@ -29,14 +30,20 @@ pub fn read_state(file: &Path) -> LockState {
     LockState { picture: textfile::read(file).and_then(|c| parse(&c)) }
 }
 
+/// The file keeps the block of the accent color of the page "Colors", which is not this page's.
 pub fn write(file: &Path, path: &str) -> Result<LockState, String> {
     check_image(path)?;
-    textfile::save(file, &render(path))?;
+    let keep = textfile::read(file).and_then(|c| colors_files::block_of(&c)).unwrap_or_default();
+    textfile::save(file, &format!("{}{keep}", render(path)))?;
     Ok(read_state(file))
 }
 
+/// Takes the picture away; the accent block, if there is one, stays.
 pub fn reset(file: &Path) -> Result<LockState, String> {
-    if file.exists() { fs::remove_file(file).map_err(|e| format!("{}: {e}", file.display()))?; }
+    match textfile::read(file).and_then(|c| colors_files::block_of(&c)) {
+        Some(block) => textfile::save(file, &block)?,
+        None => if file.exists() { fs::remove_file(file).map_err(|e| format!("{}: {e}", file.display()))?; },
+    }
     Ok(read_state(file))
 }
 
@@ -56,6 +63,12 @@ mod tests {
         assert_eq!(st.picture.as_deref(), d.join("a.png").to_str());
         assert_eq!(reset(&f).unwrap().picture, None);
         assert!(write(&f, "/nope.png").is_err());
+        // The accent block of the other page survives a new picture and the taking of it away.
+        textfile::save(&f, &colors_files::with_block(&fs::read_to_string(&f).unwrap_or_default(), "#3a86ff")).unwrap();
+        write(&f, d.join("a.png").to_str().unwrap()).unwrap();
+        assert!(fs::read_to_string(&f).unwrap().contains("#window-box { border-color: #3a86ff; }"));
+        assert_eq!(reset(&f).unwrap().picture, None);
+        assert!(fs::read_to_string(&f).unwrap().contains("#window-box { border-color: #3a86ff; }"));
         let _ = fs::remove_dir_all(&d);
     }
 }

@@ -57,6 +57,10 @@
       "label": "Aussehen",
       "title": "Aussehen"
     },
+    "colors": {
+      "label": "Farben",
+      "title": "Farben"
+    },
     "login": {
       "label": "Anmeldung und Sperre",
       "title": "Anmeldung und Sperrbildschirm"
@@ -80,9 +84,11 @@
     "preview": "Vorschau",
     "position": {
       "title": "Position",
-      "help": "Wo das Panel auf dem Bildschirm sitzt.",
+      "help": "Wo das Panel auf dem Bildschirm sitzt. Du kannst auch auf einen Rand der Vorschau klicken.",
       "top": "Oben",
-      "bottom": "Unten"
+      "bottom": "Unten",
+      "left": "Links",
+      "right": "Rechts"
     },
     "style": {
       "title": "Stil",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Höhe",
       "help": "Wie hoch das Panel ist."
+    },
+    "width": {
+      "title": "Breite",
+      "help": "Wie breit ein Panel links oder rechts ist."
     },
     "margin": {
       "title": "Abstand zum Rand",
@@ -162,6 +172,40 @@
       "addBar": "Panel hinzufügen",
       "addDock": "Dock hinzufügen",
       "remove": "Diese entfernen"
+    }
+  },
+  "colors": {
+    "notSway": "Das ist keine Sway-Sitzung. Du kannst die Regler ansehen und ausprobieren, aber es wird nichts geschrieben.",
+    "preview": "Vorschau",
+    "where": "Eine Skizze: das Fenster mit dem Fokus, das Panel, der Starter und die Hinweise übernehmen den Akzent.",
+    "accent": {
+      "title": "Akzentfarbe",
+      "help": "Eine Farbe für den ganzen Desktop. Wähle eine davon oder eine beliebige eigene Farbe."
+    },
+    "soplos": "Soplos-Orange",
+    "custom": "Deine eigene Farbe",
+    "invalid": "Sechs Hexadezimalziffern, wie ff7d2e.",
+    "scope": {
+      "title": "Was sich ändert",
+      "help": "Der Akzent wird an diesen Stellen geschrieben:",
+      "windows": "Der Rahmen des Fensters mit dem Fokus (Sway).",
+      "panel": "Die orangefarbenen Akzente des Panels (Waybar).",
+      "launcher": "Der Rahmen und die Auswahl des Starters (Fuzzel).",
+      "notices": "Der Rahmen der Hinweise (Mako); dringende bleiben rot.",
+      "lock": "Die Karte, das Feld und die Schaltflächen des Sperrbildschirms.",
+      "not": "Das Logo, der Hintergrund, das Beenden-Menü und die Farben der Anwendungen bleiben unverändert."
+    },
+    "unsaved": "Es gibt nicht angewendete Änderungen",
+    "apply": "Anwenden",
+    "discard": "Änderungen verwerfen",
+    "applied": "Die Akzentfarbe hat sich geändert.",
+    "failed": "Es konnte nicht angewendet werden: {reason}",
+    "reset": {
+      "button": "Zurück zum Orange von Soplos",
+      "title": "Zurück zum Orange von Soplos",
+      "text": "Der Akzent geht in jeder Datei zurück auf das Orange von Soplos. Beim ersten Mal wird jede Datei, die du hattest, daneben mit der Endung .sway-ricing-bak aufbewahrt.",
+      "confirm": "Zurück",
+      "done": "Der Akzent ist wieder das Orange von Soplos."
     }
   },
   "windows": {

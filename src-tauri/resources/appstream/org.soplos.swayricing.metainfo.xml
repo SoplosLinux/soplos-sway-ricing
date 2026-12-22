@@ -220,6 +220,52 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-2" date="2026-12-22">
+      <description>
+        <p>A new Colors page with an accent color for the whole desktop, and panels at the left and the right.</p>
+        <p xml:lang="es">Una página nueva de Colores con un color de acento para todo el escritorio, y paneles a la izquierda y a la derecha.</p>
+        <p xml:lang="fr">Une nouvelle page Couleurs avec une couleur d'accent pour tout le bureau, et des panneaux à gauche et à droite.</p>
+        <p xml:lang="pt">Uma nova página de Cores com uma cor de destaque para todo o ambiente de trabalho, e painéis à esquerda e à direita.</p>
+        <p xml:lang="de">Eine neue Seite Farben mit einer Akzentfarbe für den ganzen Desktop sowie Leisten links und rechts.</p>
+        <p xml:lang="it">Una nuova pagina Colori con un colore di accento per tutto il desktop, e pannelli a sinistra e a destra.</p>
+        <p xml:lang="ro">O pagină nouă Culori cu o culoare de accent pentru tot desktopul, plus panouri la stânga și la dreapta.</p>
+        <p xml:lang="ru">Новая страница «Цвета» с акцентным цветом для всего рабочего стола, а также панели слева и справа.</p>
+        <ul>
+          <li>Colors: one accent color for the whole desktop, from eight colors or any hexadecimal color. It changes the border of the window with the focus, the launcher, the notices, the orange touches of the panel and the lock screen, and goes back to the orange of Soplos in one button</li>
+          <li xml:lang="es">Colores: un color de acento para todo el escritorio, entre ocho colores o cualquier color hexadecimal. Cambia el borde de la ventana con el foco, el lanzador, los avisos, los toques de naranja del panel y la pantalla de bloqueo, y vuelve al naranja de Soplos con un botón</li>
+          <li xml:lang="fr">Couleurs : une couleur d'accent pour tout le bureau, parmi huit couleurs ou n'importe quelle couleur hexadécimale. Elle change la bordure de la fenêtre qui a le focus, le lanceur, les notifications, les touches d'orange du panneau et l'écran de verrouillage, et revient à l'orange de Soplos en un bouton</li>
+          <li xml:lang="pt">Cores: uma cor de destaque para todo o ambiente de trabalho, entre oito cores ou qualquer cor hexadecimal. Muda o contorno da janela com o foco, o lançador, os avisos, os toques de laranja do painel e o ecrã de bloqueio, e volta ao laranja do Soplos com um botão</li>
+          <li xml:lang="de">Farben: eine Akzentfarbe für den ganzen Desktop, aus acht Farben oder jeder hexadezimalen Farbe. Sie ändert den Rahmen des Fensters mit dem Fokus, den Starter, die Hinweise, die orangefarbenen Akzente des Panels und den Sperrbildschirm und geht mit einer Schaltfläche zurück auf das Orange von Soplos</li>
+          <li xml:lang="it">Colori: un colore di accento per tutto il desktop, tra otto colori o qualsiasi colore esadecimale. Cambia il bordo della finestra con il focus, il lanciatore, le notifiche, i tocchi di arancione del pannello e la schermata di blocco, e torna all'arancione di Soplos con un pulsante</li>
+          <li xml:lang="ro">Culori: o culoare de accent pentru tot desktopul, dintre opt culori sau orice culoare hexazecimală. Schimbă conturul ferestrei cu focus, lansatorul, notificările, accentele portocalii ale panoului și ecranul de blocare, și revine la portocaliul Soplos cu un buton</li>
+          <li xml:lang="ru">Цвета: один акцентный цвет для всего рабочего стола, из восьми цветов или любой шестнадцатеричный. Он меняет рамку окна в фокусе, лаунчер, уведомления, оранжевые акценты панели и экран блокировки и возвращается к оранжевому Soplos одной кнопкой</li>
+          <li>Panel: a panel can go to the left or the right, with four buttons for the place and a click on an edge of the preview. A top panel with islands and a dock at the left work together</li>
+          <li xml:lang="es">Panel: un panel puede ir a la izquierda o a la derecha, con cuatro botones para el lugar y un clic en un borde de la vista previa. Un panel arriba con islas y un dock a la izquierda funcionan juntos</li>
+          <li xml:lang="fr">Panneau : un panneau peut aller à gauche ou à droite, avec quatre boutons pour l'emplacement et un clic sur un bord de l'aperçu. Un panneau en haut avec des îlots et un dock à gauche fonctionnent ensemble</li>
+          <li xml:lang="pt">Painel: um painel pode ir para a esquerda ou para a direita, com quatro botões para o lugar e um clique num bordo da pré-visualização. Um painel em cima com ilhas e um dock à esquerda funcionam juntos</li>
+          <li xml:lang="de">Leiste: eine Leiste kann nach links oder rechts, mit vier Schaltflächen für den Ort und einem Klick auf einen Rand der Vorschau. Eine Leiste oben mit Inseln und ein Dock links funktionieren zusammen</li>
+          <li xml:lang="it">Pannello: un pannello può andare a sinistra o a destra, con quattro pulsanti per il posto e un clic su un bordo dell'anteprima. Un pannello in alto con isole e un dock a sinistra funzionano insieme</li>
+          <li xml:lang="ro">Panou: un panou poate merge la stânga sau la dreapta, cu patru butoane pentru loc și un clic pe o margine a previzualizării. Un panou sus cu insule și un dock la stânga funcționează împreună</li>
+          <li xml:lang="ru">Панель: панель можно поставить слева или справа, с четырьмя кнопками для места и щелчком по краю предпросмотра. Верхняя панель с островками и док слева работают вместе</li>
+          <li>Panel: a panel at the left or the right has a width instead of a height, and its pieces are laid in a column</li>
+          <li xml:lang="es">Panel: un panel a la izquierda o a la derecha tiene una anchura en lugar de una altura, y sus piezas se colocan en columna</li>
+          <li xml:lang="fr">Panneau : un panneau à gauche ou à droite a une largeur au lieu d'une hauteur, et ses éléments sont disposés en colonne</li>
+          <li xml:lang="pt">Painel: um painel à esquerda ou à direita tem uma largura em vez de uma altura, e as suas peças ficam em coluna</li>
+          <li xml:lang="de">Leiste: eine Leiste links oder rechts hat eine Breite statt einer Höhe, und ihre Teile werden in einer Spalte angeordnet</li>
+          <li xml:lang="it">Pannello: un pannello a sinistra o a destra ha una larghezza invece di un'altezza, e i suoi elementi sono disposti in colonna</li>
+          <li xml:lang="ro">Panou: un panou la stânga sau la dreapta are o lățime în loc de o înălțime, iar piesele lui sunt așezate în coloană</li>
+          <li xml:lang="ru">Панель: у панели слева или справа вместо высоты есть ширина, а её элементы располагаются в столбец</li>
+          <li>The pages are nine: Ctrl+1 to Ctrl+9</li>
+          <li xml:lang="es">Las páginas son nueve: Ctrl+1 a Ctrl+9</li>
+          <li xml:lang="fr">Les pages sont au nombre de neuf : Ctrl+1 à Ctrl+9</li>
+          <li xml:lang="pt">As páginas são nove: Ctrl+1 a Ctrl+9</li>
+          <li xml:lang="de">Es gibt neun Seiten: Strg+1 bis Strg+9</li>
+          <li xml:lang="it">Le pagine sono nove: Ctrl+1 a Ctrl+9</li>
+          <li xml:lang="ro">Paginile sunt nouă: Ctrl+1 până la Ctrl+9</li>
+          <li xml:lang="ru">Страниц девять: Ctrl+1 — Ctrl+9</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-1" date="2026-12-20">
       <description>
         <p>Several panels and a dock, and fixes to the workspaces and the Waybar configuration.</p>

@@ -4,8 +4,8 @@
   import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Plus, X, Check, Save, RotateCcw, Info, AlertTriangle } from "lucide-svelte";
   import { api } from "../lib/api";
   import {
-    ZONES, HEIGHT, MARGIN, SYSTEM, BARS_MAX, available, add, across, clone, isDock, newBar, pieceKey, remove, same, shift, toggleSystem, withDock,
-    type BarSettings, type BarState,
+    ZONES, POSITIONS, MARGIN, SYSTEM, BARS_MAX, available, add, across, clone, isDock, isVertical, newBar, pieceKey, remove, same, shift, thickness, toggleSystem, withDock,
+    type BarSettings, type BarState, type Position,
   } from "../lib/bar";
   import BarPiece from "../components/BarPiece.svelte";
   import Modal from "../components/Modal.svelte";
@@ -89,9 +89,32 @@
 
   const barLabel = (b: BarSettings, i: number, t: (key: string, o?: any) => string) =>
     isDock(b) ? t("bar.panels.dock") : t("bar.panels.bar", { values: { n: i + 1 } });
+  /** Moves the bar to another edge; its thickness stays inside what that way of lying allows. */
+  function place(position: Position) {
+    if (!draft) return;
+    const range = thickness(position);
+    patch({ position, height: Math.min(range.max, Math.max(range.min, draft.height)) });
+  }
+
   // Two bars on the same edge are drawn one after the other, as Waybar stacks them.
   const offset = (bars: BarSettings[], i: number) =>
     bars.slice(0, i).filter((b) => b.position === bars[i].position).reduce((sum, b) => sum + b.height + b.margin, 0) + bars[i].margin;
+  // What the rows at an edge take, which a column at the same screen starts after.
+  const taken = (bars: BarSettings[], edge: Position) =>
+    bars.filter((b) => b.position === edge).reduce((sum, b) => sum + b.height + b.margin, 0);
+  /** Where a bar is drawn on the preview, in px of the 1920 wide screen times `s`. */
+  const boxStyle = (bars: BarSettings[], i: number, k: number) => {
+    const b = bars[i];
+    const edge = offset(bars, i) * k;
+    if (!isVertical(b.position)) return `${b.position}:${edge}px;left:${b.margin * k}px;right:${b.margin * k}px;height:${b.height * k}px;`;
+    return `${b.position}:${edge}px;top:${(taken(bars, "top") + b.margin) * k}px;bottom:${(taken(bars, "bottom") + b.margin) * k}px;width:${b.height * k}px;`;
+  };
+  const layout = (b: BarSettings, k: number) =>
+    isVertical(b.position)
+      ? `grid-template-rows:1fr auto 1fr;grid-template-columns:1fr;gap:${6 * k}px;`
+      : `grid-template-columns:1fr auto 1fr;gap:${6 * k}px;`;
+  const zoneClass = (zone: string, vertical: boolean) =>
+    `flex ${vertical ? "flex-col items-center" : "items-center"} min-w-0 ${zone === "center" ? (vertical ? "justify-center" : "justify-center") : zone === "right" ? "justify-end" : ""}`;
 
   const label = (id: string, t: (key: string) => string) => {
     const key = pieceKey(id);
@@ -141,22 +164,29 @@
       >
         {#if s > 0}
           {#each drafts as b, n}
+          {@const col = isVertical(b.position)}
           <div
-            class="absolute grid items-center"
-            style="{b.position}:{offset(drafts, n) * s}px;left:{b.margin * s}px;right:{b.margin * s}px;height:{b.height * s}px;grid-template-columns:1fr auto 1fr;gap:{6 * s}px;{b.style === 'bar'
+            class="absolute grid {col ? 'justify-items-center' : 'items-center'}"
+            style="{boxStyle(drafts, n, s)}{layout(b, s)}{b.style === 'bar'
               ? `background:rgba(26,26,26,0.95);border-radius:${12 * s}px;`
               : ''}"
           >
-            <div class="flex items-center min-w-0" style="gap:{4 * s}px;padding:0 {4 * s}px;">
-              {#each b.left as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
-            </div>
-            <div class="flex items-center justify-center" style="gap:{4 * s}px;">
-              {#each b.center as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
-            </div>
-            <div class="flex items-center justify-end min-w-0" style="gap:{4 * s}px;padding:0 {4 * s}px;">
-              {#each b.right as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
-            </div>
+            {#each ZONES as zone (zone)}
+              <div class={zoneClass(zone, col)} style="gap:{4 * s}px;padding:{col ? `${4 * s}px 0` : `0 ${4 * s}px`};">
+                {#each b[zone] as id (id)}<BarPiece {id} system={b.system} {s} barHeight={b.height} vertical={col} islands={b.style === "islands"} workspaces={state.workspaces} />{/each}
+              </div>
+            {/each}
           </div>
+          {/each}
+          <!-- The edges of the screen: a click moves the selected panel there. -->
+          {#each POSITIONS as edge (edge)}
+            <button
+              class="absolute z-10 transition-colors {draft.position === edge ? '' : 'hover:bg-primary/25'}
+                {edge === 'top' ? 'top-0 inset-x-0 h-[14%]' : edge === 'bottom' ? 'bottom-0 inset-x-0 h-[14%]' : edge === 'left' ? 'left-0 inset-y-[14%] w-[9%]' : 'right-0 inset-y-[14%] w-[9%]'}"
+              aria-label={$_(`bar.position.${edge}`)}
+              title={$_(`bar.position.${edge}`)}
+              on:click={() => place(edge)}
+            ></button>
           {/each}
         {/if}
       </div>
@@ -184,9 +214,10 @@
         <h3 class={heading}>{$_("bar.position.title")}</h3>
         <p class="text-[0.78rem] text-text-muted">{$_("bar.position.help")}</p>
       </div>
-      <div class="flex gap-3">
-        <button class={choice(draft.position === "top")} on:click={() => patch({ position: "top" })}>{$_("bar.position.top")}</button>
-        <button class={choice(draft.position === "bottom")} on:click={() => patch({ position: "bottom" })}>{$_("bar.position.bottom")}</button>
+      <div class="grid grid-cols-4 gap-3">
+        {#each POSITIONS as edge (edge)}
+          <button class={choice(draft.position === edge)} aria-pressed={draft.position === edge} on:click={() => place(edge)}>{$_(`bar.position.${edge}`)}</button>
+        {/each}
       </div>
     </section>
 
@@ -205,11 +236,11 @@
       <div class="grid grid-cols-2 gap-6">
         <label class="flex flex-col gap-1.5">
           <span class="flex items-baseline justify-between">
-            <span class={heading}>{$_("bar.height.title")}</span>
+            <span class={heading}>{$_(isVertical(draft.position) ? "bar.width.title" : "bar.height.title")}</span>
             <span class="font-mono text-[0.82rem] text-text-bright">{draft.height} px</span>
           </span>
-          <input type="range" class="w-full accent-primary" min={HEIGHT.min} max={HEIGHT.max} step="1" bind:value={drafts[selected].height} />
-          <span class="text-[0.78rem] text-text-muted">{$_("bar.height.help")}</span>
+          <input type="range" class="w-full accent-primary" min={thickness(draft.position).min} max={thickness(draft.position).max} step="1" bind:value={drafts[selected].height} />
+          <span class="text-[0.78rem] text-text-muted">{$_(isVertical(draft.position) ? "bar.width.help" : "bar.height.help")}</span>
         </label>
         <label class="flex flex-col gap-1.5">
           <span class="flex items-baseline justify-between">

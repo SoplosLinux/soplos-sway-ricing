@@ -57,6 +57,10 @@
       "label": "Apparence",
       "title": "Apparence"
     },
+    "colors": {
+      "label": "Couleurs",
+      "title": "Couleurs"
+    },
     "login": {
       "label": "Connexion et verrou",
       "title": "Connexion et écran de verrouillage"
@@ -80,9 +84,11 @@
     "preview": "Aperçu",
     "position": {
       "title": "Position",
-      "help": "Où se place le panneau sur l’écran.",
+      "help": "Où se place le panneau sur l’écran. Vous pouvez aussi cliquer sur un bord de l’aperçu.",
       "top": "En haut",
-      "bottom": "En bas"
+      "bottom": "En bas",
+      "left": "À gauche",
+      "right": "À droite"
     },
     "style": {
       "title": "Style",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Hauteur",
       "help": "La hauteur du panneau."
+    },
+    "width": {
+      "title": "Largeur",
+      "help": "La largeur d’un panneau à gauche ou à droite."
     },
     "margin": {
       "title": "Distance au bord",
@@ -162,6 +172,40 @@
       "addBar": "Ajouter un panneau",
       "addDock": "Ajouter un dock",
       "remove": "Retirer celui-ci"
+    }
+  },
+  "colors": {
+    "notSway": "Ce n'est pas une session Sway. Tu peux regarder et essayer les commandes ici, mais rien n'est écrit.",
+    "preview": "Aperçu",
+    "where": "Un croquis : la fenêtre qui a le focus, le panneau, le lanceur et les notifications prennent l'accent.",
+    "accent": {
+      "title": "Couleur d'accent",
+      "help": "Une couleur pour tout le bureau. Choisis l'une de celles-ci ou n'importe quelle couleur à toi."
+    },
+    "soplos": "Orange de Soplos",
+    "custom": "Ta propre couleur",
+    "invalid": "Six chiffres hexadécimaux, comme ff7d2e.",
+    "scope": {
+      "title": "Ce qui change",
+      "help": "L'accent est écrit à ces endroits :",
+      "windows": "La bordure de la fenêtre qui a le focus (Sway).",
+      "panel": "Les touches d'orange du panneau (Waybar).",
+      "launcher": "La bordure et la sélection du lanceur (Fuzzel).",
+      "notices": "La bordure des notifications (Mako) ; les urgentes restent rouges.",
+      "lock": "La carte, le champ et les boutons de l'écran de verrouillage.",
+      "not": "Le logo, le fond d'écran, le menu de sortie et les couleurs des applications ne changent pas."
+    },
+    "unsaved": "Il y a des changements non appliqués",
+    "apply": "Appliquer",
+    "discard": "Annuler les changements",
+    "applied": "La couleur d'accent a changé.",
+    "failed": "Impossible de l'appliquer : {reason}",
+    "reset": {
+      "button": "Retour à l'orange de Soplos",
+      "title": "Retour à l'orange de Soplos",
+      "text": "L'accent revient à l'orange de Soplos dans chaque fichier. La première fois, chaque fichier que tu avais est conservé à côté avec l'extension .sway-ricing-bak.",
+      "confirm": "Revenir",
+      "done": "L'accent est de nouveau l'orange de Soplos."
     }
   },
   "windows": {

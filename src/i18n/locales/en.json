@@ -57,6 +57,10 @@
       "label": "Appearance",
       "title": "Appearance"
     },
+    "colors": {
+      "label": "Colors",
+      "title": "Colors"
+    },
     "login": {
       "label": "Login and lock",
       "title": "Login and lock"
@@ -80,9 +84,11 @@
     "preview": "Preview",
     "position": {
       "title": "Position",
-      "help": "Where the panel goes on the screen.",
+      "help": "Where the panel goes on the screen. You can also click an edge of the preview.",
       "top": "Top",
-      "bottom": "Bottom"
+      "bottom": "Bottom",
+      "left": "Left",
+      "right": "Right"
     },
     "style": {
       "title": "Style",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Height",
       "help": "How tall the panel is."
+    },
+    "width": {
+      "title": "Width",
+      "help": "How wide a panel at the left or the right is."
     },
     "margin": {
       "title": "Distance from the edge",
@@ -162,6 +172,40 @@
       "addBar": "Add panel",
       "addDock": "Add dock",
       "remove": "Remove this one"
+    }
+  },
+  "colors": {
+    "notSway": "This is not a Sway session. You can look and try the controls here, but nothing is written.",
+    "preview": "Preview",
+    "where": "A sketch: the window with the focus, the panel, the launcher and the notices take the accent.",
+    "accent": {
+      "title": "Accent color",
+      "help": "One color for the whole desktop. Choose one of these or any color of your own."
+    },
+    "soplos": "Soplos orange",
+    "custom": "Your own color",
+    "invalid": "Six hexadecimal digits, like ff7d2e.",
+    "scope": {
+      "title": "What changes",
+      "help": "The accent is written in these places:",
+      "windows": "The border of the window with the focus (Sway).",
+      "panel": "The orange touches of the panel (Waybar).",
+      "launcher": "The border and the selection of the launcher (Fuzzel).",
+      "notices": "The border of the notices (Mako); the urgent ones stay red.",
+      "lock": "The card, the field and the buttons of the lock screen.",
+      "not": "The logo, the wallpaper, the exit menu and the colors of the applications are not changed."
+    },
+    "unsaved": "There are changes not applied",
+    "apply": "Apply",
+    "discard": "Discard changes",
+    "applied": "The accent color has changed.",
+    "failed": "It could not be applied: {reason}",
+    "reset": {
+      "button": "Back to the orange of Soplos",
+      "title": "Back to the orange of Soplos",
+      "text": "The accent goes back to the orange of Soplos in every file. The first time, each file you had is kept next to it with the ending .sway-ricing-bak.",
+      "confirm": "Go back",
+      "done": "The accent is the orange of Soplos again."
     }
   },
   "windows": {

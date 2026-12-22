@@ -24,6 +24,8 @@ pub const SYSTEM_MODULES: [&str; 6] = ["pulseaudio", "tray", "network", "cpu", "
 pub const GROUP: &str = "group/stats";
 pub const HEIGHT_MIN: u32 = 24;
 pub const HEIGHT_MAX: u32 = 56;
+/// The thickest a bar at the left or the right can be (its width).
+pub const WIDTH_MAX: u32 = 96;
 pub const MARGIN_MAX: u32 = 24;
 /// The name of the file of style the bar imports.
 pub const STYLE_FILE: &str = "ricing.css";
@@ -41,10 +43,11 @@ pub struct BarSettings {
     /// The place of the bar in the file, None for a bar that is not there yet.
     #[serde(default)]
     pub origin: Option<usize>,
-    /// "top" or "bottom".
+    /// "top", "bottom", "left" or "right".
     pub position: String,
     /// "bar": one bar; "islands": no bar, each block on its own.
     pub style: String,
+    /// How thick the bar is: its height at the top or the bottom, its width at the left or the right.
     pub height: u32,
     /// The distance from the bar to the edges of the screen.
     pub margin: u32,
@@ -133,6 +136,20 @@ fn number(value: Option<&Value>) -> Option<u32> {
     value.and_then(Value::as_u64).map(|n| n.min(u32::MAX as u64) as u32)
 }
 
+/// Whether a bar at this edge is a column: Waybar then takes its thickness from `width`.
+pub fn is_vertical(position: &str) -> bool {
+    position == "left" || position == "right"
+}
+
+fn opposite(position: &str) -> &'static str {
+    match position {
+        "top" => "bottom",
+        "bottom" => "top",
+        "left" => "right",
+        _ => "left",
+    }
+}
+
 /// The style the file `ricing.css` says the bar `name` has, "bar" when there is none. Its first
 /// line is `(style: islands)` for a single bar, or `(islands: a, b)` for several.
 pub fn style_of(css: Option<&str>, name: &str) -> &'static str {
@@ -147,16 +164,22 @@ pub fn read_all(bars: &[Map<String, Value>], css: Option<&str>) -> Vec<BarSettin
 }
 
 pub fn read_settings(config: &Map<String, Value>, css: Option<&str>) -> BarSettings {
-    let position = if config.get("position").and_then(Value::as_str) == Some("bottom") { "bottom" } else { "top" };
-    let edge = if position == "top" { "margin-top" } else { "margin-bottom" };
+    let position = match config.get("position").and_then(Value::as_str) {
+        Some("bottom") => "bottom",
+        Some("left") => "left",
+        Some("right") => "right",
+        _ => "top",
+    };
+    let edge = format!("margin-{position}");
+    let (thickness, fallback) = if is_vertical(position) { ("width", 44) } else { ("height", 30) };
     let name = config.get("name").and_then(Value::as_str).unwrap_or_default().to_string();
     BarSettings {
         style: style_of(css, &name).into(),
         name,
         origin: None,
         position: position.into(),
-        height: number(config.get("height")).unwrap_or(30),
-        margin: number(config.get(edge)).unwrap_or(0),
+        height: number(config.get(thickness)).unwrap_or(fallback),
+        margin: number(config.get(edge.as_str())).unwrap_or(0),
         left: strings(config.get("modules-left")),
         center: strings(config.get("modules-center")),
         right: strings(config.get("modules-right")),
@@ -175,14 +198,15 @@ fn plain_id(id: &str) -> bool {
 /// What the page can ask for: the values in their range and no piece twice. A piece the user
 /// added by hand to their file (any name) is accepted, as long as it is a plain name.
 pub fn validate(s: &BarSettings) -> Result<(), String> {
-    if s.position != "top" && s.position != "bottom" {
-        return Err("the position is top or bottom".into());
+    if !["top", "bottom", "left", "right"].contains(&s.position.as_str()) {
+        return Err("the position is top, bottom, left or right".into());
     }
     if s.style != "bar" && s.style != "islands" {
         return Err("the style is bar or islands".into());
     }
-    if !(HEIGHT_MIN..=HEIGHT_MAX).contains(&s.height) {
-        return Err(format!("the height is from {HEIGHT_MIN} to {HEIGHT_MAX}"));
+    let max = if is_vertical(&s.position) { WIDTH_MAX } else { HEIGHT_MAX };
+    if !(HEIGHT_MIN..=max).contains(&s.height) {
+        return Err(format!("the thickness is from {HEIGHT_MIN} to {max}"));
     }
     if s.margin > MARGIN_MAX {
         return Err(format!("the margin is from 0 to {MARGIN_MAX}"));
@@ -237,20 +261,35 @@ fn list(items: &[String]) -> Value {
 /// (what the file says now). Whatever else the file has is left as it is.
 pub fn apply(config: &mut Map<String, Value>, current: &BarSettings, wanted: &BarSettings) -> Result<(), String> {
     validate(wanted)?;
-    if wanted.height != current.height {
-        config.insert("height".into(), Value::from(wanted.height));
+    let (vertical, was_vertical) = (is_vertical(&wanted.position), is_vertical(&current.position));
+    if wanted.height != current.height || vertical != was_vertical {
+        // A column has a width and takes its length from the screen; a row has a height.
+        let (key, other) = if vertical { ("width", "height") } else { ("height", "width") };
+        config.shift_remove(other);
+        config.insert(key.into(), Value::from(wanted.height));
     }
     if wanted.position != current.position {
         config.insert("position".into(), Value::String(wanted.position.clone()));
     }
-    if wanted.position != current.position || wanted.margin != current.margin {
-        // The distance goes to the edge the bar is on; the other one has none.
-        let (edge, other) = if wanted.position == "top" { ("margin-top", "margin-bottom") } else { ("margin-bottom", "margin-top") };
-        config.shift_remove(other);
-        config.insert(edge.into(), Value::from(wanted.margin));
+    if vertical != was_vertical {
+        // The distances of the old way of lying down mean something else now: all four start again.
+        for side in ["top", "bottom", "left", "right"] {
+            config.shift_remove(format!("margin-{side}").as_str());
+        }
+        for side in ["top", "bottom", "left", "right"] {
+            config.insert(format!("margin-{side}"), Value::from(wanted.margin));
+        }
+        config.shift_remove(format!("margin-{}", opposite(&wanted.position)).as_str());
+    } else if wanted.position != current.position || wanted.margin != current.margin {
+        // The distance goes to the edge the bar is on; the opposite one has none.
+        let edge = format!("margin-{}", wanted.position);
+        config.shift_remove(format!("margin-{}", opposite(&wanted.position)).as_str());
+        config.insert(edge, Value::from(wanted.margin));
         if wanted.margin != current.margin {
-            config.insert("margin-left".into(), Value::from(wanted.margin));
-            config.insert("margin-right".into(), Value::from(wanted.margin));
+            let along = if vertical { ["margin-top", "margin-bottom"] } else { ["margin-left", "margin-right"] };
+            for key in along {
+                config.insert(key.into(), Value::from(wanted.margin));
+            }
         }
     }
     for (key, now, then) in [
@@ -279,11 +318,18 @@ pub fn apply(config: &mut Map<String, Value>, current: &BarSettings, wanted: &Ba
             }
         }
     }
+    let orientation = if vertical { "vertical" } else { "horizontal" };
     if wanted.system != current.system {
         let group = config.entry(GROUP.to_string()).or_insert_with(|| Value::Object(Map::new()));
         if let Value::Object(group) = group {
-            group.entry("orientation".to_string()).or_insert_with(|| Value::String("horizontal".into()));
+            group.entry("orientation".to_string()).or_insert_with(|| Value::String(orientation.into()));
             group.insert("modules".into(), list(&wanted.system));
+        }
+    }
+    if vertical != was_vertical {
+        // The blocks of the system lie the way the bar does.
+        if let Some(Value::Object(group)) = config.get_mut(GROUP) {
+            group.insert("orientation".into(), Value::String(orientation.into()));
         }
     }
     Ok(())
@@ -391,15 +437,26 @@ pub fn style_css(bars: &[BarSettings]) -> String {
     };
     let mut css = format!("/* Written by Soplos Sway Ricing ({mark}). Delete this file to go back. */\n");
     let used: Vec<&str> = DOCK.iter().filter(|(id, _)| bars.iter().any(|b| b.left.iter().chain(&b.center).chain(&b.right).any(|p| p == id))).map(|(_, sel)| *sel).collect();
+    let scope_of = |b: &BarSettings| if single || b.name.is_empty() { String::new() } else { format!(".{}", b.name) };
     if !used.is_empty() {
         css.push_str(&format!("{} {{ background-color: #2a2a2a; color: #e8e8e8; border-radius: 10px; margin: 4px 2px; padding: 0 12px; }}\n", used.join(", ")));
-        css.push_str("#taskbar button { padding: 0 4px; border-radius: 8px; }\n#taskbar button.active { background: #ff7d2e; }\n");
+        css.push_str("#taskbar button { padding: 0 4px; border-radius: 8px; }\n#taskbar button.active { background: @orange; }\n");
+        // A dock at the left or the right lays its pieces in a column: the space goes above and below.
+        for b in bars.iter().filter(|b| is_vertical(&b.position)) {
+            let scope = scope_of(b);
+            let own: Vec<String> = DOCK.iter().filter(|(id, _)| b.left.iter().chain(&b.center).chain(&b.right).any(|p| p == id)).map(|(_, sel)| format!("window#waybar{scope} {sel}")).collect();
+            if !own.is_empty() {
+                css.push_str(&format!("{} {{ margin: 2px 4px; padding: 12px 0; }}\n", own.join(", ")));
+                css.push_str(&format!("window#waybar{scope} #taskbar button {{ padding: 4px 0; }}\n"));
+            }
+        }
     }
     for b in islands {
-        let scope = if single || b.name.is_empty() { String::new() } else { format!(".{}", b.name) };
+        let scope = scope_of(b);
         css.push_str(&format!("window#waybar{scope} {{ background: transparent; }}\n"));
         let blocks: Vec<String> = ISLANDS.iter().map(|i| if scope.is_empty() { i.to_string() } else { format!("window#waybar{scope} {i}") }).collect();
-        css.push_str(&format!("{} {{ background-color: #2a2a2a; border-radius: 10px; margin: 5px 4px; padding: 0 8px; }}\n", blocks.join(", ")));
+        let (margin, padding) = if is_vertical(&b.position) { ("4px 5px", "8px 0") } else { ("5px 4px", "0 8px") };
+        css.push_str(&format!("{} {{ background-color: #2a2a2a; border-radius: 10px; margin: {margin}; padding: {padding}; }}\n", blocks.join(", ")));
     }
     css
 }
@@ -524,6 +581,56 @@ mod tests {
     }
 
     #[test]
+    fn a_bar_at_the_left_has_a_width_and_its_distance_on_that_side() {
+        let (mut config, s) = soplos();
+        let mut wanted = s.clone();
+        wanted.position = "left".into();
+        wanted.height = 48;
+        apply(&mut config, &s, &wanted).unwrap();
+        assert_eq!(config["position"], "left");
+        assert_eq!(config["width"], 48);
+        assert!(!config.contains_key("height"), "a column takes its length from the screen");
+        assert_eq!(config["margin-left"], 6);
+        assert_eq!((config["margin-top"].clone(), config["margin-bottom"].clone()), (6.into(), 6.into()));
+        assert!(!config.contains_key("margin-right"));
+        assert_eq!(config[GROUP]["orientation"], "vertical");
+        let again = read_settings(&config, None);
+        assert_eq!((again.position.as_str(), again.height, again.margin), ("left", 48, 6));
+        // And back to the bottom: a height again, the blocks lie down, no width.
+        let back = BarSettings { position: "bottom".into(), height: 36, ..again.clone() };
+        apply(&mut config, &again, &back).unwrap();
+        assert_eq!((config["position"].clone(), config["height"].clone()), ("bottom".into(), 36.into()));
+        assert!(!config.contains_key("width") && !config.contains_key("margin-top"));
+        assert_eq!((config["margin-bottom"].clone(), config["margin-left"].clone(), config["margin-right"].clone()), (6.into(), 6.into(), 6.into()));
+        assert_eq!(config[GROUP]["orientation"], "horizontal");
+    }
+
+    #[test]
+    fn a_column_may_be_wider_than_a_row_is_high() {
+        let (_, s) = soplos();
+        let wide = BarSettings { position: "right".into(), height: 90, ..s.clone() };
+        assert!(validate(&wide).is_ok());
+        assert!(validate(&BarSettings { height: 90, ..s }).is_err());
+    }
+
+    #[test]
+    fn a_dock_at_the_left_is_styled_as_a_column() {
+        let (config, mut first) = soplos();
+        first.origin = Some(0);
+        first.position = "top".into();
+        first.style = "islands".into();
+        let side = BarSettings { position: "left".into(), height: 56, ..dock() };
+        let (bars, settings) = apply_all(&[config], None, &[first, side]).unwrap();
+        assert_eq!((bars[1]["position"].clone(), bars[1]["width"].clone()), ("left".into(), 56.into()));
+        assert!(!bars[1].contains_key("height"));
+        let css = style_css(&settings);
+        assert!(css.contains("window#waybar.dock #taskbar") && css.contains("padding: 12px 0"));
+        assert!(css.contains("padding: 8px 0") && css.contains("padding: 0 8px"), "the top bar keeps its rows: {css}");
+        let read = read_all(&parse_bars(&to_text(&bars).unwrap()).unwrap(), Some(&css));
+        assert_eq!((read[1].position.as_str(), read[1].height), ("left", 56));
+    }
+
+    #[test]
     fn a_new_distance_goes_to_the_three_sides() {
         let (mut config, s) = soplos();
         let mut wanted = s.clone();
@@ -548,7 +655,8 @@ mod tests {
         let (_, s) = soplos();
         let mut bad = Vec::new();
         for change in [
-            |s: &mut BarSettings| s.position = "left".into(),
+            |s: &mut BarSettings| s.position = "middle".into(),
+            |s: &mut BarSettings| { s.position = "left".into(); s.height = 200 },
             |s: &mut BarSettings| s.style = "wild".into(),
             |s: &mut BarSettings| s.height = 5,
             |s: &mut BarSettings| s.height = 500,

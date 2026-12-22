@@ -1,5 +1,6 @@
 mod bar_files;
 mod bar_model;
+mod colors_files;
 mod windows_files;
 mod appearance_files;
 mod ini;
@@ -33,6 +34,9 @@ pub fn run() {
             commands::bar::read_bar,
             commands::bar::apply_bar,
             commands::bar::reset_bar,
+            commands::colors::read_colors,
+            commands::colors::apply_colors,
+            commands::colors::reset_colors,
             commands::windows::read_windows,
             commands::windows::apply_windows,
             commands::windows::reset_windows,

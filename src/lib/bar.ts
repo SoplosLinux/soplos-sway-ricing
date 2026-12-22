@@ -4,12 +4,19 @@
 export type Zone = "left" | "center" | "right";
 export const ZONES: Zone[] = ["left", "center", "right"];
 
+export type Position = "top" | "bottom" | "left" | "right";
+export const POSITIONS: Position[] = ["top", "bottom", "left", "right"];
+
+/** A bar at the left or the right is a column: it has a width instead of a height. */
+export const isVertical = (p: Position): boolean => p === "left" || p === "right";
+
 export interface BarSettings {
   name: string;
   /** Its place in the file; null for a bar that is not there yet. */
   origin: number | null;
-  position: "top" | "bottom";
+  position: Position;
   style: "bar" | "islands";
+  /** How thick the bar is: its height in a row, its width in a column. */
   height: number;
   margin: number;
   left: string[];
@@ -29,6 +36,9 @@ export interface BarState {
 }
 
 export const HEIGHT = { min: 24, max: 56 };
+export const WIDTH = { min: 24, max: 96 };
+/** The range of the thickness of a bar, by the way it lies. */
+export const thickness = (p: Position) => (isVertical(p) ? WIDTH : HEIGHT);
 export const MARGIN = { min: 0, max: 24 };
 export const SYSTEM = "group/stats";
 export const BARS_MAX = 4;

@@ -57,6 +57,10 @@
       "label": "Aspecto",
       "title": "Aspecto"
     },
+    "colors": {
+      "label": "Colores",
+      "title": "Colores"
+    },
     "login": {
       "label": "Inicio y bloqueo",
       "title": "Inicio de sesión y bloqueo"
@@ -80,9 +84,11 @@
     "preview": "Vista previa",
     "position": {
       "title": "Posición",
-      "help": "Dónde va el panel en la pantalla.",
+      "help": "Dónde va el panel en la pantalla. También puedes pulsar un borde de la vista previa.",
       "top": "Arriba",
-      "bottom": "Abajo"
+      "bottom": "Abajo",
+      "left": "Izquierda",
+      "right": "Derecha"
     },
     "style": {
       "title": "Estilo",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Altura",
       "help": "Lo alto que es el panel."
+    },
+    "width": {
+      "title": "Anchura",
+      "help": "Lo ancho que es un panel a la izquierda o a la derecha."
     },
     "margin": {
       "title": "Distancia al borde",
@@ -162,6 +172,40 @@
       "addBar": "Añadir panel",
       "addDock": "Añadir dock",
       "remove": "Quitar este"
+    }
+  },
+  "colors": {
+    "notSway": "Esta no es una sesión de Sway. Aquí puedes mirar y probar los controles, pero no se escribe nada.",
+    "preview": "Vista previa",
+    "where": "Un esbozo: la ventana con el foco, el panel, el lanzador y los avisos toman el acento.",
+    "accent": {
+      "title": "Color de acento",
+      "help": "Un color para todo el escritorio. Elige uno de estos o cualquier color propio."
+    },
+    "soplos": "Naranja de Soplos",
+    "custom": "Tu propio color",
+    "invalid": "Seis dígitos hexadecimales, como ff7d2e.",
+    "scope": {
+      "title": "Qué cambia",
+      "help": "El acento se escribe en estos sitios:",
+      "windows": "El borde de la ventana con el foco (Sway).",
+      "panel": "Los toques de naranja del panel (Waybar).",
+      "launcher": "El borde y la selección del lanzador (Fuzzel).",
+      "notices": "El borde de los avisos (Mako); los urgentes siguen en rojo.",
+      "lock": "La tarjeta, el campo y los botones de la pantalla de bloqueo.",
+      "not": "El logotipo, el fondo de pantalla, el menú de salida y los colores de las aplicaciones no cambian."
+    },
+    "unsaved": "Hay cambios sin aplicar",
+    "apply": "Aplicar",
+    "discard": "Descartar cambios",
+    "applied": "El color de acento ha cambiado.",
+    "failed": "No se pudo aplicar: {reason}",
+    "reset": {
+      "button": "Volver al naranja de Soplos",
+      "title": "Volver al naranja de Soplos",
+      "text": "El acento vuelve al naranja de Soplos en todos los ficheros. La primera vez, cada fichero que tenías se guarda al lado con la terminación .sway-ricing-bak.",
+      "confirm": "Volver",
+      "done": "El acento vuelve a ser el naranja de Soplos."
     }
   },
   "windows": {

@@ -5,8 +5,10 @@
   /** The modules inside the block of the system. */
   export let system: string[] = [];
   export let s = 1;
-  /** The height of the bar, in the pixels of the screen. */
+  /** The thickness of the bar (height of a row, width of a column), in the pixels of the screen. */
   export let barHeight = 36;
+  /** A bar at the left or the right lays its pieces in a column. */
+  export let vertical = false;
   /** In the style of islands every block has a background of its own. */
   export let islands = false;
   /** The workspaces the bar always shows. */
@@ -16,12 +18,17 @@
   const BLOCKS = ["sway/window", "sway/scratchpad", "group/stats", "clock", "custom/power", "sway/mode", "sway/language", "bluetooth", "backlight", "temperature", "disk", "idle_inhibitor", "wlr/taskbar", "custom/terminal", "custom/files", "custom/browser"];
   $: block = islands || BLOCKS.includes(id);
   $: height = Math.max(barHeight - 10, 8) * s;
-  const dot = (w: number, h: number, color: string, round = 3) => `width:${w * s}px;height:${h * s}px;border-radius:${round * s}px;background:${color};`;
+  // In a column what is wide is tall: the drawing of a piece is turned a quarter.
+  const dot = (w: number, h: number, color: string, round = 3) =>
+    vertical ? `width:${h * s}px;height:${w * s}px;border-radius:${round * s}px;background:${color};` : `width:${w * s}px;height:${h * s}px;border-radius:${round * s}px;background:${color};`;
+  $: box = vertical ? `width:${height}px;flex-direction:column;` : `height:${height}px;`;
+  $: pad = vertical ? `${8 * s}px 0` : `0 ${8 * s}px`;
+  $: padPlain = vertical ? `${3 * s}px 0` : `0 ${3 * s}px`;
 </script>
 
 <div
-  class="flex items-center shrink-0"
-  style="height:{height}px;gap:{4 * s}px;{block ? `background:#2a2a2a;border-radius:${10 * s}px;padding:0 ${8 * s}px;` : `padding:0 ${3 * s}px;`}"
+  class="flex items-center justify-center shrink-0"
+  style="{box}gap:{4 * s}px;{block ? `background:#2a2a2a;border-radius:${10 * s}px;padding:${pad};` : `padding:${padPlain};`}"
 >
   {#if id === "custom/logo"}
     <span style="width:{18 * s}px;height:{18 * s}px;border-radius:{5 * s}px;background:linear-gradient(#ffc21f,#ff7a12);"></span>

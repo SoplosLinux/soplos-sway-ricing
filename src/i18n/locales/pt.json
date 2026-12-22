@@ -57,6 +57,10 @@
       "label": "Aspeto",
       "title": "Aspeto"
     },
+    "colors": {
+      "label": "Cores",
+      "title": "Cores"
+    },
     "login": {
       "label": "Início e bloqueio",
       "title": "Início de sessão e bloqueio"
@@ -80,9 +84,11 @@
     "preview": "Pré-visualização",
     "position": {
       "title": "Posição",
-      "help": "Onde fica o painel no ecrã.",
+      "help": "Onde fica o painel no ecrã. Também pode clicar num bordo da pré-visualização.",
       "top": "Em cima",
-      "bottom": "Em baixo"
+      "bottom": "Em baixo",
+      "left": "À esquerda",
+      "right": "À direita"
     },
     "style": {
       "title": "Estilo",
@@ -93,6 +99,10 @@
     "height": {
       "title": "Altura",
       "help": "Quão alto é o painel."
+    },
+    "width": {
+      "title": "Largura",
+      "help": "Quão largo é um painel à esquerda ou à direita."
     },
     "margin": {
       "title": "Distância ao bordo",
@@ -162,6 +172,40 @@
       "addBar": "Adicionar painel",
       "addDock": "Adicionar dock",
       "remove": "Remover este"
+    }
+  },
+  "colors": {
+    "notSway": "Esta não é uma sessão do Sway. Aqui podes ver e experimentar os controlos, mas não se escreve nada.",
+    "preview": "Pré-visualização",
+    "where": "Um esboço: a janela com o foco, o painel, o lançador e os avisos tomam o destaque.",
+    "accent": {
+      "title": "Cor de destaque",
+      "help": "Uma cor para todo o ambiente de trabalho. Escolhe uma destas ou qualquer cor tua."
+    },
+    "soplos": "Laranja do Soplos",
+    "custom": "A tua própria cor",
+    "invalid": "Seis dígitos hexadecimais, como ff7d2e.",
+    "scope": {
+      "title": "O que muda",
+      "help": "A cor de destaque é escrita nestes sítios:",
+      "windows": "O contorno da janela com o foco (Sway).",
+      "panel": "Os toques de laranja do painel (Waybar).",
+      "launcher": "O contorno e a seleção do lançador (Fuzzel).",
+      "notices": "O contorno dos avisos (Mako); os urgentes continuam a vermelho.",
+      "lock": "O cartão, o campo e os botões do ecrã de bloqueio.",
+      "not": "O logótipo, o fundo, o menu de saída e as cores das aplicações não mudam."
+    },
+    "unsaved": "Há alterações por aplicar",
+    "apply": "Aplicar",
+    "discard": "Descartar alterações",
+    "applied": "A cor de destaque mudou.",
+    "failed": "Não foi possível aplicar: {reason}",
+    "reset": {
+      "button": "Voltar ao laranja do Soplos",
+      "title": "Voltar ao laranja do Soplos",
+      "text": "A cor de destaque volta ao laranja do Soplos em todos os ficheiros. Na primeira vez, cada ficheiro que tinhas é guardado ao lado com a terminação .sway-ricing-bak.",
+      "confirm": "Voltar",
+      "done": "A cor de destaque voltou a ser o laranja do Soplos."
     }
   },
   "windows": {
