@@ -255,6 +255,14 @@
           <li xml:lang="it">Pannello: un pannello a sinistra o a destra ha una larghezza invece di un'altezza, e i suoi elementi sono disposti in colonna</li>
           <li xml:lang="ro">Panou: un panou la stânga sau la dreapta are o lățime în loc de o înălțime, iar piesele lui sunt așezate în coloană</li>
           <li xml:lang="ru">Панель: у панели слева или справа вместо высоты есть ширина, а её элементы располагаются в столбец</li>
+          <li>The launchers of the dock show the icon of the icon theme, all in squares of the same size</li>
+          <li xml:lang="es">Los lanzadores del dock muestran el icono del tema de iconos, todos en cuadrados del mismo tamaño</li>
+          <li xml:lang="fr">Les lanceurs du dock affichent l'icône du thème d'icônes, tous dans des carrés de même taille</li>
+          <li xml:lang="pt">Os lançadores do dock mostram o ícone do tema de ícones, todos em quadrados do mesmo tamanho</li>
+          <li xml:lang="de">Die Starter des Docks zeigen das Symbol des Symbolthemas, alle in gleich großen Quadraten</li>
+          <li xml:lang="it">I lanciatori del dock mostrano l'icona del tema di icone, tutti in quadrati della stessa dimensione</li>
+          <li xml:lang="ro">Lansatoarele dock-ului arată pictograma temei de pictograme, toate în pătrate de aceeași mărime</li>
+          <li xml:lang="ru">Ярлыки запуска дока показывают значок из темы значков, все в квадратах одного размера</li>
           <li>The pages are nine: Ctrl+1 to Ctrl+9</li>
           <li xml:lang="es">Las páginas son nueve: Ctrl+1 a Ctrl+9</li>
           <li xml:lang="fr">Les pages sont au nombre de neuf : Ctrl+1 à Ctrl+9</li>

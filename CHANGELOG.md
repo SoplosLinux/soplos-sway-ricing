@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - The pages are nine: Ctrl+1 to Ctrl+9.
 - The active button of the dock is painted with the accent color.
+- The launchers of the dock (terminal, files and browser) show the icon of the icon theme instead of a glyph, and all of them are squares of the same size, calculated from the thickness of their panel; in a panel at the left or the right they fill its width.
 - Login and lock keeps the accent block of the lock screen when the picture is changed or taken away.
 
 ## [3.0.0-1] - 2026-12-20
