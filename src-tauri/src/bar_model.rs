@@ -428,6 +428,8 @@ pub fn persistent_workspaces(bars: &[Map<String, Value>]) -> Option<u32> {
 pub fn style_css(bars: &[BarSettings]) -> String {
     const ISLANDS: [&str; 9] = ["#custom-logo", "#workspaces", "#mode", "#language", "#bluetooth", "#backlight", "#temperature", "#disk", "#idle_inhibitor"];
     const DOCK: [(&str, &str); 4] = [("wlr/taskbar", "#taskbar"), ("custom/terminal", "#custom-terminal"), ("custom/files", "#custom-files"), ("custom/browser", "#custom-browser")];
+    // The launchers show the icon of the icon theme (the same words every theme has), not a glyph.
+    const ICONS: [(&str, &str); 3] = [("#custom-terminal", "utilities-terminal"), ("#custom-files", "system-file-manager"), ("#custom-browser", "web-browser")];
     let single = bars.len() == 1;
     let islands: Vec<&BarSettings> = bars.iter().filter(|b| b.style == "islands").collect();
     let mark = match (single, islands.is_empty()) {
@@ -441,13 +443,40 @@ pub fn style_css(bars: &[BarSettings]) -> String {
     if !used.is_empty() {
         css.push_str(&format!("{} {{ background-color: #2a2a2a; color: #e8e8e8; border-radius: 10px; margin: 4px 2px; padding: 0 12px; }}\n", used.join(", ")));
         css.push_str("#taskbar button { padding: 0 4px; border-radius: 8px; }\n#taskbar button.active { background: @orange; }\n");
-        // A dock at the left or the right lays its pieces in a column: the space goes above and below.
-        for b in bars.iter().filter(|b| is_vertical(&b.position)) {
+        // The size of the launchers comes from the thickness of their own panel: every one is a
+        // square of the same side (the panel less the space around it), so no piece is narrower
+        // than another, and in a column they fill the width instead of hugging one side.
+        for b in bars {
             let scope = scope_of(b);
-            let own: Vec<String> = DOCK.iter().filter(|(id, _)| b.left.iter().chain(&b.center).chain(&b.right).any(|p| p == id)).map(|(_, sel)| format!("window#waybar{scope} {sel}")).collect();
-            if !own.is_empty() {
-                css.push_str(&format!("{} {{ margin: 2px 4px; padding: 12px 0; }}\n", own.join(", ")));
-                css.push_str(&format!("window#waybar{scope} #taskbar button {{ padding: 4px 0; }}\n"));
+            let has = |id: &str| b.left.iter().chain(&b.center).chain(&b.right).any(|p| p == id);
+            let side = b.height.saturating_sub(8);
+            let column = is_vertical(&b.position);
+            let launchers: Vec<String> = DOCK
+                .iter()
+                .filter(|(id, _)| *id != "wlr/taskbar" && has(id))
+                .map(|(_, sel)| format!("window#waybar{scope} {sel}"))
+                .collect();
+            if !launchers.is_empty() {
+                let (margin, min_height) = if column { ("2px 4px", format!(" min-height: {side}px;")) } else { ("4px 2px", String::new()) };
+                // The glyph the module still writes is made invisible: the icon is the background.
+                let icon = side.saturating_sub(12).clamp(16, 48);
+                css.push_str(&format!(
+                    "{} {{ margin: {margin}; padding: 0; min-width: {side}px;{min_height} color: transparent; background-repeat: no-repeat; background-position: center; background-size: {icon}px {icon}px; }}\n",
+                    launchers.join(", ")
+                ));
+                for (sel, name) in ICONS {
+                    if launchers.iter().any(|l| l.ends_with(sel)) {
+                        css.push_str(&format!("window#waybar{scope} {sel} {{ background-image: -gtk-icontheme(\"{name}\"); }}\n"));
+                    }
+                }
+            }
+            if has("wlr/taskbar") {
+                if column {
+                    css.push_str(&format!("window#waybar{scope} #taskbar {{ margin: 2px 4px; padding: 6px 0; min-width: {side}px; }}\n"));
+                    css.push_str(&format!("window#waybar{scope} #taskbar button {{ padding: 4px 0; }}\n"));
+                } else {
+                    css.push_str(&format!("window#waybar{scope} #taskbar {{ padding: 0 6px; }}\n"));
+                }
             }
         }
     }
@@ -624,7 +653,12 @@ mod tests {
         assert_eq!((bars[1]["position"].clone(), bars[1]["width"].clone()), ("left".into(), 56.into()));
         assert!(!bars[1].contains_key("height"));
         let css = style_css(&settings);
-        assert!(css.contains("window#waybar.dock #taskbar") && css.contains("padding: 12px 0"));
+        // 56 px of width, 4 px of space on each side: launchers are squares of 48 px.
+        assert!(css.contains("window#waybar.dock #custom-terminal") && css.contains("min-width: 48px; min-height: 48px; color: transparent;"), "{css}");
+        assert!(css.contains("background-size: 36px 36px;"), "the icon is the square less 12 px: {css}");
+        assert!(css.contains("window#waybar.dock #custom-terminal { background-image: -gtk-icontheme(\"utilities-terminal\"); }"));
+        assert!(!css.contains("-gtk-icontheme(\"web-browser\")"), "only the launchers the dock has");
+        assert!(css.contains("window#waybar.dock #taskbar { margin: 2px 4px; padding: 6px 0; min-width: 48px; }"));
         assert!(css.contains("padding: 8px 0") && css.contains("padding: 0 8px"), "the top bar keeps its rows: {css}");
         let read = read_all(&parse_bars(&to_text(&bars).unwrap()).unwrap(), Some(&css));
         assert_eq!((read[1].position.as_str(), read[1].height), ("left", 56));

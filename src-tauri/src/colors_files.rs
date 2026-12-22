@@ -134,6 +134,7 @@ pub fn accent_css(accent: &str) -> String {
     format!("/* Written by Soplos Sway Ricing. The accent color of the panel. */\n@define-color orange {accent};\n")
 }
 
+#[cfg(test)]
 fn accent_of_css(css: &str) -> Option<String> {
     let line = css.lines().find(|l| l.trim_start().starts_with("@define-color orange"))?;
     normalize(line.trim_end().trim_end_matches(';').split_whitespace().last()?).ok()
@@ -162,6 +163,7 @@ pub fn lock_block(accent: &str) -> String {
     )
 }
 
+#[cfg(test)]
 fn accent_of_lock(css: &str) -> Option<String> {
     let start = css.find(LOCK_BEGIN)?;
     let rule = css[start..].lines().find(|l| l.starts_with("#window-box"))?;
@@ -258,7 +260,8 @@ pub fn reset(dirs: &Dirs, can_apply: bool) -> Result<ColorState, String> {
     write(dirs, &ColorSettings::default(), can_apply)
 }
 
-/// What each file says now, to see that they agree (the tests use it, and so can a future check).
+/// What each file says now, to see that they agree (only the tests use it).
+#[cfg(test)]
 pub fn accents(dirs: &Dirs) -> [Option<String>; 5] {
     let t = |p: &PathBuf| textfile::read(p);
     [
