@@ -14,18 +14,20 @@ fn reload_sway() {
     let _ = Command::new("swaymsg").arg("reload").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_windows() -> WindowState { windows_files::read_state(&dirs(), can_apply()) }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_windows(settings: WindowSettings) -> Result<WindowState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let s = windows_files::write(&dirs(), &settings, can_apply())?;
     reload_sway();
     Ok(s)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reset_windows() -> Result<WindowState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let s = windows_files::reset(&dirs(), can_apply())?;
     reload_sway();
     Ok(s)

@@ -3351,9 +3351,10 @@ dependencies = [
 
 [[package]]
 name = "soplos-sway-ricing"
-version = "3.0.0-2"
+version = "3.0.0-3"
 dependencies = [
  "gdk-pixbuf",
+ "gtk",
  "serde",
  "serde_json",
  "tauri",

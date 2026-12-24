@@ -35,13 +35,14 @@ fn reload_sway() { if in_sway() { run("swaymsg", &["reload"]); } }
 
 fn wallpaper_conf() -> PathBuf { config_home().join("sway/wallpaper.conf") }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_wallpapers() -> WallpaperState {
     wallpapers_files::read_state(&wallpaper_conf(), can_apply())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_wallpaper(path: String, mode: String) -> Result<WallpaperState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let state = wallpapers_files::write(&wallpaper_conf(), &path, &mode, can_apply())?;
     if in_sway() { run("swaymsg", &["output", "*", "bg", &path, &mode]); }
     Ok(state)
@@ -54,18 +55,20 @@ fn launcher_dirs() -> launcher_files::Dirs {
     launcher_files::Dirs { fuzzel: c.join("fuzzel/fuzzel.ini"), mako: c.join("mako/config"), skel_fuzzel: PathBuf::from("/etc/skel/.config/fuzzel/fuzzel.ini"), skel_mako: PathBuf::from("/etc/skel/.config/mako/config") }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_launcher() -> LauncherState { launcher_files::read_state(&launcher_dirs(), can_apply()) }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_launcher(settings: LauncherSettings) -> Result<LauncherState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let s = launcher_files::write(&launcher_dirs(), &settings, can_apply())?;
     run("makoctl", &["reload"]);
     Ok(s)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reset_launcher() -> Result<LauncherState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let s = launcher_files::reset(&launcher_dirs(), can_apply())?;
     run("makoctl", &["reload"]);
     Ok(s)
@@ -105,11 +108,12 @@ fn appearance_state() -> AppearanceState {
     }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_appearance() -> AppearanceState { appearance_state() }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_appearance(look: Look) -> Result<AppearanceState, String> {
+    let _change = crate::textfile::one_at_a_time();
     app::validate(&look)?;
     if !can_apply() { return Err("not a session of Sway".into()); }
     // The line of the cursor in the file of Sway, always (also when trying the program on another folder).
@@ -123,6 +127,11 @@ pub fn apply_appearance(look: Look) -> Result<AppearanceState, String> {
         let font = format!("{} {}", look.font, look.font_size);
         let size = look.cursor_size.to_string();
         let mut failed = Vec::new();
+        // The programs that follow the desktop ask for the scheme, not for the name of the theme. It
+        // goes first, so they find it when the name changes. Without a new theme it stays as it is.
+        if gs_get("gtk-theme").as_deref() != Some(look.gtk.as_str()) && !run("gsettings", &["set", schema, "color-scheme", app::color_scheme(&look.gtk)]) {
+            failed.push("color-scheme");
+        }
         for (key, value) in [("icon-theme", &look.icons), ("cursor-theme", &look.cursor), ("cursor-size", &size), ("gtk-theme", &look.gtk), ("font-name", &font)] {
             if !run("gsettings", &["set", schema, key, value]) { failed.push(key); }
         }
@@ -134,12 +143,13 @@ pub fn apply_appearance(look: Look) -> Result<AppearanceState, String> {
 
 // ------------------------------------------------------------------ shortcuts
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_shortcuts() -> ShortcutState { shortcuts_files::read_state(&sway_files(), can_apply()) }
 
-#[tauri::command]
-pub fn change_shortcut(line: usize, keys: String) -> Result<ShortcutState, String> {
-    let s = shortcuts_files::write(&sway_files(), line, &keys, can_apply())?;
+#[tauri::command(async)]
+pub fn change_shortcut(line: usize, was: String, command: String, keys: String) -> Result<ShortcutState, String> {
+    let _change = crate::textfile::one_at_a_time();
+    let s = shortcuts_files::write(&sway_files(), line, (&was, &command), &keys, can_apply())?;
     reload_sway();
     Ok(s)
 }
@@ -173,11 +183,12 @@ fn workspace_state() -> WorkspaceState {
     WorkspaceState { count, max: crate::workspaces_files::MAX, active: active_workspaces(), can_apply: can_apply() }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_workspaces() -> WorkspaceState { workspace_state() }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_workspaces(count: u32) -> Result<WorkspaceState, String> {
+    let _change = crate::textfile::one_at_a_time();
     // A bar that cannot be read stops the change before Sway's file is touched.
     let waybar = waybar_dirs();
     crate::bar_files::workspaces(&waybar)?;
@@ -194,11 +205,17 @@ pub fn apply_workspaces(count: u32) -> Result<WorkspaceState, String> {
 
 fn lock_file() -> PathBuf { config_home().join("soplos-sway/lock.css") }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_lock() -> LockState { lock_files::read_state(&lock_file()) }
 
-#[tauri::command]
-pub fn apply_lock(path: String) -> Result<LockState, String> { lock_files::write(&lock_file(), &path) }
+#[tauri::command(async)]
+pub fn apply_lock(path: String) -> Result<LockState, String> {
+    let _change = crate::textfile::one_at_a_time();
+    lock_files::write(&lock_file(), &path)
+}
 
-#[tauri::command]
-pub fn reset_lock() -> Result<LockState, String> { lock_files::reset(&lock_file()) }
+#[tauri::command(async)]
+pub fn reset_lock() -> Result<LockState, String> {
+    let _change = crate::textfile::one_at_a_time();
+    lock_files::reset(&lock_file())
+}

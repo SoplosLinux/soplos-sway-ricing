@@ -338,6 +338,7 @@
     "none": "Nessun risultato.",
     "changed": "La scorciatoia è cambiata.",
     "taken": "Quei tasti sono già usati da: {name}",
+    "moved": "Un altro programma ha modificato il file di Sway. La lista è stata riletta: riprova.",
     "restore": "Torna a {keys}",
     "change": "Cambia i tasti",
     "dir": {

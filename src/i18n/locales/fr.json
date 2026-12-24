@@ -338,6 +338,7 @@
     "none": "Rien trouvé.",
     "changed": "Le raccourci a changé.",
     "taken": "Ces touches sont déjà utilisées par : {name}",
+    "moved": "Un autre programme a modifié le fichier de Sway. La liste a été relue : réessaie.",
     "restore": "Revenir à {keys}",
     "change": "Changer les touches",
     "dir": {

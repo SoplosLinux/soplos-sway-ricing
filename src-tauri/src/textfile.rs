@@ -2,8 +2,16 @@
 
 use std::fs;
 use std::path::Path;
+use std::sync::{Mutex, MutexGuard, PoisonError};
 
 pub const BACKUP: &str = "sway-ricing-bak";
+
+/// Every command that changes files holds this until it ends. The commands run apart from the
+/// window, so two changes could otherwise read the same file and the last one would undo the first.
+pub fn one_at_a_time() -> MutexGuard<'static, ()> {
+    static CHANGES: Mutex<()> = Mutex::new(());
+    CHANGES.lock().unwrap_or_else(PoisonError::into_inner)
+}
 
 pub fn read(path: &Path) -> Option<String> {
     fs::read_to_string(path).ok()
@@ -38,4 +46,30 @@ pub fn keep_original(path: &Path) -> Result<(), String> {
 pub fn save(path: &Path, text: &str) -> Result<(), String> {
     keep_original(path)?;
     write_atomic(path, text)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn changes_at_the_same_time_are_all_kept() {
+        let d = std::env::temp_dir().join(format!("soplos-sway-ricing-textfile-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        let file = d.join("config");
+        write_atomic(&file, "").unwrap();
+        std::thread::scope(|s| {
+            for n in 0..20 {
+                let file = &file;
+                s.spawn(move || {
+                    let _change = one_at_a_time();
+                    let text = read(file).unwrap();
+                    std::thread::sleep(std::time::Duration::from_millis(2));
+                    save(file, &format!("{text}line {n}\n")).unwrap();
+                });
+            }
+        });
+        assert_eq!(read(&file).unwrap().lines().count(), 20);
+        let _ = fs::remove_dir_all(&d);
+    }
 }

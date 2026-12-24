@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-3] - 2026-12-24
+
+### Fixed
+
+- With a light GTK theme, the programs that follow the desktop stayed dark: Soplos Sway starts with the preference `prefer-dark` and this program never changed it. A new GTK theme now also sets `color-scheme`, judged by the name of the theme. Changing only the icons, the cursor or the font leaves it as it is.
+- A shortcut is only changed when its keys and its command are still at the line the page read. If another program, such as Soplos Sway Settings, changed the file of Sway meanwhile, nothing is written and the list is read again.
+
+### Optimized
+
+- The window no longer freezes: the commands that read, write and apply the settings work apart from it. The changes to the files are made one at a time, so two in a row do not undo each other.
+- The light or dark theme of the desktop is no longer asked every 4 seconds. The app asks when it opens, when the desktop says that its theme changed and when the window gets the focus again, so the change is seen at once.
+
 ## [3.0.0-2] - 2026-12-22
 
 ### Added

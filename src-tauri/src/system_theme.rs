@@ -71,7 +71,7 @@ fn parse_gnome(text: &str) -> Option<&'static str> {
 
 /// Whether a theme is dark, judged by its name. It is only a guess: it is
 /// what an Xfce theme gives, or a GNOME one when the scheme says nothing.
-fn name_is_dark(name: &str) -> bool {
+pub fn name_is_dark(name: &str) -> bool {
     let lower = name.to_lowercase();
     ["dark", "nokto", "black", "night", "noir"].iter().any(|word| lower.contains(word))
 }
@@ -154,6 +154,19 @@ pub fn detect() -> Option<&'static str> {
 #[tauri::command]
 pub async fn get_system_theme() -> Option<String> {
     tauri::async_runtime::spawn_blocking(|| detect().map(String::from)).await.ok().flatten()
+}
+
+/// Tells the window when the desktop changes its GTK theme, the only sign Xfce
+/// gives. The other desktops also say it through the XDG portal, which Tauri
+/// listens to by itself. Called once, from the main thread.
+pub fn watch_gtk_theme(app: tauri::AppHandle) {
+    use gtk::prelude::GtkSettingsExt;
+    use tauri::Emitter;
+    if let Some(settings) = gtk::Settings::default() {
+        settings.connect_gtk_theme_name_notify(move |_| {
+            let _ = app.emit("desktop-theme-changed", ());
+        });
+    }
 }
 
 #[cfg(test)]

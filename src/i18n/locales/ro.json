@@ -338,6 +338,7 @@
     "none": "Nu s-a găsit nimic.",
     "changed": "Scurtătura s-a schimbat.",
     "taken": "Acele taste sunt deja folosite de: {name}",
+    "moved": "Alt program a modificat fișierul Sway. Lista a fost citită din nou: încearcă încă o dată.",
     "restore": "Înapoi la {keys}",
     "change": "Schimbă tastele",
     "dir": {

@@ -35,20 +35,22 @@ pub(crate) fn reload_waybar() {
     let _ = Command::new("pkill").args(["-USR2", "-x", "waybar"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_bar() -> BarState {
     bar_files::read_state(&dirs(), can_apply())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_bar(bars: Vec<BarSettings>) -> Result<BarState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let state = bar_files::apply(&dirs(), &bars, can_apply())?;
     reload_waybar();
     Ok(state)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reset_bar() -> Result<BarState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let state = bar_files::reset(&dirs(), can_apply())?;
     reload_waybar();
     Ok(state)

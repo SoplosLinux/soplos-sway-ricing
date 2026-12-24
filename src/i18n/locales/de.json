@@ -338,6 +338,7 @@
     "none": "Nichts gefunden.",
     "changed": "Die Tastenkombination hat sich geändert.",
     "taken": "Diese Tasten benutzt schon: {name}",
+    "moved": "Ein anderes Programm hat die Sway-Datei geändert. Die Liste wurde neu gelesen: Versuche es noch einmal.",
     "restore": "Zurück zu {keys}",
     "change": "Tasten ändern",
     "dir": {

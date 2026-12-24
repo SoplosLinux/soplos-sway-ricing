@@ -83,6 +83,12 @@ pub fn gtk_themes(dirs: &[PathBuf]) -> Vec<String> {
     themes_in(dirs, |p| p.join("gtk-3.0").is_dir())
 }
 
+/// The scheme that goes with a GTK theme, as `gsettings` takes it. Soplos Sway starts with
+/// `prefer-dark`, so a light theme has to say it too.
+pub fn color_scheme(gtk: &str) -> &'static str {
+    if crate::system_theme::name_is_dark(gtk) { "prefer-dark" } else { "prefer-light" }
+}
+
 /// The families in the output of `fc-list : family` (one per line, several names separated by commas).
 pub fn font_families(fc_list: &str) -> Vec<String> {
     let set: BTreeSet<String> = fc_list.lines().filter_map(|l| l.split(',').next()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
@@ -141,5 +147,11 @@ mod tests {
         assert_eq!(cursor_themes(&[d.clone()]), vec!["I"]);
         assert_eq!(gtk_themes(&[d.clone()]), vec!["G"]);
         let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn the_scheme_follows_the_name_of_the_theme() {
+        for dark in ["Soplos-Dark", "Orchis-Orange-Dark-Compact", "Adwaita-dark"] { assert_eq!(color_scheme(dark), "prefer-dark", "{dark}"); }
+        for light in ["Soplos-Light", "Orchis-Orange-Light-Compact", "Adwaita"] { assert_eq!(color_scheme(light), "prefer-light", "{light}"); }
     }
 }

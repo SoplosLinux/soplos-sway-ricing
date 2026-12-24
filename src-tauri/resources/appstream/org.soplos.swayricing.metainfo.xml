@@ -220,6 +220,52 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-3" date="2026-12-24">
+      <description>
+        <p>Light themes reach every program, and the window no longer freezes while it applies a change.</p>
+        <p xml:lang="es">Los temas claros llegan a todos los programas, y la ventana ya no se congela al aplicar un cambio.</p>
+        <p xml:lang="fr">Les thèmes clairs s’appliquent à tous les programmes, et la fenêtre ne se fige plus en appliquant un changement.</p>
+        <p xml:lang="pt">Os temas claros chegam a todos os programas, e a janela já não congela ao aplicar uma alteração.</p>
+        <p xml:lang="de">Helle Designs erreichen alle Programme, und das Fenster friert beim Anwenden einer Änderung nicht mehr ein.</p>
+        <p xml:lang="it">I temi chiari arrivano a tutti i programmi, e la finestra non si blocca più quando applica una modifica.</p>
+        <p xml:lang="ro">Temele deschise ajung la toate programele, iar fereastra nu mai îngheață când aplică o modificare.</p>
+        <p xml:lang="ru">Светлые темы доходят до всех программ, а окно больше не зависает при применении изменения.</p>
+        <ul>
+          <li>Fixed: with a light GTK theme the programs that follow the desktop stayed dark. The light or dark preference now changes with the theme.</li>
+          <li xml:lang="es">Corregido: con un tema GTK claro, los programas que siguen al escritorio se quedaban oscuros. La preferencia de claro u oscuro cambia ahora con el tema.</li>
+          <li xml:lang="fr">Corrigé : avec un thème GTK clair, les programmes qui suivent le bureau restaient sombres. La préférence claire ou sombre change désormais avec le thème.</li>
+          <li xml:lang="pt">Corrigido: com um tema GTK claro, os programas que seguem o ambiente de trabalho ficavam escuros. A preferência de claro ou escuro muda agora com o tema.</li>
+          <li xml:lang="de">Behoben: Mit einem hellen GTK-Design blieben die Programme, die dem Desktop folgen, dunkel. Die Vorliebe für hell oder dunkel ändert sich jetzt mit dem Design.</li>
+          <li xml:lang="it">Corretto: con un tema GTK chiaro, i programmi che seguono il desktop restavano scuri. La preferenza chiaro o scuro cambia ora con il tema.</li>
+          <li xml:lang="ro">Corectat: cu o temă GTK deschisă, programele care urmează desktopul rămâneau întunecate. Preferința pentru deschis sau închis se schimbă acum odată cu tema.</li>
+          <li xml:lang="ru">Исправлено: со светлой темой GTK программы, следующие за рабочим столом, оставались тёмными. Предпочтение светлого или тёмного оформления теперь меняется вместе с темой.</li>
+          <li>Fixed: a shortcut is only changed when it is still where the page read it. If another program changed the file of Sway, the list is read again.</li>
+          <li xml:lang="es">Corregido: un atajo solo se cambia si sigue donde la página lo leyó. Si otro programa ha cambiado el fichero de Sway, la lista se vuelve a leer.</li>
+          <li xml:lang="fr">Corrigé : un raccourci n’est modifié que s’il se trouve toujours là où la page l’a lu. Si un autre programme a modifié le fichier de Sway, la liste est relue.</li>
+          <li xml:lang="pt">Corrigido: um atalho só é alterado se continuar onde a página o leu. Se outro programa alterou o ficheiro do Sway, a lista é lida de novo.</li>
+          <li xml:lang="de">Behoben: Ein Tastenkürzel wird nur geändert, wenn es noch dort steht, wo die Seite es gelesen hat. Hat ein anderes Programm die Sway-Datei geändert, wird die Liste neu gelesen.</li>
+          <li xml:lang="it">Corretto: una scorciatoia viene modificata solo se si trova ancora dove la pagina l’ha letta. Se un altro programma ha modificato il file di Sway, la lista viene riletta.</li>
+          <li xml:lang="ro">Corectat: o scurtătură este schimbată doar dacă se află tot acolo unde a citit-o pagina. Dacă alt program a modificat fișierul Sway, lista este citită din nou.</li>
+          <li xml:lang="ru">Исправлено: сочетание клавиш меняется, только если оно осталось там, где его прочитала страница. Если другая программа изменила файл Sway, список читается заново.</li>
+          <li>Optimized: the window no longer freezes while a change is read, written or applied.</li>
+          <li xml:lang="es">Optimizado: la ventana ya no se congela mientras se lee, se escribe o se aplica un cambio.</li>
+          <li xml:lang="fr">Optimisé : la fenêtre ne se fige plus pendant la lecture, l’écriture ou l’application d’un changement.</li>
+          <li xml:lang="pt">Otimizado: a janela já não congela enquanto uma alteração é lida, escrita ou aplicada.</li>
+          <li xml:lang="de">Optimiert: Das Fenster friert nicht mehr ein, während eine Änderung gelesen, geschrieben oder angewendet wird.</li>
+          <li xml:lang="it">Ottimizzato: la finestra non si blocca più mentre una modifica viene letta, scritta o applicata.</li>
+          <li xml:lang="ro">Optimizat: fereastra nu mai îngheață cât timp o modificare este citită, scrisă sau aplicată.</li>
+          <li xml:lang="ru">Оптимизировано: окно больше не зависает, пока изменение читается, записывается или применяется.</li>
+          <li>Optimized: the app no longer asks for the light or dark theme every 4 seconds. It follows the desktop when it says that its theme changed.</li>
+          <li xml:lang="es">Optimizado: la app ya no pregunta cada 4 segundos por el tema claro u oscuro. Sigue al escritorio cuando este avisa de que su tema ha cambiado.</li>
+          <li xml:lang="fr">Optimisé : l’application ne demande plus le thème clair ou sombre toutes les 4 secondes. Elle suit le bureau lorsqu’il signale que son thème a changé.</li>
+          <li xml:lang="pt">Otimizado: a aplicação já não pergunta a cada 4 segundos pelo tema claro ou escuro. Segue o ambiente de trabalho quando este avisa que o seu tema mudou.</li>
+          <li xml:lang="de">Optimiert: Die App fragt nicht mehr alle 4 Sekunden nach dem hellen oder dunklen Design. Sie folgt dem Desktop, wenn dieser meldet, dass sich sein Design geändert hat.</li>
+          <li xml:lang="it">Ottimizzato: l’app non chiede più ogni 4 secondi il tema chiaro o scuro. Segue il desktop quando questo segnala che il suo tema è cambiato.</li>
+          <li xml:lang="ro">Optimizat: aplicația nu mai întreabă la fiecare 4 secunde de tema deschisă sau închisă. Urmează desktopul atunci când acesta anunță că tema s-a schimbat.</li>
+          <li xml:lang="ru">Оптимизировано: приложение больше не запрашивает светлую или тёмную тему каждые 4 секунды. Оно следует за рабочим столом, когда тот сообщает о смене темы.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-2" date="2026-12-22">
       <description>
         <p>A new Colors page with an accent color for the whole desktop, and panels at the left and the right.</p>

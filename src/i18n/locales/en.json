@@ -338,6 +338,7 @@
     "none": "Nothing found.",
     "changed": "The shortcut has changed.",
     "taken": "Those keys are already used by: {name}",
+    "moved": "The Sway file was changed by another program. The list has been read again: try once more.",
     "restore": "Back to {keys}",
     "change": "Change the keys",
     "dir": {

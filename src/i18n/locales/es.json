@@ -338,6 +338,7 @@
     "none": "No se ha encontrado nada.",
     "changed": "El atajo ha cambiado.",
     "taken": "Esas teclas ya las usa: {name}",
+    "moved": "Otro programa ha cambiado el fichero de Sway. La lista se ha vuelto a leer: inténtalo otra vez.",
     "restore": "Volver a {keys}",
     "change": "Cambiar las teclas",
     "dir": {

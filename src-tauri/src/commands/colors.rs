@@ -35,20 +35,22 @@ fn reload() {
     run("makoctl", &["reload"]);
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn read_colors() -> ColorState {
     colors_files::read_state(&dirs(), can_apply())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn apply_colors(settings: ColorSettings) -> Result<ColorState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let state = colors_files::write(&dirs(), &settings, can_apply())?;
     reload();
     Ok(state)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reset_colors() -> Result<ColorState, String> {
+    let _change = crate::textfile::one_at_a_time();
     let state = colors_files::reset(&dirs(), can_apply())?;
     reload();
     Ok(state)

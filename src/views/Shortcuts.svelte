@@ -75,15 +75,22 @@
     problem = "";
   }
 
-  async function change(line: number, keys: string) {
+  async function change(s: Shortcut, keys: string) {
     if (busy) return;
     busy = true; failed = ""; message = null;
     try {
-      state = await api.invoke<State>("change_shortcut", { line, keys });
+      state = await api.invoke<State>("change_shortcut", { line: s.line, was: s.keys, command: s.command, keys });
       editing = null;
       message = $_("shortcuts.changed");
     } catch (e) {
       const text = String(e);
+      if (text === "moved") {
+        // Another program changed the file: the list on screen is old.
+        editing = null;
+        failed = $_("shortcuts.moved");
+        try { state = await api.invoke<State>("read_shortcuts"); } catch (err) { failed = String(err); }
+        return;
+      }
       const taken = text.startsWith("taken:") ? text.slice(6) : null;
       const reason = taken ? $_("shortcuts.taken", { values: { name: name({ line: -1, keys: "", command: taken, defaultKeys: null }, $_) } }) : $_("common.failed", { values: { reason: text } });
       if (editing) problem = reason; else failed = reason;
@@ -114,7 +121,7 @@
               {/each}
             </span>
             {#if s.defaultKeys}
-              <button class="grid place-items-center w-7 h-7 rounded text-text-muted hover:bg-primary/15 hover:text-primary" title={$_("shortcuts.restore", { values: { keys: readable(s.defaultKeys).join(" + ") } })} disabled={busy || !state.canApply} on:click={() => s.defaultKeys && change(s.line, s.defaultKeys)}><RotateCcw size={13} /></button>
+              <button class="grid place-items-center w-7 h-7 rounded text-text-muted hover:bg-primary/15 hover:text-primary" title={$_("shortcuts.restore", { values: { keys: readable(s.defaultKeys).join(" + ") } })} disabled={busy || !state.canApply} on:click={() => s.defaultKeys && change(s, s.defaultKeys)}><RotateCcw size={13} /></button>
             {/if}
             <button class="grid place-items-center w-7 h-7 rounded text-text-muted hover:bg-primary/15 hover:text-primary disabled:opacity-30" title={$_("shortcuts.change")} disabled={!state.canApply} on:click={() => start(s)}><Pencil size={13} /></button>
           </div>
@@ -126,7 +133,7 @@
 </div>
 
 {#if editing}
-  <Modal variant="confirm" showIcon={false} confirmDisabled={!candidate} title={$_("shortcuts.modal.title", { values: { name: name(editing, $_) } })} confirmLabel={$_("common.apply")} onClose={() => (editing = null)} onConfirm={() => editing && candidate && change(editing.line, candidate)}>
+  <Modal variant="confirm" showIcon={false} confirmDisabled={!candidate} title={$_("shortcuts.modal.title", { values: { name: name(editing, $_) } })} confirmLabel={$_("common.apply")} onClose={() => (editing = null)} onConfirm={() => editing && candidate && change(editing, candidate)}>
     <div class="flex flex-col gap-3">
       <p class="text-[0.82rem]">{$_("shortcuts.modal.mods")}</p>
       <div class="flex gap-2">

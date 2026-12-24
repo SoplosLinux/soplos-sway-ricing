@@ -145,9 +145,19 @@ fn base(d: &Dirs) -> Result<String, String> {
     textfile::read(&d.config).or_else(|| textfile::read(&d.skel)).ok_or_else(|| "no Sway configuration found".into())
 }
 
-pub fn write(d: &Dirs, line: usize, keys: &str, can_apply: bool) -> Result<ShortcutState, String> {
+/// Whether the shortcut the page showed (its keys and its command) is still at that line. Another
+/// program, such as Soplos Sway Settings, may have changed the file since the page read it.
+fn still_there(text: &str, line: usize, (keys, command): (&str, &str)) -> bool {
+    let vars = variables(text);
+    bind_lines(text).iter().any(|b| b.line == line && b.command == command && resolve(&b.keys, &vars) == keys)
+}
+
+/// `shown` is the shortcut as the page has it: its keys and its command.
+pub fn write(d: &Dirs, line: usize, shown: (&str, &str), keys: &str, can_apply: bool) -> Result<ShortcutState, String> {
     if !can_apply { return Err("not a session of Sway".into()); }
-    let new = change(&base(d)?, line, keys)?;
+    let text = base(d)?;
+    if !still_there(&text, line, shown) { return Err("moved".into()); }
+    let new = change(&text, line, keys)?;
     textfile::save(&d.config, &new)?;
     Ok(read_state(d, can_apply))
 }
@@ -219,9 +229,23 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d); std::fs::create_dir_all(&d).unwrap();
         std::fs::write(d.join("config"), S).unwrap();
         let dirs = Dirs { config: d.join("config"), skel: d.join("none") };
-        write(&dirs, 1, "$mod+t", true).unwrap();
+        write(&dirs, 1, ("$mod+Return", "exec term"), "$mod+t", true).unwrap();
         assert_eq!(std::fs::read_to_string(d.join("config.sway-ricing-bak")).unwrap(), S);
-        assert!(write(&dirs, 1, "$mod+y", false).is_err());
+        assert!(write(&dirs, 1, ("$mod+t", "exec term"), "$mod+y", false).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+    #[test] fn a_file_changed_by_another_program_is_not_written() {
+        let d = std::env::temp_dir().join(format!("swayricing-moved-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let dirs = Dirs { config: d.join("config"), skel: d.join("none") };
+        // Two lines more at the top: the line of the terminal is now another shortcut's or nothing.
+        let moved = format!("bindsym $mod+x exec other\nbindsym $mod+y exec another\n{S}");
+        std::fs::write(&dirs.config, &moved).unwrap();
+        assert_eq!(write(&dirs, 1, ("$mod+Return", "exec term"), "$mod+t", true).unwrap_err(), "moved");
+        assert_eq!(std::fs::read_to_string(&dirs.config).unwrap(), moved);
+        assert!(write(&dirs, 3, ("$mod+Return", "exec term"), "$mod+t", true).is_ok());
+        assert!(std::fs::read_to_string(&dirs.config).unwrap().contains("bindsym $mod+t exec term\n"));
         let _ = std::fs::remove_dir_all(&d);
     }
 }
