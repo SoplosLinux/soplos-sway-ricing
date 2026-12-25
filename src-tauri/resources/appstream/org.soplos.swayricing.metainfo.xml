@@ -220,6 +220,44 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-5" date="2026-12-25">
+      <description>
+        <p>The space between windows and the space to the edge of the screen are independent, and change at once.</p>
+        <p xml:lang="es">El espacio entre ventanas y el espacio al borde de la pantalla son independientes y cambian al momento.</p>
+        <p xml:lang="fr">L’espace entre les fenêtres et l’espace au bord de l’écran sont indépendants et changent aussitôt.</p>
+        <p xml:lang="pt">O espaço entre janelas e o espaço até à borda do ecrã são independentes e mudam de imediato.</p>
+        <p xml:lang="de">Der Abstand zwischen Fenstern und der Abstand zum Bildschirmrand sind unabhängig und ändern sich sofort.</p>
+        <p xml:lang="it">Lo spazio tra le finestre e lo spazio dal bordo dello schermo sono indipendenti e cambiano subito.</p>
+        <p xml:lang="ro">Spațiul dintre ferestre și spațiul până la marginea ecranului sunt independente și se schimbă imediat.</p>
+        <p xml:lang="ru">Промежуток между окнами и отступ от края экрана независимы и меняются сразу.</p>
+        <ul>
+          <li>Fixed: the spaces did not change in the workspaces that were already open.</li>
+          <li xml:lang="es">Corregido: los espacios no cambiaban en los escritorios que ya estaban abiertos.</li>
+          <li xml:lang="fr">Corrigé : les espaces ne changeaient pas dans les espaces de travail déjà ouverts.</li>
+          <li xml:lang="pt">Corrigido: os espaços não mudavam nas áreas de trabalho que já estavam abertas.</li>
+          <li xml:lang="de">Behoben: Die Abstände änderten sich auf bereits geöffneten Arbeitsflächen nicht.</li>
+          <li xml:lang="it">Corretto: gli spazi non cambiavano nelle aree di lavoro già aperte.</li>
+          <li xml:lang="ro">Corectat: spațiile nu se schimbau în spațiile de lucru deja deschise.</li>
+          <li xml:lang="ru">Исправлено: отступы не менялись на уже открытых рабочих столах.</li>
+          <li>Fixed: moving one of the two controls changed both spaces. The same number in the two now gives the same space.</li>
+          <li xml:lang="es">Corregido: al mover uno de los dos controles cambiaban los dos espacios. Ahora el mismo número en ambos da el mismo espacio.</li>
+          <li xml:lang="fr">Corrigé : déplacer l’un des deux réglages changeait les deux espaces. Le même nombre dans les deux donne maintenant le même espace.</li>
+          <li xml:lang="pt">Corrigido: ao mover um dos dois controlos mudavam os dois espaços. Agora o mesmo número em ambos dá o mesmo espaço.</li>
+          <li xml:lang="de">Behoben: Das Verschieben eines der beiden Regler änderte beide Abstände. Dieselbe Zahl in beiden ergibt jetzt denselben Abstand.</li>
+          <li xml:lang="it">Corretto: spostando uno dei due controlli cambiavano entrambi gli spazi. Ora lo stesso numero in entrambi dà lo stesso spazio.</li>
+          <li xml:lang="ro">Corectat: mutarea unuia dintre cele două controale schimba ambele spații. Acum același număr în ambele dă același spațiu.</li>
+          <li xml:lang="ru">Исправлено: изменение одного из двух регуляторов меняло оба отступа. Теперь одинаковое число в обоих даёт одинаковый отступ.</li>
+          <li>Changed: the space to the edge is shown in the pixels that are seen, so its number is higher than before with the same desktop.</li>
+          <li xml:lang="es">Cambiado: el espacio al borde se muestra en los píxeles que se ven, así que su número es mayor que antes con el mismo escritorio.</li>
+          <li xml:lang="fr">Modifié : l’espace au bord est affiché en pixels visibles, son nombre est donc plus élevé qu’avant pour le même bureau.</li>
+          <li xml:lang="pt">Alterado: o espaço até à borda é mostrado nos píxeis que se veem, por isso o número é maior do que antes com o mesmo ambiente.</li>
+          <li xml:lang="de">Geändert: Der Abstand zum Rand wird in sichtbaren Pixeln angezeigt, daher ist die Zahl bei gleichem Desktop höher als zuvor.</li>
+          <li xml:lang="it">Modificato: lo spazio dal bordo è mostrato nei pixel visibili, quindi il numero è più alto di prima con lo stesso desktop.</li>
+          <li xml:lang="ro">Modificat: spațiul până la margine este arătat în pixelii vizibili, deci numărul este mai mare decât înainte cu același desktop.</li>
+          <li xml:lang="ru">Изменено: отступ от края показывается в видимых пикселях, поэтому при том же рабочем столе число больше, чем раньше.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-4" date="2026-12-25">
       <description>
         <p>The keyboard shortcuts can be changed again, with the keyboard of any country.</p>

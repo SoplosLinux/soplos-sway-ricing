@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-5] - 2026-12-25
+
+### Fixed
+
+- Windows: the space between windows and the space to the edge did not change in the workspaces that were already open, only in the ones created later. Now they change at once, in all of them, also with "Back to the look of Soplos".
+- Windows: the two spaces are independent. Sway adds the space between windows to the one of the edge, so moving one control changed both and the same number in the two did not give the same space. The control of the edge now shows the pixels that are seen on the screen, as the preview does.
+- Windows: the spaces are read as Sway reads them: none when the file does not set them, and the last line when they are repeated.
+
+### Changed
+
+- Windows: the desktop looks the same after updating, but the number of the space to the edge is another: the one of Soplos is shown as 8 instead of 4. Its control goes up to 80.
+
 ## [3.0.0-4] - 2026-12-25
 
 ### Fixed

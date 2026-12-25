@@ -6,7 +6,7 @@
   import Modal from "../components/Modal.svelte";
   import Notice from "../components/Notice.svelte";
 
-  interface WindowSettings { border: number; gapsInner: number; gapsOuter: number; focusFollowsMouse: boolean }
+  interface WindowSettings { border: number; gapsInner: number; gapsEdge: number; focusFollowsMouse: boolean }
   interface WindowState { settings: WindowSettings; exists: boolean; canApply: boolean; error: string | null }
 
   // The windows of Sway. What is on the screen is the draft; nothing is written until it is applied.
@@ -98,7 +98,7 @@
       >
         {#if s > 0}
           <!-- Three windows tiled: one on the left, two on the right; the middle one has the focus. -->
-          <div class="absolute inset-0 flex" style="padding:{draft.gapsOuter * s}px;gap:{draft.gapsInner * s}px;">
+          <div class="absolute inset-0 flex" style="padding:{draft.gapsEdge * s}px;gap:{draft.gapsInner * s}px;">
             <div class="flex-1 bg-surface-2/95" style="border:{draft.border * s}px solid #4a4a4a;"></div>
             <div class="flex-1 flex flex-col" style="gap:{draft.gapsInner * s}px;">
               <div class="flex-1 bg-surface-2/95" style="border:{draft.border * s}px solid #f08a24;"></div>
@@ -130,9 +130,9 @@
         <label class="flex flex-col gap-1.5">
           <span class="flex items-baseline justify-between">
             <span class={heading}>{$_("windows.outer.title")}</span>
-            <span class="font-mono text-[0.82rem] text-text-bright">{draft.gapsOuter} px</span>
+            <span class="font-mono text-[0.82rem] text-text-bright">{draft.gapsEdge} px</span>
           </span>
-          <input type="range" class="w-full accent-primary" min="0" max="40" step="1" bind:value={draft.gapsOuter} />
+          <input type="range" class="w-full accent-primary" min="0" max="80" step="1" bind:value={draft.gapsEdge} />
           <span class="text-[0.78rem] text-text-muted">{$_("windows.outer.help")}</span>
         </label>
       </div>
