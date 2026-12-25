@@ -107,8 +107,10 @@
       select(tabs[(i + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length].id);
       return;
     }
-    if (e.ctrlKey && !e.shiftKey && !e.altKey && /^[1-9]$/.test(e.key)) {
-      const tab = tabs[Number(e.key) - 1];
+    // In a French keyboard the keys of the numbers write "&", "é"... without Shift.
+    const number = /^[1-9]$/.test(e.key) ? e.key : /^Digit[1-9]$/.test(e.code) ? e.code.slice(5) : "";
+    if (e.ctrlKey && !e.shiftKey && !e.altKey && number) {
+      const tab = tabs[Number(number) - 1];
       if (tab) {
         e.preventDefault();
         select(tab.id);

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-4] - 2026-12-25
+
+### Fixed
+
+- Shortcuts: the keys of a shortcut could not be changed. The dialog did not show the key that was pressed and "Apply" stayed off, with any keyboard, since 3.0.0.
+- Shortcuts: the key is saved with the name it has in the keyboard layout of the user, and not with the one of its place in an American keyboard. The ñ, the accents, the `+` or the `<` of a Spanish keyboard, the letters and numbers of a French one or the letters of a Russian one work now.
+- Ctrl+1 to Ctrl+9 change the page with a French keyboard too.
+
+### Changed
+
+- Shortcuts: the keys are shown as they are printed on the keyboard: `Ñ` and `+` instead of `ntilde` and `plus`.
+
 ## [3.0.0-3] - 2026-12-24
 
 ### Fixed

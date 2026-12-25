@@ -6,6 +6,7 @@ mod appearance_files;
 mod ini;
 mod launcher_files;
 mod lock_files;
+mod pressed_key;
 mod shortcuts_files;
 mod textfile;
 mod wallpapers_files;
@@ -29,6 +30,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             system_theme::watch_gtk_theme(app.handle().clone());
+            pressed_key::watch(app);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -56,6 +58,7 @@ pub fn run() {
             commands::pages::apply_appearance,
             commands::pages::read_shortcuts,
             commands::pages::change_shortcut,
+            pressed_key::capture_keys,
             commands::pages::read_workspaces,
             commands::pages::apply_workspaces,
             commands::pages::read_lock,

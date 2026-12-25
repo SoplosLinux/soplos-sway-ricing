@@ -1,6 +1,6 @@
 [package]
 name = "soplos-sway-ricing"
-version = "3.0.0-3"
+version = "3.0.0-4"
 description = "Sway Ricing"
 authors = ["Sergi Perich <info@soploslinux.com>"]
 license = "GPL-3.0-or-later"
@@ -22,7 +22,7 @@ tauri-plugin-shell = "2"
 tauri-plugin-dialog = "2"
 gdk-pixbuf = "0.18"
 tauri-plugin-single-instance = "2"
-# The version Tauri already uses: only to know when the GTK theme changes.
+# The version Tauri already uses: to know when the GTK theme changes and which key is pressed.
 gtk = "0.18"
 serde = { version = "1", features = ["derive"] }
 # preserve_order: the keys of the Waybar configuration stay where the user has them.

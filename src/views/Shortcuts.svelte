@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
+  import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import { _ } from "svelte-i18n";
   import { Pencil, RotateCcw } from "lucide-svelte";
   import { api } from "../lib/api";
   import { panel, heading } from "../lib/page";
-  import { describe, readable, swayKey, type Shortcut } from "../lib/shortcuts";
+  import { describe, readable, type Shortcut } from "../lib/shortcuts";
   import StateNotices from "../components/StateNotices.svelte";
   import Notice from "../components/Notice.svelte";
   import Modal from "../components/Modal.svelte";
@@ -24,9 +25,25 @@
   let pressed: string | null = null;
   let problem = "";
 
+  let unlisten: UnlistenFn | undefined;
+  let gone = false;
+
   onMount(async () => {
+    // The key comes from the program, not from the page: see pressed_key.rs.
+    void listen<string>("shortcut-key", ({ payload }) => {
+      if (!editing) return;
+      pressed = payload;
+      problem = "";
+    }).then((stop) => (gone ? stop() : (unlisten = stop)));
     try { state = await api.invoke<State>("read_shortcuts"); } catch (e) { failed = String(e); }
   });
+
+  onDestroy(() => {
+    gone = true;
+    unlisten?.();
+    void api.invoke("capture_keys", { on: false });
+  });
+  $: void api.invoke("capture_keys", { on: editing !== null });
 
   const name = (s: Shortcut, t: (k: string, o?: any) => string) => {
     const d = describe(s.command);
@@ -48,12 +65,11 @@
   ] as const;
   const flip = (id: (typeof TOGGLES)[number]["id"]) => (mods = { ...mods, [id]: !mods[id] });
 
-  const compose = () => {
-    if (!pressed) return "";
-    const parts = [mods.mod && "$mod", mods.ctrl && "Ctrl", mods.alt && "Alt", mods.shift && "Shift"].filter(Boolean) as string[];
-    return [...parts, pressed].join("+");
-  };
-  $: candidate = compose();
+  // Svelte only works this out again for what is named in the statement itself: with the key and
+  // the modifiers read inside a function, the dialog never saw a key.
+  $: candidate = pressed
+    ? [mods.mod && "$mod", mods.ctrl && "Ctrl", mods.alt && "Alt", mods.shift && "Shift", pressed].filter(Boolean).join("+")
+    : "";
 
   function start(s: Shortcut) {
     editing = s;
@@ -64,15 +80,12 @@
     problem = "";
   }
 
+  // While the dialog is open Escape is the only key that reaches the page.
   function onKey(event: KeyboardEvent) {
-    if (!editing) return;
-    const key = swayKey(event.code);
-    if (!key) return;
-    event.preventDefault();
-    // The key belongs to the shortcut: the program's own (Ctrl+Q, F1...) must not see it.
-    if (key !== "Escape") event.stopPropagation();
-    pressed = key;
-    problem = "";
+    if (editing && event.key === "Escape") {
+      event.stopPropagation();
+      editing = null;
+    }
   }
 
   async function change(s: Shortcut, keys: string) {

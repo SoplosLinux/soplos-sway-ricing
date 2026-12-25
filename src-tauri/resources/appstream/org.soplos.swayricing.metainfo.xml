@@ -220,6 +220,44 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.0-4" date="2026-12-25">
+      <description>
+        <p>The keyboard shortcuts can be changed again, with the keyboard of any country.</p>
+        <p xml:lang="es">Los atajos de teclado se pueden cambiar de nuevo, con el teclado de cualquier país.</p>
+        <p xml:lang="fr">Les raccourcis clavier peuvent de nouveau être modifiés, avec le clavier de n’importe quel pays.</p>
+        <p xml:lang="pt">Os atalhos de teclado podem voltar a ser alterados, com o teclado de qualquer país.</p>
+        <p xml:lang="de">Die Tastenkürzel lassen sich wieder ändern, mit der Tastatur jedes Landes.</p>
+        <p xml:lang="it">Le scorciatoie da tastiera si possono di nuovo modificare, con la tastiera di qualsiasi paese.</p>
+        <p xml:lang="ro">Scurtăturile de tastatură pot fi din nou schimbate, cu tastatura oricărei țări.</p>
+        <p xml:lang="ru">Сочетания клавиш снова можно менять, с клавиатурой любой страны.</p>
+        <ul>
+          <li>Fixed: the dialog that changes a shortcut did not show the pressed key, and Apply stayed off.</li>
+          <li xml:lang="es">Corregido: el cuadro para cambiar un atajo no mostraba la tecla pulsada, y Aplicar seguía apagado.</li>
+          <li xml:lang="fr">Corrigé : la fenêtre qui modifie un raccourci n’affichait pas la touche pressée, et Appliquer restait désactivé.</li>
+          <li xml:lang="pt">Corrigido: a janela para alterar um atalho não mostrava a tecla premida, e Aplicar ficava desativado.</li>
+          <li xml:lang="de">Behoben: Der Dialog zum Ändern eines Tastenkürzels zeigte die gedrückte Taste nicht an, und Anwenden blieb deaktiviert.</li>
+          <li xml:lang="it">Corretto: la finestra per modificare una scorciatoia non mostrava il tasto premuto, e Applica restava disattivato.</li>
+          <li xml:lang="ro">Corectat: fereastra pentru schimbarea unei scurtături nu arăta tasta apăsată, iar Aplică rămânea dezactivat.</li>
+          <li xml:lang="ru">Исправлено: окно изменения сочетания не показывало нажатую клавишу, а кнопка «Применить» оставалась выключенной.</li>
+          <li>Fixed: the key is saved as it is in your keyboard layout, so the ñ, the accents or the keys of a French or Russian keyboard work, and it is shown as printed on the keyboard.</li>
+          <li xml:lang="es">Corregido: la tecla se guarda como es en tu teclado, así que funcionan la ñ, los acentos o las teclas de un teclado francés o ruso, y se muestra como está impresa.</li>
+          <li xml:lang="fr">Corrigé : la touche est enregistrée selon la disposition de votre clavier : le ñ, les accents ou les touches d’un clavier français ou russe fonctionnent, et elle est affichée telle qu’imprimée.</li>
+          <li xml:lang="pt">Corrigido: a tecla é guardada como é no seu teclado, por isso funcionam o ñ, os acentos ou as teclas de um teclado francês ou russo, e é mostrada como está impressa.</li>
+          <li xml:lang="de">Behoben: Die Taste wird so gespeichert, wie sie auf Ihrer Tastatur belegt ist: ñ, Akzente oder die Tasten einer französischen oder russischen Tastatur funktionieren, und sie wird wie aufgedruckt angezeigt.</li>
+          <li xml:lang="it">Corretto: il tasto viene salvato com’è nella tua tastiera, quindi funzionano la ñ, gli accenti o i tasti di una tastiera francese o russa, e viene mostrato com’è stampato.</li>
+          <li xml:lang="ro">Corectat: tasta este salvată așa cum este pe tastatura ta, deci funcționează ñ, accentele sau tastele unei tastaturi franceze ori rusești, și este arătată așa cum este imprimată.</li>
+          <li xml:lang="ru">Исправлено: клавиша сохраняется так, как она названа в вашей раскладке: работают ñ, знаки ударения и клавиши французской или русской клавиатуры, и показывается она так, как напечатана.</li>
+          <li>Fixed: Ctrl+1 to Ctrl+9 change the page with a French keyboard too.</li>
+          <li xml:lang="es">Corregido: Ctrl+1 a Ctrl+9 cambian de página también con un teclado francés.</li>
+          <li xml:lang="fr">Corrigé : Ctrl+1 à Ctrl+9 changent de page aussi avec un clavier français.</li>
+          <li xml:lang="pt">Corrigido: Ctrl+1 a Ctrl+9 mudam de página também com um teclado francês.</li>
+          <li xml:lang="de">Behoben: Strg+1 bis Strg+9 wechseln die Seite auch mit einer französischen Tastatur.</li>
+          <li xml:lang="it">Corretto: Ctrl+1 fino a Ctrl+9 cambiano pagina anche con una tastiera francese.</li>
+          <li xml:lang="ro">Corectat: Ctrl+1 până la Ctrl+9 schimbă pagina și cu o tastatură franceză.</li>
+          <li xml:lang="ru">Исправлено: Ctrl+1 – Ctrl+9 переключают страницы и с французской клавиатурой.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-3" date="2026-12-24">
       <description>
         <p>Light themes reach every program, and the window no longer freezes while it applies a change.</p>

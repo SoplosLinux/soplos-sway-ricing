@@ -2,7 +2,7 @@
 
 The appearance program of Soplos Linux Sway. Change how the desktop looks without editing files: the wallpaper, the windows, the panel, the launcher and the notices, the icons, the lock screen, the keyboard shortcuts and the workspaces. Built on Tauri 2, Svelte 4 and Tailwind 3, in the style of the other Soplos 3.0 programs.
 
-> `3.0.0-3`: light themes reach every program, and the window no longer freezes. `3.0.0-2`: an accent color page, and panels at the left and the right. `3.0.0-1`: several panels and a dock, and fixes to the workspaces. `3.0.0` was the first stable release, written for Sway 1.x and Waybar.
+> `3.0.0-4`: the keyboard shortcuts can be changed again, with the keyboard of any country. `3.0.0-3`: light themes reach every program, and the window no longer freezes. `3.0.0-2`: an accent color page, and panels at the left and the right. `3.0.0-1`: several panels and a dock, and fixes to the workspaces. `3.0.0` was the first stable release, written for Sway 1.x and Waybar.
 
 | ![Wallpapers](src-tauri/resources/screenshots/screenshot01.png) Wallpapers | ![Windows](src-tauri/resources/screenshots/screenshot02.png) Windows |
 |:---:|:---:|
